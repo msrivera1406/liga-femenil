@@ -13,6 +13,7 @@ import { FormsModule } from '@angular/forms';
 import { take } from 'rxjs';
 import { EquiposService, BackendApiService } from '../../../../core/services';
 import { Equipo, PosicionTabla } from '../../../../core/models';
+import { MENSAJE_VIDEO_INVALIDO, videoEquipoValido } from '../../../../core/utils/video-equipo';
 
 export interface ColorPreset {
   name: string;
@@ -145,6 +146,11 @@ export class RepClubComponent implements OnInit {
     if (!nombreTrim) {
       this.errorMessage.set('El nombre del club no puede estar vacío.');
       setTimeout(() => this.errorMessage.set(null), 3500);
+      return;
+    }
+    if (!videoEquipoValido(this.videoUrl)) {
+      this.errorMessage.set(MENSAJE_VIDEO_INVALIDO);
+      setTimeout(() => this.errorMessage.set(null), 4500);
       return;
     }
 

@@ -56,8 +56,11 @@
             if ($capitana === false) {
                 responder_error(400, 'La capitana no es válida');
             }
-            if (!url_valida($escudo) || !url_valida($video)) {
-                responder_error(400, 'El escudo y el video deben ser rutas locales o URLs https');
+            if (!url_valida($escudo)) {
+                responder_error(400, 'El escudo debe ser una ruta local o una URL https');
+            }
+            if (!video_valido($video)) {
+                responder_error(400, 'El video debe ser un enlace de YouTube o Vimeo, o un archivo .mp4 o .webm');
             }
             if (buscar($conn, "SELECT id FROM equipos WHERE nombre = ? AND id <> ?", [$nombre, $id])) {
                 responder_error(400, 'Ya existe otro equipo con ese nombre');

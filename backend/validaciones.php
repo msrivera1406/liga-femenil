@@ -38,6 +38,37 @@
             || str_starts_with($url, url_uploads() . '/');
     }
 
+    // Video del equipo: vacío, archivo de video (.mp4, .webm, ...) local o https,
+    // o enlace de YouTube o Vimeo. Mismas reglas que frontend/src/app/core/utils/video-equipo.ts
+    function video_valido($url) {
+        if ($url === null || $url === '') return true;
+        $archivo = '/\.(mp4|webm|ogg|ogv|mov|m4v)$/i';
+        if (str_starts_with($url, '/')) {
+            return (bool) preg_match($archivo, strtok($url, '?'));
+        }
+        $partes = parse_url($url);
+        if (!$partes || ($partes['scheme'] ?? '') !== 'https' || empty($partes['host'])) return false;
+        $host = strtolower($partes['host']);
+        $ruta = $partes['path'] ?? '';
+        parse_str($partes['query'] ?? '', $query);
+        $id_youtube = '/^[A-Za-z0-9_-]{11}$/';
+
+        if ($host === 'youtu.be') {
+            return (bool) preg_match($id_youtube, explode('/', $ruta)[1] ?? '');
+        }
+        if (in_array($host, ['youtube.com', 'www.youtube.com', 'm.youtube.com', 'music.youtube.com',
+                             'youtube-nocookie.com', 'www.youtube-nocookie.com'], true)) {
+            $segmentos = array_values(array_filter(explode('/', $ruta)));
+            $id = $ruta === '/watch' ? ($query['v'] ?? '')
+                : (in_array($segmentos[0] ?? '', ['embed', 'shorts', 'live', 'v'], true) ? ($segmentos[1] ?? '') : '');
+            return is_string($id) && (bool) preg_match($id_youtube, $id);
+        }
+        if (in_array($host, ['vimeo.com', 'www.vimeo.com', 'player.vimeo.com'], true)) {
+            return (bool) preg_match('#/\d+(/|$)#', $ruta);
+        }
+        return (bool) preg_match($archivo, $ruta);
+    }
+
     function normalizar_jugadora($conn, array $d, $excluir_id = 0) {
         $j = [
             'equipo_id'                      => entero_opcional($d['equipo_id'] ?? null, 1, PHP_INT_MAX),

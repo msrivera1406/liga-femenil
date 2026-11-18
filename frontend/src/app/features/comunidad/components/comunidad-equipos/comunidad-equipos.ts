@@ -2,13 +2,16 @@ import {
   Component,
   OnInit,
   HostListener,
+  computed,
   inject,
   signal
 } from '@angular/core';
+import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
 import { CommonModule } from '@angular/common';
 import { take } from 'rxjs';
 import { EquiposService, JugadorasService, TorneoService } from '../../../../core/services';
 import { Equipo, JugadoraPublica, PosicionTabla } from '../../../../core/models';
+import { analizarVideoEquipo } from '../../../../core/utils/video-equipo';
 
 export interface RosterPorLineas {
   porteras: JugadoraPublica[];
@@ -28,6 +31,7 @@ export class ComunidadEquiposComponent implements OnInit {
   private equiposService = inject(EquiposService);
   private jugadorasService = inject(JugadorasService);
   private torneoService = inject(TorneoService);
+  private sanitizer = inject(DomSanitizer);
 
   // Estados reactivos
   equipos = signal<Equipo[]>([]);
@@ -43,6 +47,18 @@ export class ComunidadEquiposComponent implements OnInit {
     delanteras: []
   });
   isModalOpen = signal<boolean>(false);
+
+  // Video del club: archivo (<video>) o YouTube/Vimeo (iframe); null si no tiene o no es válido
+  videoEquipo = computed(() => analizarVideoEquipo(this.selectedEquipo()?.video_url));
+  // La URL del iframe la arma analizarVideoEquipo con un id validado, por eso se puede confiar en ella
+  videoEmbedUrl = computed<SafeResourceUrl | null>(() => {
+    const v = this.videoEquipo();
+    return v?.tipo === 'embed' ? this.sanitizer.bypassSecurityTrustResourceUrl(v.url) : null;
+  });
+  videoArchivoUrl = computed(() => {
+    const v = this.videoEquipo();
+    return v?.tipo === 'archivo' ? v.url : null;
+  });
 
   ngOnInit(): void {
     this.cargarDatos();

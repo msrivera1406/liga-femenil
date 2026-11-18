@@ -114,6 +114,9 @@
                 break;
             }
 
+            if (!video_valido(texto_o_null($data['video_url'] ?? null))) {
+                responder_error(400, 'El video debe ser un enlace de YouTube o Vimeo, o un archivo .mp4 o .webm');
+            }
             $existe = ejecutar($conn, "SELECT id FROM equipos WHERE nombre = ?", [$data['nombre']]);
             if ($existe->get_result()->num_rows > 0) {
                 echo json_encode(['ok' => false, 'error' => 'Ya existe un equipo con ese nombre']);

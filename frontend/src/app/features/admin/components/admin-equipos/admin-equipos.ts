@@ -13,6 +13,7 @@ import { FormsModule } from '@angular/forms';
 import { take } from 'rxjs';
 import { EquiposService, JugadorasService } from '../../../../core/services';
 import { Equipo, JugadoraPublica } from '../../../../core/models';
+import { MENSAJE_VIDEO_INVALIDO, videoEquipoValido } from '../../../../core/utils/video-equipo';
 
 @Component({
   selector: 'app-admin-equipos',
@@ -93,6 +94,10 @@ export class AdminEquiposComponent implements OnInit {
 
   guardarEquipoForm(): void {
     if (!this.teamFormNombre.trim()) return;
+    if (!videoEquipoValido(this.teamFormVideoUrl)) {
+      alert(MENSAJE_VIDEO_INVALIDO);
+      return;
+    }
 
     this.teamIsSaving.set(true);
     const payload: Partial<Equipo> = {
