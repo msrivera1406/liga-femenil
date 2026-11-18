@@ -61,7 +61,7 @@
       <div class="modal-video-block">
         <div class="video-container">
           @if (videoEmbedUrl(); as embed) {
-            <!-- YouTube o Vimeo: reproductor del sitio, en silencio y en bucle -->
+            <!-- YouTube o Vimeo: reproductor del sitio con sus controles (arranca en silencio) -->
             <iframe
               class="team-highlight-video team-highlight-iframe"
               [src]="embed"
@@ -71,17 +71,20 @@
             ></iframe>
           } @else {
             <!-- Archivo de video; sin video_url válido no se pide nada y queda el póster -->
+            <!-- controls: el sonido se activa desde el control de volumen -->
             <video 
               class="team-highlight-video"
               [attr.src]="videoArchivoUrl()"
+              [controls]="!!videoArchivoUrl()"
+              [muted]="true"
               autoplay 
-              muted 
               loop 
               playsinline
               poster="images/fondo_equipos.jpeg"
             ></video>
           }
-          <div class="video-overlay-badge">
+          <!-- YouTube y Vimeo ya muestran su propio título arriba; el distintivo solo va con archivos -->
+          <div class="video-overlay-badge" *ngIf="!videoEmbedUrl()">
             <span class="live-dot-pulse"></span>
             <span>Clip Oficial del Club</span>
           </div>

@@ -35,8 +35,8 @@ public/       imágenes, escudos, videos de equipos (`videos/`) y frames del her
 
 Toda la comunicación con el backend pasa por `core/services/backend-api.service.ts`, y `backend.mappers.ts` traduce sus respuestas a los modelos. El contrato completo está en la sección 8 de `proyecto-detalle.md`.
 
-El video de cada equipo (`video_url`) se muestra en su ficha de comunidad, en silencio, automático y en bucle. Acepta:
-* Enlaces de YouTube (`watch?v=`, `youtu.be/`, `shorts/`, `embed/`; respeta `t=` como inicio) o Vimeo. Se reproducen con el reproductor del sitio (`youtube-nocookie.com` / `player.vimeo.com`).
+El video de cada equipo (`video_url`) se muestra en su ficha de comunidad con los controles de su reproductor. Arranca solo, en silencio y en bucle (los navegadores bloquean el autoplay con sonido); el sonido se activa con el control de volumen. Acepta:
+* Enlaces de YouTube (`watch?v=`, `youtu.be/`, `shorts/`, `embed/`; respeta `t=` como inicio) o Vimeo. Se reproducen con el reproductor de cada sitio (`youtube-nocookie.com` / `player.vimeo.com`).
 * Archivos `.mp4`, `.webm`, `.ogg`, `.mov` o `.m4v`: locales en `public/videos/` (ej. `/videos/good_vibes.mp4`) o en una URL https.
 
 Cualquier otro enlace se rechaza al guardar (frontend y backend). La lógica está en `core/utils/video-equipo.ts` y `backend/validaciones.php` (`video_valido`).

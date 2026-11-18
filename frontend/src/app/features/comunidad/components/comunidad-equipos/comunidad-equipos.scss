@@ -247,7 +247,8 @@
 
   .modal-top-grid {
     display: grid;
-    grid-template-columns: 1fr 1fr;
+    // El video lleva más ancho: YouTube oculta su control de volumen en reproductores chicos
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr);
     gap: 24px;
     align-items: center;
     background: #FAF7F2;
@@ -309,7 +310,8 @@
       overflow: hidden;
       background: #2C2623;
       position: relative;
-      min-height: 160px;
+      aspect-ratio: 16 / 9;
+      width: 100%;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -331,10 +333,12 @@
           background: #14100F;
         }
 
+        // Arriba para no tapar la barra de controles del reproductor; deja pasar los clics
         .video-overlay-badge {
           position: absolute;
-          bottom: 10px;
+          top: 10px;
           left: 12px;
+          pointer-events: none;
           display: inline-flex;
           align-items: center;
           gap: 6px;
@@ -614,14 +618,27 @@
     gap: 12px;
   }
 
+  // En celular el modal ocupa toda la pantalla y el video va de borde a borde:
+  // YouTube solo muestra "Activar sonido" si el reproductor mide ~358 px de ancho o más
+  .team-modal-backdrop {
+    padding: 0;
+  }
   .team-modal-card {
     padding: 20px 16px;
     gap: 18px;
+    border-radius: 0;
+    height: 100dvh;
+    max-height: 100dvh;
 
     .modal-top-grid {
       grid-template-columns: 1fr;
       padding: 16px;
       gap: 16px;
+      .modal-video-block {
+        width: calc(100% + 64px);
+        margin: 0 -32px;
+        border-radius: 0;
+      }
 
       .modal-logo-block {
         align-items: center;

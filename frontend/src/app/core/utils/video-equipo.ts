@@ -1,7 +1,9 @@
 /**
  * Interpreta el video_url de un equipo para saber cómo mostrarlo en comunidad:
- * - YouTube o Vimeo: reproductor del sitio (iframe), en silencio, automático y en bucle.
- * - Archivo de video (.mp4, .webm, .ogg, .mov, .m4v): etiqueta <video>.
+ * - YouTube o Vimeo: reproductor del sitio (iframe), con sus controles.
+ * - Archivo de video (.mp4, .webm, .ogg, .mov, .m4v): etiqueta <video> con controles.
+ * Arrancan solos en silencio (los navegadores bloquean el autoplay con sonido) y en bucle;
+ * el sonido se activa con el control de volumen del reproductor.
  * - Cualquier otra cosa: null (no se muestra video, solo el póster).
  *
  * La URL del iframe se arma aquí a partir del identificador validado del video,
@@ -51,7 +53,7 @@ export function analizarVideoEquipo(valor: string | null | undefined): VideoEqui
     // loop en YouTube requiere repetir el id en playlist; se ignoran listas y mixes del enlace
     const params = new URLSearchParams({
       autoplay: '1', mute: '1', loop: '1', playlist: idYoutube,
-      controls: '0', playsinline: '1', rel: '0', modestbranding: '1'
+      controls: '1', playsinline: '1', rel: '0', modestbranding: '1'
     });
     const inicio = segundosDeInicio(url.searchParams.get('t') ?? url.searchParams.get('start'));
     if (inicio) params.set('start', String(inicio));
@@ -63,7 +65,8 @@ export function analizarVideoEquipo(valor: string | null | undefined): VideoEqui
     const partes = url.pathname.split('/').filter(Boolean);
     const i = partes.findIndex(p => /^\d+$/.test(p));
     if (i === -1) return null;
-    const params = new URLSearchParams({ autoplay: '1', muted: '1', loop: '1', background: '1' });
+    // Sin background=1: ese modo oculta los controles y no permite activar el sonido
+    const params = new URLSearchParams({ autoplay: '1', muted: '1', loop: '1' });
     const hash = url.searchParams.get('h') ?? (partes[i + 1] && /^[a-f0-9]+$/i.test(partes[i + 1]) ? partes[i + 1] : null);
     if (hash) params.set('h', hash);
     return { tipo: 'embed', proveedor: 'vimeo', url: `https://player.vimeo.com/video/${partes[i]}?${params}` };
