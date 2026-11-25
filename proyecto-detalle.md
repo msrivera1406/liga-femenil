@@ -10,7 +10,7 @@
 ## 2. Decisiones de Arquitectura y Stack Tecnológico
 * **Frontend:** Angular (Standalone Components, TypeScript estricto, Mobile-First).
 * **Backend Core:** PHP 8.2 servido en Apache (XAMPP local) con conexión `mysqli` y consultas preparadas a MariaDB 10.4 (`liga_femenil_db`, cotejamiento `utf8mb4_unicode_ci`) y phpMyAdmin. **Sin contenedores Docker.**
-* **Microservicio IA Satélite:** Python 3.10+ con Flask corriendo en `http://localhost:5000` (`ai-service/`). Ofrece OCR multimodal de cédulas manuscritas (Gemini) con matching difuso contra la plantilla, parser de incidencias por voz y generación de contenido para Instagram. Requiere `GEMINI_API_KEY` en `ai-service/.env` (no se versiona).
+* **Microservicio IA Satélite:** Python 3.10+ con Flask corriendo en `http://localhost:5001` (`ai-service/`). Ofrece OCR multimodal de cédulas manuscritas (Gemini) con matching difuso contra la plantilla, parser de incidencias por voz y generación de contenido para Instagram. Requiere `GEMINI_API_KEY` en `ai-service/.env` (no se versiona).
 * **Desacoplamiento del equipo (2 desarrolladores):**
   * **Compañero (Backend):** Base de datos, API en PHP, transacciones de partidos y servicio Python.
   * **Usuario (Frontend):** UI/UX en Angular, maquetación, animaciones, servicios reactivos y consumo de la API.
@@ -131,7 +131,7 @@ La sesión es una cookie `HttpOnly` de PHP; el frontend la envía con `withCrede
 
 Archivos de apoyo: `comun.php` (CORS, conexión, sesión y roles) y `validaciones.php` (reglas de jugadoras y entrenadores).
 
-**Servicio de IA (`ai-service/`, Flask, `http://localhost:5000/api`):** `GET /health`, `POST /cedula/scan`, `POST /voice/parse-incident`, `POST /voice/process-audio` y `POST /ig/generate-content`.
+**Servicio de IA (`ai-service/`, Flask, `http://localhost:5001/api`):** `GET /health`, `POST /cedula/scan`, `POST /voice/parse-incident`, `POST /voice/process-audio` y `POST /ig/generate-content`.
 
 ---
 
@@ -154,7 +154,7 @@ Archivos de apoyo: `comun.php` (CORS, conexión, sesión y roles) y `validacione
 ## 10. Puesta en Marcha Local
 1. Iniciar Apache y MySQL de XAMPP (`sudo /opt/lampp/lampp start`).
 2. Crear la base `liga_femenil_db` (`utf8mb4_unicode_ci`) e importar `database/liga.sql`.
-3. Servicio de IA: crear `ai-service/.env` con `GEMINI_API_KEY=...` y ejecutar `cd ai-service && venv/bin/python app.py`. No arranca solo al reiniciar la máquina.
+3. Servicio de IA: crear `ai-service/.env` con `GEMINI_API_KEY=...` y ejecutar `cd ai-service && PORT=5001 venv/bin/python app.py` (el 5000 lo usa otro proyecto en Docker). No arranca solo al reiniciar la máquina.
 4. Frontend: `cd frontend && npm install && npm start` y abrir `http://localhost:4200`.
 
 Credenciales de demostración en `frontend/README.md`.

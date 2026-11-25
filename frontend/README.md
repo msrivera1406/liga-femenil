@@ -19,7 +19,7 @@ npm test         # pruebas con Vitest
 | Variable | Descripción |
 |---|---|
 | `apiUrl` | Endpoint de Instagram (`http://localhost/liga-femenil/backend/api`) |
-| `aiApiUrl` | Servicio de IA Flask (`http://localhost:5000/api`) |
+| `aiApiUrl` | Servicio de IA Flask (`http://localhost:5001/api`) |
 | `backendUrl` | PHP del backend (`auth.php`, `consulta.php`, `registrar.php`, `modificar.php`, `subir_imagen.php`) |
 | `mocks.instagram` | `true` muestra las publicaciones de muestra de `src/app/core/mocks/instagram.mock.ts` |
 
