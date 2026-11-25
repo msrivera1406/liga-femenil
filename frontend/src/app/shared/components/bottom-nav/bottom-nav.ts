@@ -5,7 +5,7 @@ import { RouterModule } from '@angular/router';
 interface NavItem {
   path: string;
   label: string;
-  icon: 'home' | 'calendar' | 'trophy' | 'community' | 'shield';
+  icon: 'home' | 'calendar' | 'trophy' | 'community';
 }
 
 @Component({

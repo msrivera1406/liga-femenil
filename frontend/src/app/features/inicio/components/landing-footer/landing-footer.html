@@ -1,4 +1,3 @@
-<!-- 7. FOOTER EDITORIAL -->
 <footer class="app-footer">
   <div class="container footer-container">
     <div class="footer-brand-col">
@@ -11,23 +10,35 @@
         Torneo oficial de Fútbol 7 amateur, Ciudad de México.
       </p>
     </div>
-    <div class="footer-links-col">
+
+    <nav class="footer-links-col" aria-label="Navegación del sitio">
       <span class="footer-col-title">Navegación</span>
       <a routerLink="/inicio">Inicio</a>
       <a routerLink="/jornadas">Calendario y Jornadas</a>
-      <a routerLink="/posiciones">Tabla de Clasificación</a>
-      <a routerLink="/comunidad">Comunidad & Entrenadores</a>
-    </div>
+      <a routerLink="/posiciones">Tabla de Posiciones</a>
+      <a routerLink="/comunidad" fragment="nuestros-equipos">Clubes y Comunidad</a>
+      <a routerLink="/inicio" fragment="servicios">Staff de Entrenadores</a>
+    </nav>
+
     <div class="footer-links-col">
-      <span class="footer-col-title">Privacidad & Legal</span>
+      <span class="footer-col-title">Nuestros Pilares</span>
       <span>Doble capa de identidad</span>
-      <span>Aviso de Privacidad Ley ARCO</span>
-      <span>Protocolo de Cero Tolerancia</span>
+      <span>Modo Ghost Player</span>
+      <span>Datos de salud protegidos</span>
+      <a routerLink="/comunidad" fragment="unete-a-nosotros">Bolsa de jugadoras independientes</a>
+    </div>
+
+    <div class="footer-links-col">
+      <span class="footer-col-title">Contacto</span>
+      <a [href]="contacto.instagramUrl" target="_blank" rel="noopener noreferrer">Instagram · &#64;{{ contacto.instagramUsuario }}</a>
+      <a [href]="whatsappUrl" target="_blank" rel="noopener noreferrer">WhatsApp de la Directora</a>
+      <a [href]="'mailto:' + contacto.correo">{{ contacto.correo }}</a>
+      <a routerLink="/login" class="footer-access-link">Acceso a equipos →</a>
     </div>
   </div>
   <div class="footer-bottom">
     <div class="container footer-bottom-inner">
-      <span>© 2026 Liga de Fútbol Mujeres Diversas México. Todos los derechos reservados.</span>
+      <span>© {{ anio }} Liga de Fútbol Mujeres Diversas México. Todos los derechos reservados.</span>
       <span>CDMX, México</span>
     </div>
   </div>

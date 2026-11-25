@@ -5,6 +5,7 @@ import { ActivatedRoute, Router } from '@angular/router';
 import { take } from 'rxjs';
 import { AuthService } from '../../../core/services';
 import { Usuario } from '../../../core/models';
+import { enlaceWhatsApp } from '../../../core/config/contacto';
 
 @Component({
   selector: 'app-login',
@@ -42,14 +43,9 @@ export class LoginComponent {
   }
 
   // Enlace directo a WhatsApp de la Directora con número configurable y mensaje pre-llenado
-  private directoraWhatsApp = '525598765432';
-  private prefilledMessage = encodeURIComponent(
+  readonly whatsappUrl = enlaceWhatsApp(
     'Hola Directora, solicito apoyo para restablecer la contraseña de mi cuenta de acceso a la plataforma oficial.'
   );
-
-  get whatsappUrl(): string {
-    return `https://wa.me/${this.directoraWhatsApp}?text=${this.prefilledMessage}`;
-  }
 
   togglePasswordVisibility(): void {
     this.showPassword.update(v => !v);

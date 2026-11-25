@@ -25,7 +25,10 @@
   padding-bottom: 40px;
 
   @media (min-width: 768px) {
-    grid-template-columns: 1.5fr 1fr 1fr;
+    grid-template-columns: repeat(2, 1fr);
+  }
+  @media (min-width: 1024px) {
+    grid-template-columns: 1.4fr 1fr 1fr 1fr;
   }
 }
 
@@ -83,6 +86,11 @@
 
   a:hover {
     color: #D96552;
+  }
+  .footer-access-link {
+    margin-top: 4px;
+    font-weight: 700;
+    color: #165644;
   }
 }
 
