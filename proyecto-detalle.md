@@ -146,7 +146,7 @@ Archivos de apoyo: `comun.php` (CORS, conexión, sesión y roles) y `validacione
 * **Pendiente:**
   1. Probar desde la pantalla el escaneo de cédula y el dictado por voz guardando actas reales.
   2. Apagar el modo debug de Flask y limitarlo a `127.0.0.1` (hoy escucha en toda la red).
-  3. Sustituir los datos de relleno de las jugadoras (nombre legal, teléfonos y tipo de sangre) y dar una contraseña propia a cada capitana.
+  3. Dar una contraseña propia a cada capitana. Los datos personales y médicos de las 165 jugadoras de `liga.sql` son ficticios (teléfonos `55 0XXX XXXX`, que no existen en México).
   4. Si se publica en internet: URLs, CORS, cookies seguras y permisos de `backend/uploads/` para el servidor.
 
 ---
