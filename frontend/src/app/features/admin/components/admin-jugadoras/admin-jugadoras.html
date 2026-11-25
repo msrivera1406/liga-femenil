@@ -83,8 +83,9 @@
                 class="styled-filter-select select-club"
                 [ngModel]="jugadorasClubFilter()" 
                 (ngModelChange)="jugadorasClubFilter.set($event)">
-                <option value="todos">Todos los Clubes ({{ jugadorasPlanteles().length }})</option>
-                <option *ngFor="let eq of equiposList()" [value]="eq.id">{{ eq.nombre }}</option>
+                <option [ngValue]="'todos'">Todos los Clubes ({{ jugadorasPlanteles().length }})</option>
+                <!-- ngValue conserva el id como número; [value] lo volvía texto y el filtro nunca coincidía -->
+                <option *ngFor="let eq of equiposList()" [ngValue]="eq.id">{{ eq.nombre }}</option>
               </select>
             </div>
 
