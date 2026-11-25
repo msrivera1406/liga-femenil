@@ -17,7 +17,6 @@ def test_real_cedula_pdf():
 
     print(f"Leídos {len(pdf_bytes)} bytes de la cédula PDF.")
     
-    # Roster simulado de jugadoras registradas en base de datos para probar fuzzy matching
     mock_roster_local = [
         {"id": 101, "nombre": "Laura Sánchez", "dorsal": 9},
         {"id": 102, "nombre": "Valeria Martínez", "dorsal": 10},

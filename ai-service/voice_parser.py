@@ -130,7 +130,6 @@ Tu tarea:
         if not extraction:
             raise RuntimeError("No se pudo interpretar el audio dictado con los modelos de Gemini.")
 
-        # Reconciliar con el partido y planteles oficiales
         result = self._reconcile_with_match(
             extraction=extraction,
             equipo_local=equipo_local,
@@ -165,7 +164,6 @@ Tu tarea:
         extraction: Optional[VoiceIncidentExtraction] = None
         model_used = "rule_based_fallback"
 
-        # 1. Intentar con Gemini si la API key está presente
         if self.client:
             for model_name in MODELS_CASCADE:
                 try:
@@ -201,12 +199,10 @@ Transcripción de audio a interpretar:
                 except Exception as e:
                     logger.warning(f"[Voice NLU] Falló modelo {model_name}: {e}")
 
-        # 2. Si no se obtuvo con Gemini, aplicar parser por reglas y expresiones regulares
         if not extraction:
             extraction = self._rule_based_parse(clean_text, minuto_actual)
             model_used = "regex_rule_engine"
 
-        # 3. Conciliar equipo ('local' vs 'visitante') y jugadora del roster oficial
         result = self._reconcile_with_match(
             extraction=extraction,
             equipo_local=equipo_local,
@@ -225,7 +221,6 @@ Transcripción de audio a interpretar:
         """Motor de respaldo por reglas y regex en español"""
         t = text.lower()
         
-        # Determinar tipo
         tipo = "desconocido"
         if "gol" in t or "anotó" in t or "anotacion" in t or "anotación" in t:
             tipo = "gol"
@@ -238,15 +233,12 @@ Transcripción de audio a interpretar:
         elif "falta" in t or "tiro libre" in t:
             tipo = "falta"
 
-        # Minuto
         min_match = re.search(r"minuto\s*(\d{1,2})", t)
         minuto = int(min_match.group(1)) if min_match else default_minute
 
-        # Dorsal
         dorsal_match = re.search(r"(?:dorsal|número|numero|no\.?|#)\s*(\d{1,2})", t)
         dorsal = int(dorsal_match.group(1)) if dorsal_match else None
 
-        # Tipo de gol
         tipo_gol = "jugada"
         if "penal" in t:
             tipo_gol = "penal"
@@ -277,8 +269,6 @@ Transcripción de audio a interpretar:
         minuto_actual: int
     ) -> Dict[str, Any]:
         """Empareja los datos extraídos con el contexto del partido activo"""
-        # 1. VERIFICACIÓN DE RELEVANCIA
-        # Si el audio es irrelevante, ruido o 'desconocido', descartar inmediatamente sin crear incidencias ni goles
         is_valid = getattr(extraction, "es_incidencia_valida", True)
         if not is_valid or extraction.tipo in ("desconocido", None, "", "otro", "ninguno"):
             logger.info(f"Audio descartado por no ser acción deportiva: '{extraction.resumen}'")
@@ -304,7 +294,6 @@ Transcripción de audio a interpretar:
         loc_roster = equipo_local.get("roster", []) if equipo_local else []
         vis_roster = equipo_visitante.get("roster", []) if equipo_visitante else []
 
-        # Determinar equipo
         target_side: Optional[str] = None
         target_team_name: Optional[str] = None
         target_team_id: Optional[int] = None
@@ -312,7 +301,6 @@ Transcripción de audio a interpretar:
 
         mencionado = (extraction.equipo_mencionado or "").lower()
 
-        # Palabras clave directas
         if "local" in mencionado or "casa" in mencionado:
             target_side = "local"
         elif "visitante" in mencionado or "visita" in mencionado:
@@ -325,7 +313,6 @@ Transcripción de audio a interpretar:
             elif score_vis >= 55:
                 target_side = "visitante"
 
-        # Si aún no se detectó el equipo, buscar en los dorsales/nombres de ambos rosters
         if not target_side and extraction.dorsal is not None:
             in_loc = any(str(p.get("dorsal")) == str(extraction.dorsal) for p in loc_roster)
             in_vis = any(str(p.get("dorsal")) == str(extraction.dorsal) for p in vis_roster)
@@ -334,7 +321,6 @@ Transcripción de audio a interpretar:
             elif in_vis and not in_loc:
                 target_side = "visitante"
 
-        # Asignar equipo definitivo (o fallback al local si no se pudo determinar)
         if target_side == "visitante":
             target_team_name = vis_nombre
             target_team_id = equipo_visitante.get("id") if equipo_visitante else None
@@ -345,12 +331,10 @@ Transcripción de audio a interpretar:
             target_team_id = equipo_local.get("id") if equipo_local else None
             target_roster = loc_roster
 
-        # Buscar jugadora en el roster
         matched_player_id = None
         matched_player_name = extraction.jugadora_nombre
         matched_dorsal = extraction.dorsal
 
-        # 1. Búsqueda por dorsal exacto
         if extraction.dorsal is not None and target_roster:
             found_by_dorsal = next(
                 (p for p in target_roster if str(p.get("dorsal")) == str(extraction.dorsal)), 
@@ -366,7 +350,6 @@ Transcripción de audio a interpretar:
                 )
                 matched_dorsal = found_by_dorsal.get("dorsal")
 
-        # 2. Búsqueda por nombre fuzzy si no hubo dorsal o se quiere validar
         if not matched_player_id and extraction.jugadora_nombre and target_roster:
             match_res = match_player_name(extraction.jugadora_nombre, target_roster, threshold=60.0)
             if match_res.get("matched"):
@@ -375,7 +358,6 @@ Transcripción de audio a interpretar:
                 if match_res.get("dorsal_oficial") is not None:
                     matched_dorsal = match_res.get("dorsal_oficial")
 
-        # Fallback de nombre si no hay match
         if not matched_player_name:
             if matched_dorsal is not None:
                 matched_player_name = f"Jugadora #{matched_dorsal}"
@@ -384,7 +366,6 @@ Transcripción de audio a interpretar:
 
         minuto_final = extraction.minuto if extraction.minuto and 0 < extraction.minuto <= 50 else minuto_actual
 
-        # Generar texto de resumen amigable
         texto_resumen = ""
         if extraction.tipo == "gol":
             tipo_label = f" ({extraction.tipo_gol})" if extraction.tipo_gol and extraction.tipo_gol != "jugada" else ""

@@ -8,7 +8,6 @@ from google.genai import types
 from google.genai.errors import APIError, ClientError
 from dotenv import load_dotenv
 
-# Cargar variables de entorno automáticamente
 load_dotenv()
 
 from schemas import CedulaArbitralExtraction
@@ -18,8 +17,6 @@ from fuzzy_matcher import reconcile_team_players
 logger = logging.getLogger("cedula_scanner")
 logging.basicConfig(level=logging.INFO, format="%(asctime)s [%(levelname)s] %(message)s")
 
-# Lista de modelos en orden de prioridad y resiliencia
-# Modelos ligeros de última generación con menor saturación y alta capacidad multimodal
 MODELS_CASCADE = [
     "gemini-flash-lite-latest",
     "gemini-3.1-flash-lite",
@@ -108,14 +105,11 @@ class CedulaScannerService:
                     if not response.text:
                         raise ValueError(f"El modelo {model_name} devolvió una respuesta vacía.")
 
-                    # Parsear el JSON devuelto
                     raw_json = json.loads(response.text)
                     validated_extraction = CedulaArbitralExtraction(**raw_json).model_dump()
 
-                    # Validaciones matemáticas y de integridad
                     validation_report = validate_match_sheet(validated_extraction)
 
-                    # Reconciliación con listas oficiales de jugadoras (si se proporcionaron)
                     if roster_local:
                         validated_extraction["equipo_local"]["titulares"] = reconcile_team_players(
                             validated_extraction["equipo_local"]["titulares"], roster_local
@@ -158,8 +152,6 @@ class CedulaScannerService:
                         time.sleep(backoff_seconds)
                         backoff_seconds *= 2.0
                     else:
-                        # Si no es un error recuperable o ya se agotaron los intentos, saltar al siguiente modelo
                         break
 
-        # Si todos los modelos de la cascada fallaron
         raise RuntimeError(f"No fue posible procesar la cédula tras probar todos los modelos de respaldo. Último error: {last_error}")

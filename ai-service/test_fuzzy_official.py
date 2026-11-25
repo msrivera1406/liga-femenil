@@ -1,6 +1,5 @@
 from fuzzy_matcher import match_player_name
 
-# Probar variaciones realistas de cómo un árbitro escribiría a mano a las jugadoras de QUEER GOALS
 roster_queer_goals = [
     {"id": 1, "nombre": "Mariana López Hernández", "dorsal": 1},
     {"id": 2, "nombre": "Daniela Ramírez Cruz", "dorsal": 2},

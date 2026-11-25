@@ -11,7 +11,6 @@ from schemas import IGContentOutput
 
 logger = logging.getLogger("ig_generator")
 
-# Modelos disponibles en cascada de menor latencia a mayor
 MODELS_CASCADE = [
     "gemini-flash-lite-latest",
     "gemini-2.5-flash",
@@ -24,19 +23,19 @@ def remove_emojis(text: str) -> str:
         return ""
     emoji_pattern = re.compile(
         "["
-        "\U0001F600-\U0001F64F"  # emoticons
-        "\U0001F300-\U0001F5FF"  # symbols & pictographs
-        "\U0001F680-\U0001F6FF"  # transport & map
-        "\U0001F1E0-\U0001F1FF"  # flags
+        "\U0001F600-\U0001F64F"
+        "\U0001F300-\U0001F5FF"
+        "\U0001F680-\U0001F6FF"
+        "\U0001F1E0-\U0001F1FF"
         "\U00002702-\U000027B0"
         "\U000024C2-\U0001F251"
-        "\U0001F900-\U0001F9FF"  # supplemental symbols
-        "\U0001FA00-\U0001FA6F"  # chess symbols
-        "\U0001FA70-\U0001FAFF"  # symbols & pictographs ext-a
-        "\U00002600-\U000026FF"  # misc symbols
-        "\U00002B50"             # star
-        "\U0000200D"             # zero width joiner
-        "\U0000FE0F"             # variation selector
+        "\U0001F900-\U0001F9FF"
+        "\U0001FA00-\U0001FA6F"
+        "\U0001FA70-\U0001FAFF"
+        "\U00002600-\U000026FF"
+        "\U00002B50"
+        "\U0000200D"
+        "\U0000FE0F"
         "]+",
         flags=re.UNICODE
     )
@@ -114,7 +113,6 @@ class IGContentGenerator:
         tabla_posiciones = tabla_posiciones or []
         jugadora_destacada = jugadora_destacada or {}
 
-        # Construir prompt detallado
         prompt_parts = [
             f"Tipo de contenido solicitado: {tipo_contenido}",
             f"Formato visual destino: {formato} (ej: {'Historia vertical 9:16' if formato == 'story_9_16' else 'Publicación de Feed'})",
@@ -158,7 +156,6 @@ class IGContentGenerator:
         prompt_parts.append("RECUERDA: NO USES NINGÚN EMOJI en ninguna parte del JSON de salida.")
         full_user_prompt = "\n".join(prompt_parts)
 
-        # 1. Intentar con Gemini
         if self.client:
             from google.genai import types
             for model_name in MODELS_CASCADE:
@@ -187,7 +184,6 @@ class IGContentGenerator:
                 except Exception as e:
                     logger.warning(f"[IG Generator] Error con modelo {model_name}: {e}")
 
-        # 2. Modo Fallback inteligente (Sin conexión o error de Gemini)
         logger.info("[IG Generator] Usando fallback determinista de redacción.")
         fallback_data = self._generate_fallback(
             tipo_contenido=tipo_contenido,
@@ -309,7 +305,7 @@ class IGContentGenerator:
             llamado = "Consulta la tabla completa con estadísticas de goles y tarjetas en nuestro portal oficial."
             hashtags = ["#TablaDePosiciones", "#LigaMujeresDiversas", "#FutbolFemenil", "#RumboALaLiguilla", "#ComunidadDiversa"]
 
-        else: # resultados_jornada
+        else:
             titular = f"Resultados Oficiales - Jornada {jornada_numero}"
             subtitulo = f"Cierre de la jornada dominical del {fecha}"
             caption = (

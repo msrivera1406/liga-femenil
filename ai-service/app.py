@@ -5,7 +5,6 @@ from flask import Flask, request, jsonify
 from flask_cors import CORS
 from dotenv import load_dotenv
 
-# Cargar variables de entorno desde .env
 load_dotenv()
 
 from scanner_service import CedulaScannerService, MODELS_CASCADE
@@ -16,17 +15,14 @@ logging.basicConfig(level=logging.INFO, format="%(asctime)s [%(levelname)s] %(me
 logger = logging.getLogger("flask_app")
 
 app = Flask(__name__)
-# Permitir peticiones desde el frontend en localhost:4200 y cualquier origen local
 CORS(app, resources={r"/api/*": {"origins": "*"}})
 
-# Instanciar servicios de IA
 scanner = CedulaScannerService()
 voice_parser = VoiceIncidentParser()
 ig_generator = IGContentGenerator()
 
 @app.route("/api/health", methods=["GET"])
 def health():
-    """Endpoint de comprobación de salud y configuración"""
     has_key = bool(os.getenv("GEMINI_API_KEY"))
     return jsonify({
         "status": "healthy",
@@ -37,10 +33,6 @@ def health():
 
 @app.route("/api/cedula/scan", methods=["POST"])
 def scan_cedula_endpoint():
-    """
-    Endpoint principal para escanear y procesar la cédula física del árbitro.
-    Espera un archivo multipart ('file' o 'image') y opcionalmente 'roster_local' y 'roster_visitante'.
-    """
     file = request.files.get("file") or request.files.get("image")
     if not file:
         return jsonify({
@@ -51,7 +43,6 @@ def scan_cedula_endpoint():
     filename = file.filename or "cedula.jpg"
     mime_type = file.mimetype or "image/jpeg"
     
-    # Normalizar MIME types comunes
     if filename.lower().endswith(".pdf"):
         mime_type = "application/pdf"
     elif filename.lower().endswith(".png"):
@@ -59,7 +50,6 @@ def scan_cedula_endpoint():
     elif filename.lower().endswith((".jpg", ".jpeg")):
         mime_type = "image/jpeg"
 
-    # Leer bytes del archivo
     file_bytes = file.read()
     if not file_bytes:
         return jsonify({
@@ -67,7 +57,6 @@ def scan_cedula_endpoint():
             "error": "El archivo adjuntado está vacío."
         }), 400
 
-    # Parsear rosters opcionales para fuzzy matching
     roster_local = None
     roster_visitante = None
     
@@ -105,14 +94,6 @@ def scan_cedula_endpoint():
 
 @app.route("/api/voice/parse-incident", methods=["POST"])
 def parse_voice_incident_endpoint():
-    """
-    Endpoint para interpretar comandos y notas de voz de mesa de control en vivo.
-    Espera un JSON con:
-    - 'text' o 'transcript' (cadena de audio transcrita)
-    - 'equipo_local' (objeto con id, nombre y roster opcional)
-    - 'equipo_visitante' (objeto con id, nombre y roster opcional)
-    - 'minuto_actual' (entero, por defecto 20)
-    """
     payload = request.get_json(silent=True) or {}
     text = payload.get("text") or payload.get("transcript") or request.form.get("text") or ""
     
@@ -149,15 +130,6 @@ def parse_voice_incident_endpoint():
 
 @app.route("/api/voice/process-audio", methods=["POST"])
 def process_audio_endpoint():
-    """
-    Endpoint para procesar directamente un archivo de audio grabado en el navegador
-    con Gemini Multimodal Audio.
-    Espera multipart/form-data con:
-    - 'audio' o 'file': archivo de audio (ej: audio/webm, audio/ogg, audio/wav)
-    - 'equipo_local': JSON string con id, nombre y roster
-    - 'equipo_visitante': JSON string con id, nombre y roster
-    - 'minuto_actual': entero (por defecto 20)
-    """
     file = request.files.get("audio") or request.files.get("file")
     if not file:
         return jsonify({
@@ -174,7 +146,6 @@ def process_audio_endpoint():
 
     mime_type = file.mimetype or "audio/webm"
     
-    # Parsear contexto del partido
     equipo_local = None
     equipo_visitante = None
     
@@ -218,18 +189,6 @@ def process_audio_endpoint():
 
 @app.route("/api/ig/generate-content", methods=["POST"])
 def generate_ig_content_endpoint():
-    """
-    Endpoint para redactar contenido, copys editoriales y piezas para Instagram con IA.
-    Espera un JSON con:
-    - 'tipo_contenido': 'resultados_jornada', 'partido_destacado', 'tabla_posiciones', 'goleadora_jornada', 'portera_segura'
-    - 'formato': 'feed_4_5', 'cuadrado_1_1', 'story_9_16'
-    - 'tono': 'emocionante', 'comunitario', 'institucional'
-    - 'jornada_numero': int (ej: 1)
-    - 'fecha': str
-    - 'datos_partidos': list
-    - 'tabla_posiciones': list
-    - 'jugadora_destacada': dict
-    """
     payload = request.get_json(silent=True) or {}
     tipo_contenido = payload.get("tipo_contenido", "resultados_jornada")
     formato = payload.get("formato", "feed_4_5")

@@ -22,24 +22,20 @@ def match_player_name(extracted_name: str, roster: List[Dict[str, Any]], thresho
             "tipo_match": "sin_datos"
         }
 
-    # Nombres en el roster
     choices = [p.get("nombre", "") for p in roster]
     
-    # Intento 1: token_sort_ratio (inmune al orden de palabras 'Martínez Valeria' vs 'Valeria Martínez')
     best_match = process.extractOne(
         clean_extracted, 
         choices, 
         scorer=fuzz.token_sort_ratio
     )
     
-    # Intento 2: partial_ratio (útil para abreviaturas tipo 'V. Martínez' o 'Valeria M')
     best_partial = process.extractOne(
         clean_extracted,
         choices,
         scorer=fuzz.partial_ratio
     )
 
-    # Elegir el mejor score con preferencia por token_sort si son cercanos
     score = 0.0
     matched_name = None
     if best_match and best_partial:
@@ -54,7 +50,6 @@ def match_player_name(extracted_name: str, roster: List[Dict[str, Any]], thresho
         matched_name = best_match[0]
 
     if score >= threshold and matched_name:
-        # Buscar el objeto jugadora completo
         player_obj = next((p for p in roster if p.get("nombre") == matched_name), None)
         return {
             "matched": True,

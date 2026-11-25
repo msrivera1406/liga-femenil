@@ -11,19 +11,16 @@ def validate_match_sheet(data: Dict[str, Any]) -> Dict[str, Any]:
     visitante_data = data.get("equipo_visitante", {})
     marcador = data.get("marcador_final", {})
 
-    # 1. Suma de goles de jugadoras locales
     titulares_local = local_data.get("titulares", [])
     cambios_local = local_data.get("cambios", [])
     goles_calculados_local = sum(int(p.get("goles", 0) or 0) for p in (titulares_local + cambios_local))
     goles_marcador_local = int(marcador.get("local", 0) or 0)
 
-    # 2. Suma de goles de jugadoras visitantes
     titulares_vis = visitante_data.get("titulares", [])
     cambios_vis = visitante_data.get("cambios", [])
     goles_calculados_vis = sum(int(p.get("goles", 0) or 0) for p in (titulares_vis + cambios_vis))
     goles_marcador_vis = int(marcador.get("visitante", 0) or 0)
 
-    # Verificar coincidencia matemática en local
     local_goals_match = (goles_calculados_local == goles_marcador_local)
     if not local_goals_match:
         warnings.append(
@@ -32,7 +29,6 @@ def validate_match_sheet(data: Dict[str, Any]) -> Dict[str, Any]:
             f"no coincide con el marcador final registrado ({goles_marcador_local})."
         )
 
-    # Verificar coincidencia matemática en visitante
     visitante_goals_match = (goles_calculados_vis == goles_marcador_vis)
     if not visitante_goals_match:
         warnings.append(
@@ -41,7 +37,6 @@ def validate_match_sheet(data: Dict[str, Any]) -> Dict[str, Any]:
             f"no coincide con el marcador final registrado ({goles_marcador_vis})."
         )
 
-    # 3. Validar firmas de capitanes
     firma_local = data.get("firma_capitan_local", False)
     firma_vis = data.get("firma_capitan_visitante", False)
     if not firma_local:
@@ -49,7 +44,6 @@ def validate_match_sheet(data: Dict[str, Any]) -> Dict[str, Any]:
     if not firma_vis:
         warnings.append("Falta la firma del capitán del equipo visitante en la cédula física.")
 
-    # 4. Validar sanciones disciplinarias (doble amarilla)
     for p in (titulares_local + cambios_local):
         if int(p.get("ta", 0) or 0) >= 2 and int(p.get("tr", 0) or 0) == 0:
             warnings.append(
