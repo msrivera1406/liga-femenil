@@ -51,8 +51,8 @@
   }
 
   .brand-crest {
-    width: 46px;
-    height: 46px;
+    width: 52px;
+    height: 52px;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -74,18 +74,21 @@
 
     .title {
       font-family: $font-display;
-      font-weight: 700;
-      font-size: 15px;
-      letter-spacing: -0.01em;
+      font-weight: 700; // 700 es el máximo de Fraunces que carga la app
+      font-size: 18.5px;
+      letter-spacing: -0.005em;
+      // Contorno del mismo color: engrosa el trazo sin cargar otro peso de la fuente
+      -webkit-text-stroke: 0.45px currentColor;
       color: $text-primary;
       text-shadow: 0 1px 4px rgba(254, 250, 243, 0.9), 0 0 10px rgba(254, 250, 243, 0.7);
       white-space: nowrap;
     }
 
     .subtitle {
-      font-size: 8.5px;
+      font-size: 10.5px;
       font-weight: 800;
-      letter-spacing: 0.08em;
+      letter-spacing: 0.07em;
+      margin-top: 1px;
       background: linear-gradient(90deg, #D96552 0%, #67A2C5 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
