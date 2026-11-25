@@ -2027,3 +2027,28 @@
     line-height: 1.5;
   }
 }
+
+// Estadísticas del club: avisos sin datos y estado con suspendidas
+.stats-empty-note {
+  padding: 12px 14px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #7A726B;
+  text-align: center;
+}
+.badge-status-ok.badge-status-alert {
+  background: rgba(217, 101, 82, 0.12);
+  color: #B84735;
+}
+
+// Banner de elegibilidad cuando hay jugadoras suspendidas
+.eligibility-status-banner.banner-alert {
+  background: linear-gradient(135deg, rgba(217, 101, 82, 0.1), rgba(217, 101, 82, 0.04)) !important;
+  border-color: rgba(217, 101, 82, 0.35) !important;
+  .status-icon-glow {
+    background: #D96552 !important;
+  }
+  strong {
+    color: #B84735 !important;
+  }
+}

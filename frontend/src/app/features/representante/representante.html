@@ -307,7 +307,11 @@
               <span class="kpi-val emerald">{{ statsGolesFavor() }}</span>
               <span class="kpi-sub">({{ statsPromedioGf() }} / PJ)</span>
             </div>
-            <span class="kpi-footer-note">Mejor ofensiva del torneo</span>
+            <span class="kpi-footer-note">
+              @if (rankingOfensiva() === 1) { Mejor ofensiva del torneo }
+              @else if (rankingOfensiva()) { {{ rankingOfensiva() }}.º lugar en goles a favor }
+              @else { Sin partidos jugados }
+            </span>
           </div>
         </div>
 
@@ -333,9 +337,12 @@
             <span class="kpi-label">TARJETAS ACUMULADAS</span>
             <div class="kpi-val-row">
               <span class="kpi-val gold">{{ statsTotalAmarillas() }} 🟨</span>
-              <span class="kpi-sub">· 0 🟥</span>
+              <span class="kpi-sub">· {{ statsTotalRojas() }} 🟥</span>
             </div>
-            <span class="kpi-footer-note">Sin jugadoras en capilla</span>
+            <span class="kpi-footer-note">
+              @if (statsEnCapilla() === 0) { Sin jugadoras en capilla }
+              @else { {{ statsEnCapilla() }} {{ statsEnCapilla() === 1 ? 'jugadora' : 'jugadoras' }} en capilla }
+            </span>
           </div>
         </div>
 
@@ -349,10 +356,10 @@
           <div class="kpi-content">
             <span class="kpi-label">PLANTEL HABILITADO</span>
             <div class="kpi-val-row">
-              <span class="kpi-val emerald">100%</span>
+              <span class="kpi-val" [class.emerald]="statsSuspendidas() === 0">{{ statsHabilitado() }}%</span>
               <span class="kpi-sub">Elegibles</span>
             </div>
-            <span class="kpi-footer-note">0 suspendidas para la Jornada {{ currentJornada()?.numero_jornada || '5' }}</span>
+            <span class="kpi-footer-note">{{ statsSuspendidas() }} {{ statsSuspendidas() === 1 ? 'suspendida' : 'suspendidas' }} {{ proximaJornadaClub() ? 'para la Jornada ' + proximaJornadaClub() : 'para el siguiente partido' }}</span>
           </div>
         </div>
       </div>
@@ -375,6 +382,9 @@
 
           <!-- Lista de Goleadoras del Club -->
           <div class="scorers-list">
+            @if (clubGoleadoras().length === 0) {
+              <p class="stats-empty-note">Todavía no hay goles con anotadora registrada en las actas.</p>
+            }
             <div class="scorer-item" *ngFor="let g of clubGoleadoras(); let i = index">
               <div class="scorer-rank-badge" [class.rank-1]="i === 0">
                 #{{ i + 1 }}
@@ -382,8 +392,8 @@
 
               <div class="scorer-avatar">
                 <img *ngIf="g.foto_url" [src]="g.foto_url" [alt]="g.nombre" />
-                <span *ngIf="!g.foto_url" class="avatar-placeholder">#{{ g.dorsal }}</span>
-                <span class="dorsal-tag">#{{ g.dorsal }}</span>
+                <span *ngIf="!g.foto_url" class="avatar-placeholder">#{{ g.dorsal ?? '–' }}</span>
+                <span class="dorsal-tag" *ngIf="g.dorsal !== null">#{{ g.dorsal }}</span>
               </div>
 
               <div class="scorer-info">
@@ -393,9 +403,9 @@
                 </div>
                 <!-- Barra de progreso visual de goles -->
                 <div class="scorer-bar-wrap">
-                  <div class="scorer-bar-fill" [style.width.%]="(g.goles / statsGolesFavor()) * 100"></div>
+                  <div class="scorer-bar-fill" [style.width.%]="(g.goles / maxGolesJugadora()) * 100"></div>
                 </div>
-                <span class="scorer-percent-note">{{ g.partidosConGol }} de {{ miPosicion()?.pj || 4 }} partidos con gol</span>
+                <span class="scorer-percent-note">{{ g.partidosConGol }} de {{ miPosicion()?.pj ?? 0 }} partidos con gol</span>
               </div>
 
               <div class="scorer-goals-box">
@@ -404,6 +414,9 @@
               </div>
             </div>
           </div>
+          @if (golesSinAnotadora() > 0) {
+            <p class="stats-empty-note">{{ golesSinAnotadora() }} {{ golesSinAnotadora() === 1 ? 'gol' : 'goles' }} sin anotadora registrada en el acta.</p>
+          }
         </article>
 
         <!-- Tarjeta 2: Semáforo Disciplinario y Fair Play -->
@@ -416,11 +429,13 @@
                 <span class="module-subtitle">Estatus de amonestaciones y elegibilidad arbitral</span>
               </div>
             </div>
-            <span class="badge-status-ok">🟢 0 Suspendidas</span>
+            <span class="badge-status-ok" [class.badge-status-alert]="statsSuspendidas() > 0">
+              {{ statsSuspendidas() > 0 ? '🔴' : '🟢' }} {{ statsSuspendidas() }} {{ statsSuspendidas() === 1 ? 'Suspendida' : 'Suspendidas' }}
+            </span>
           </div>
 
           <!-- Banner de estado para la próxima jornada -->
-          <div class="eligibility-status-banner">
+          <div class="eligibility-status-banner" [class.banner-alert]="statsSuspendidas() > 0">
             <div class="status-icon-glow">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
                 <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
@@ -428,8 +443,13 @@
               </svg>
             </div>
             <div class="status-text-block">
-              <strong>Plantel 100% Habilitado para la Jornada {{ currentJornada()?.numero_jornada || '5' }}</strong>
-              <span>Ninguna jugadora tiene suspensión activa por tarjeta roja ni acumulación de 3 amarillas.</span>
+@if (statsSuspendidas() === 0) {
+                <strong>Plantel {{ statsHabilitado() }}% Habilitado {{ proximaJornadaClub() ? 'para la Jornada ' + proximaJornadaClub() : 'para el siguiente partido' }}</strong>
+                <span>Ninguna jugadora tiene suspensión activa por tarjeta roja ni acumulación de 3 amarillas.</span>
+              } @else {
+                <strong>{{ statsSuspendidas() }} {{ statsSuspendidas() === 1 ? 'jugadora suspendida' : 'jugadoras suspendidas' }} {{ proximaJornadaClub() ? 'para la Jornada ' + proximaJornadaClub() : 'para el siguiente partido' }}</strong>
+                <span>Por tarjeta roja o por completar 3 amarillas en el último partido.</span>
+              }
             </div>
           </div>
 
@@ -441,21 +461,31 @@
               <span>Riesgo</span>
             </div>
 
+            @if (clubAmonestadas().length === 0) {
+              <p class="stats-empty-note">Ninguna jugadora tiene tarjetas registradas.</p>
+            }
             <div class="disciplinary-row" *ngFor="let am of clubAmonestadas()">
               <div class="disc-player-col">
-                <span class="disc-dorsal">#{{ am.dorsal }}</span>
+                <span class="disc-dorsal" *ngIf="am.dorsal !== null">#{{ am.dorsal }}</span>
                 <span class="disc-name">{{ am.nombre }}</span>
-                <span class="disc-pos">({{ am.posicion }})</span>
+                <span class="disc-pos" *ngIf="am.posicion">({{ am.posicion }})</span>
               </div>
 
               <div class="disc-cards-col">
-                <span class="yellow-card-chip">🟨</span>
-                <span class="cards-count-text">{{ am.amarillas }} {{ am.amarillas === 1 ? 'amarilla' : 'amarillas' }}</span>
+                @if (am.amarillas > 0) {
+                  <span class="yellow-card-chip">🟨</span>
+                  <span class="cards-count-text">{{ am.amarillas }} {{ am.amarillas === 1 ? 'amarilla' : 'amarillas' }}</span>
+                }
+                @if (am.rojas > 0) {
+                  <span class="cards-count-text">{{ am.amarillas > 0 ? '·' : '' }} {{ am.rojas }} 🟥 {{ am.rojas === 1 ? 'roja' : 'rojas' }}</span>
+                }
               </div>
 
               <div class="disc-risk-col">
-                <span class="risk-badge" [ngClass]="am.amarillas >= 2 ? 'risk-high' : 'risk-safe'">
-                  {{ am.amarillas >= 2 ? '⚠️ En Capilla' : '🟢 Seguro (' + (3 - am.amarillas) + ' libres)' }}
+                <span class="risk-badge" [ngClass]="am.suspendida || am.enCapilla ? 'risk-high' : 'risk-safe'">
+                  @if (am.suspendida) { 🔴 Suspendida }
+                  @else if (am.enCapilla) { ⚠ En Capilla }
+                  @else { 🟢 Seguro ({{ 2 - (am.amarillas % 3) }} {{ 2 - (am.amarillas % 3) === 1 ? 'libre' : 'libres' }}) }
                 </span>
               </div>
             </div>
@@ -463,13 +493,13 @@
             <!-- Estatus Fair Play Summary -->
             <div class="fairplay-summary-footer">
               <div class="fp-metric">
-                <span class="fp-label">PUNTOS FAIR PLAY</span>
-                <span class="fp-val">97 / 100</span>
+                <span class="fp-label">TARJETAS AMARILLAS</span>
+                <span class="fp-val">{{ statsTotalAmarillas() }} 🟨</span>
               </div>
               <div class="fp-divider"></div>
               <div class="fp-metric">
                 <span class="fp-label">TARJETAS ROJAS</span>
-                <span class="fp-val green">0 🟥</span>
+                <span class="fp-val" [class.green]="statsTotalRojas() === 0">{{ statsTotalRojas() }} 🟥</span>
               </div>
               <div class="fp-divider"></div>
               <div class="fp-metric">

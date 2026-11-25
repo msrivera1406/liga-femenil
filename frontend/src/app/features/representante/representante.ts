@@ -3,7 +3,7 @@ import { CommonModule } from '@angular/common';
 import { RouterModule } from '@angular/router';
 import { FormsModule } from '@angular/forms';
 import { AuthService, TorneoService, EquiposService, JugadorasService } from '../../core/services';
-import { PosicionTabla, Jornada, Partido, Equipo } from '../../core/models';
+import { PosicionTabla, Jornada, Partido, Equipo, JugadoraPublica } from '../../core/models';
 import { RepClubComponent } from './components/rep-club/rep-club';
 import { RepJugadorasComponent } from './components/rep-jugadoras/rep-jugadoras';
 
@@ -31,7 +31,13 @@ export interface AmonestadaClub {
   posicion: string;
   amarillas: number;
   rojas: number;
+  suspendida: boolean; // no puede jugar la siguiente fecha
+  enCapilla: boolean;  // a una amarilla de la suspensión
 }
+
+// Regla disciplinaria que anuncia el panel: 3 amarillas acumuladas = 1 fecha de suspensión;
+// una roja también suspende la siguiente fecha.
+const AMARILLAS_POR_SUSPENSION = 3;
 
 @Component({
   selector: 'app-representante',
@@ -111,124 +117,131 @@ export class RepresentanteComponent implements OnInit {
   // ==============================================
   // ESTADÍSTICAS OFICIALES DEL CLUB
   // ==============================================
-  statsGolesFavor = computed<number>(() => {
-    return this.miPosicion()?.gf ?? 15;
+  // Plantel público del club (la foto llega en null si la jugadora no autorizó su imagen)
+  plantel = signal<JugadoraPublica[]>([]);
+
+  // Partidos finalizados del club en orden cronológico, con sus incidencias (actas de la Directora)
+  private partidosJugados = computed(() => {
+    const eqId = this.miEquipoId();
+    return this.jornadas()
+      .slice()
+      .sort((a, b) => a.numero_jornada - b.numero_jornada)
+      .flatMap(j => (j.partidos ?? []).slice().sort((a, b) => a.horario.localeCompare(b.horario)))
+      .filter(p => p.estado === 'finalizado' && (p.equipo_local_id === eqId || p.equipo_visitante_id === eqId));
   });
 
-  statsGolesContra = computed<number>(() => {
-    return this.miPosicion()?.gc ?? 4;
+  // Incidencias de jugadoras del club en sus partidos jugados
+  private incidenciasClub = computed(() => {
+    const eqId = this.miEquipoId();
+    return this.partidosJugados().flatMap(p => (p.incidencias ?? []).filter(i => i.equipo_id === eqId).map(i => ({ ...i, partido_id: p.id })));
   });
 
-  statsPromedioGf = computed<string>(() => {
-    const gf = this.statsGolesFavor();
-    const pj = this.miPosicion()?.pj || 4;
-    return (gf / Math.max(pj, 1)).toFixed(1);
+  // Jornada del siguiente partido pendiente del club (a la que aplican las suspensiones)
+  proximaJornadaClub = computed<number | null>(() => {
+    const eqId = this.miEquipoId();
+    const jornada = this.jornadas()
+      .slice()
+      .sort((a, b) => a.numero_jornada - b.numero_jornada)
+      .find(j => j.partidos?.some(p => p.estado !== 'finalizado' && (p.equipo_local_id === eqId || p.equipo_visitante_id === eqId)));
+    return jornada?.numero_jornada ?? null;
   });
 
-  statsPromedioGc = computed<string>(() => {
-    const gc = this.statsGolesContra();
-    const pj = this.miPosicion()?.pj || 4;
-    return (gc / Math.max(pj, 1)).toFixed(1);
-  });
+  statsGolesFavor = computed<number>(() => this.miPosicion()?.gf ?? 0);
+  statsGolesContra = computed<number>(() => this.miPosicion()?.gc ?? 0);
+  private partidosJugadosCount = computed<number>(() => this.miPosicion()?.pj ?? this.partidosJugados().length);
 
+  statsPromedioGf = computed<string>(() => (this.statsGolesFavor() / Math.max(this.partidosJugadosCount(), 1)).toFixed(1));
+  statsPromedioGc = computed<string>(() => (this.statsGolesContra() / Math.max(this.partidosJugadosCount(), 1)).toFixed(1));
+
+  // Partidos en los que el rival no anotó
   statsVallasInvictas = computed<number>(() => {
-    return 2;
+    const eqId = this.miEquipoId();
+    return this.partidosJugados().filter(p => (p.equipo_local_id === eqId ? p.goles_visitante : p.goles_local) === 0).length;
   });
 
-  // Ranking interno de goleadoras del club
+  // Lugar del club en goles a favor (1 = mejor ofensiva)
+  rankingOfensiva = computed<number | null>(() => {
+    const mios = this.miPosicion();
+    if (!mios) return null;
+    return this.posiciones().filter(p => p.gf > mios.gf).length + 1;
+  });
+
+  // Goles a favor que todavía no tienen anotadora registrada en el acta
+  golesSinAnotadora = computed<number>(() => {
+    const registrados = this.clubGoleadoras().reduce((acc, g) => acc + g.goles, 0);
+    return Math.max(this.statsGolesFavor() - registrados, 0);
+  });
+
+  private datosJugadora(id: number, nombre?: string, dorsal?: number | null) {
+    const j = this.plantel().find(x => x.id === id);
+    return {
+      nombre: j?.nombre_deportivo ?? nombre ?? `Jugadora #${id}`,
+      dorsal: j?.dorsal ?? dorsal ?? null,
+      posicion: j?.posicion ?? '',
+      foto_url: j && j.autoriza_imagen ? j.foto_url : null
+    };
+  }
+
+  // Ranking interno de goleadoras del club (solo goles con anotadora registrada en el acta)
   clubGoleadoras = computed<GoleadoraClub[]>(() => {
-    const eqId = this.miEquipoId();
-    if (eqId === 1) {
-      return [
-        {
-          jugadoraId: 1,
-          nombre: 'Valeria "La Rusa"',
-          dorsal: 10,
-          posicion: 'Delantera',
-          foto_url: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=200&auto=format&fit=crop&q=80',
-          goles: 7,
-          partidosConGol: 4
-        },
-        {
-          jugadoraId: 3,
-          nombre: 'Camila Ríos',
-          dorsal: 7,
-          posicion: 'Medio',
-          foto_url: 'https://images.unsplash.com/photo-1517841905240-472988babdf9?w=200&auto=format&fit=crop&q=80',
-          goles: 5,
-          partidosConGol: 3
-        },
-        {
-          jugadoraId: 4,
-          nombre: 'Lucía "Muro" Morales',
-          dorsal: 4,
-          posicion: 'Defensa',
-          foto_url: 'https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=200&auto=format&fit=crop&q=80',
-          goles: 2,
-          partidosConGol: 2
-        }
-      ];
+    const porJugadora = new Map<number, { goles: number; partidos: Set<number>; nombre?: string; dorsal?: number | null }>();
+    for (const inc of this.incidenciasClub()) {
+      if (inc.tipo !== 'gol') continue;
+      const acc = porJugadora.get(inc.jugadora_id) ?? { goles: 0, partidos: new Set<number>(), nombre: inc.nombre_jugadora, dorsal: inc.dorsal };
+      acc.goles++;
+      acc.partidos.add(inc.partido_id);
+      porJugadora.set(inc.jugadora_id, acc);
     }
-    const gf = this.statsGolesFavor();
-    return [
-      {
-        jugadoraId: 101,
-        nombre: 'Goleadora Principal',
-        dorsal: 9,
-        posicion: 'Delantera',
-        foto_url: null,
-        goles: Math.max(1, Math.round(gf * 0.55)),
-        partidosConGol: Math.min(3, this.miPosicion()?.pj || 3)
-      },
-      {
-        jugadoraId: 102,
-        nombre: 'Segunda Anotadora',
-        dorsal: 11,
-        posicion: 'Medio',
-        foto_url: null,
-        goles: Math.max(1, Math.round(gf * 0.3)),
-        partidosConGol: 2
-      }
-    ];
+    return [...porJugadora.entries()]
+      .map(([id, a]) => ({ jugadoraId: id, ...this.datosJugadora(id, a.nombre, a.dorsal), goles: a.goles, partidosConGol: a.partidos.size }))
+      .sort((a, b) => b.goles - a.goles || a.partidosConGol - b.partidosConGol || a.nombre.localeCompare(b.nombre));
   });
 
-  // Amonestaciones y estatus disciplinario del club
+  // Máximo de goles de una jugadora del club (para la barra de progreso)
+  maxGolesJugadora = computed<number>(() => Math.max(1, ...this.clubGoleadoras().map(g => g.goles)));
+
+  // Amonestaciones y estatus disciplinario del club para la siguiente fecha
   clubAmonestadas = computed<AmonestadaClub[]>(() => {
-    const eqId = this.miEquipoId();
-    if (eqId === 1) {
-      return [
-        {
-          jugadoraId: 4,
-          nombre: 'Lucía "Muro" Morales',
-          dorsal: 4,
-          posicion: 'Defensa',
-          amarillas: 1,
-          rojas: 0
-        },
-        {
-          jugadoraId: 3,
-          nombre: 'Camila Ríos',
-          dorsal: 7,
-          posicion: 'Medio',
-          amarillas: 1,
-          rojas: 0
-        }
-      ];
-    }
-    return [
-      {
-        jugadoraId: 201,
-        nombre: 'Jugadora Amonestada',
-        dorsal: 4,
-        posicion: 'Defensa',
-        amarillas: 1,
-        rojas: 0
+    const ultimo = this.partidosJugados().at(-1)?.id ?? null;
+    const porJugadora = new Map<number, { amarillas: number; rojas: number; amarillasUltimo: number; rojaUltimo: boolean; nombre?: string; dorsal?: number | null }>();
+    for (const inc of this.incidenciasClub()) {
+      if (inc.tipo !== 'tarjeta_amarilla' && inc.tipo !== 'tarjeta_roja') continue;
+      const acc = porJugadora.get(inc.jugadora_id) ?? { amarillas: 0, rojas: 0, amarillasUltimo: 0, rojaUltimo: false, nombre: inc.nombre_jugadora, dorsal: inc.dorsal };
+      if (inc.tipo === 'tarjeta_amarilla') {
+        acc.amarillas++;
+        if (inc.partido_id === ultimo) acc.amarillasUltimo++;
+      } else {
+        acc.rojas++;
+        if (inc.partido_id === ultimo) acc.rojaUltimo = true;
       }
-    ];
+      porJugadora.set(inc.jugadora_id, acc);
+    }
+    return [...porJugadora.entries()]
+      .map(([id, a]) => {
+        // Completó un múltiplo de 3 amarillas justo en el último partido jugado
+        const antes = a.amarillas - a.amarillasUltimo;
+        const completoCiclo = Math.floor(a.amarillas / AMARILLAS_POR_SUSPENSION) > Math.floor(antes / AMARILLAS_POR_SUSPENSION);
+        const suspendida = a.rojaUltimo || completoCiclo;
+        return {
+          jugadoraId: id,
+          ...this.datosJugadora(id, a.nombre, a.dorsal),
+          amarillas: a.amarillas,
+          rojas: a.rojas,
+          suspendida,
+          enCapilla: !suspendida && a.amarillas % AMARILLAS_POR_SUSPENSION === AMARILLAS_POR_SUSPENSION - 1
+        };
+      })
+      .sort((a, b) => Number(b.suspendida) - Number(a.suspendida) || b.amarillas + b.rojas * 3 - (a.amarillas + a.rojas * 3) || a.nombre.localeCompare(b.nombre));
   });
 
-  statsTotalAmarillas = computed<number>(() => {
-    return this.clubAmonestadas().reduce((acc, curr) => acc + curr.amarillas, 0);
+  statsTotalAmarillas = computed<number>(() => this.clubAmonestadas().reduce((acc, curr) => acc + curr.amarillas, 0));
+  statsTotalRojas = computed<number>(() => this.clubAmonestadas().reduce((acc, curr) => acc + curr.rojas, 0));
+  statsSuspendidas = computed<number>(() => this.clubAmonestadas().filter(a => a.suspendida).length);
+  statsEnCapilla = computed<number>(() => this.clubAmonestadas().filter(a => a.enCapilla).length);
+  // Porcentaje del plantel que puede jugar la siguiente fecha
+  statsHabilitado = computed<number>(() => {
+    const total = this.plantel().length;
+    return total === 0 ? 100 : Math.round(((total - this.statsSuspendidas()) / total) * 100);
   });
 
   ngOnInit(): void {
@@ -276,14 +289,9 @@ export class RepresentanteComponent implements OnInit {
         const list = jorns || [];
         this.jornadas.set(list);
 
-        // Buscar jornada activa (Jornada 5 o la primera no finalizada)
-        const activeIdx = list.findIndex(j => j.numero_jornada === 5);
-        if (activeIdx !== -1) {
-          this.selectedJornadaIndex.set(activeIdx);
-        } else {
-          const firstPending = list.findIndex(j => j.partidos?.some(p => p.estado !== 'finalizado'));
-          this.selectedJornadaIndex.set(firstPending !== -1 ? firstPending : 0);
-        }
+        // Jornada en curso: la primera con partidos sin finalizar (o la última si ya terminó el torneo)
+        const firstPending = list.findIndex(j => j.partidos?.some(p => p.estado !== 'finalizado'));
+        this.selectedJornadaIndex.set(firstPending !== -1 ? firstPending : Math.max(list.length - 1, 0));
         this.isLoading.set(false);
       },
       error: () => this.isLoading.set(false)
@@ -292,6 +300,7 @@ export class RepresentanteComponent implements OnInit {
     // 4. Cargar total de jugadoras del equipo
     this.jugadorasService.getJugadorasByEquipo(eqId).subscribe({
       next: (jugs) => {
+        this.plantel.set(jugs ?? []);
         this.totalJugadoras.set(jugs ? jugs.length : 0);
       }
     });
