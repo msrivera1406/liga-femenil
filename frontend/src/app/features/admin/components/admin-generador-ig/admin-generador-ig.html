@@ -1,6 +1,5 @@
 <div class="ig-studio-flow">
 
-  <!-- PASO 1: SELECCIONAR TIPO DE PUBLICACIÓN / HISTORIA -->
   <div class="flow-step-section">
     <div class="step-label-row">
       <span class="step-number">1</span>
@@ -50,7 +49,6 @@
     </div>
   </div>
 
-  <!-- PASO 2: SELECCIONAR JORNADA, FORMATO Y ESTILO -->
   <div class="flow-step-section">
     <div class="step-label-row">
       <span class="step-number">2</span>
@@ -87,7 +85,6 @@
     </div>
   </div>
 
-  <!-- PASO 3: BOTÓN DE GENERAR CON IA -->
   <div class="flow-trigger-section">
     <button 
       type="button" 
@@ -102,16 +99,13 @@
     </button>
   </div>
 
-  <!-- ALERTA DE ERROR SI HUBIESE -->
   <div class="flow-alert-error" *ngIf="errorMessage() as err">
     <span>{{ err }}</span>
     <button type="button" (click)="errorMessage.set(null)">✕</button>
   </div>
 
-  <!-- PASO 4: ABAJO DE ESO, LA LÁMINA QUE SE GENERA CON SUS ACCIONES -->
   <div class="flow-canvas-section">
     
-    <!-- BARRA DE ACCIONES INMEDIATAS ARRIBA DE LA LÁMINA -->
     <div class="canvas-actions-bar">
       <div class="action-left-info">
         <span class="canvas-tag">
@@ -148,12 +142,10 @@
       </div>
     </div>
 
-    <!-- VISTA PRINCIPAL DE LA LÁMINA CENTRADA -->
     <div class="canvas-centered-frame" [class.story-aspect]="formato() === 'story_9_16'">
       <canvas #previewCanvas class="rendered-canvas"></canvas>
     </div>
 
-    <!-- RESUMEN DEL CAPTION COPIABLE DIRECTAMENTE -->
     <div class="caption-preview-card" *ngIf="caption()">
       <div class="caption-header">
         <div class="caption-header-left">
@@ -175,7 +167,6 @@
 
   </div>
 
-  <!-- MODAL SECUNDARIO: AJUSTAR TEXTOS (NO ESTORBA EL FLUJO PRINCIPAL) -->
   <div class="edit-modal-backdrop" *ngIf="isEditModalOpen()">
     <div class="edit-modal-box">
       <div class="edit-modal-header">

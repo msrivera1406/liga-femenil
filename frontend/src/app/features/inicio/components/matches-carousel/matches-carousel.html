@@ -1,15 +1,12 @@
-<!-- 3. CARRUSEL DE PARTIDOS DE LA PRÓXIMA JORNADA (3 A LA VEZ CON DESPLAZAMIENTO AUTOMÁTICO) -->
 <section class="matches-carousel-section" id="proximos-partidos" *ngIf="jornadaActual$ | async as jornada">
   <div class="container" *ngIf="jornada.partidos && jornada.partidos.length > 0">
     
-    <!-- Encabezado: Texto limpio con el nombre de la jornada -->
     <div class="matches-carousel-header">
       <div class="header-text-group">
         <span class="section-tag">EN CANCHA ESTE DOMINGO</span>
         <h2 class="section-title">Partidos · Jornada {{ jornada.numero_jornada }}</h2>
       </div>
 
-      <!-- Controles de navegación manual (flechas discretas) -->
       <div class="carousel-nav-arrows" *ngIf="getSlides(jornada.partidos).length > 1">
         <button 
           type="button" 
@@ -34,7 +31,6 @@
       </div>
     </div>
 
-    <!-- Viewport del carrusel con pausa automática al pasar el mouse -->
     <div 
       class="carousel-viewport" 
       (mouseenter)="pauseCarousel()" 
@@ -44,12 +40,10 @@
         class="carousel-track" 
         [style.transform]="'translateX(-' + (currentMatchSlide() * 100) + '%)'"
       >
-        <!-- Cada slide muestra 3 partidos -->
         <div class="carousel-slide" *ngFor="let slide of getSlides(jornada.partidos); let sIdx = index">
           <div class="matches-triad-grid">
             <div class="match-fixture-card" *ngFor="let partido of slide">
               
-              <!-- Equipo Local -->
               <div class="team-side local-side">
                 <div class="crest-box">
                   <img 
@@ -61,7 +55,6 @@
                 <span class="team-title">{{ partido.equipo_local?.nombre }}</span>
               </div>
 
-              <!-- Centro: VS y Horario -->
               <div class="match-center-info">
                 <span class="vs-text">VS</span>
                 <div class="match-time-pill">
@@ -69,7 +62,6 @@
                 </div>
               </div>
 
-              <!-- Equipo Visitante -->
               <div class="team-side away-side">
                 <div class="crest-box">
                   <img 
@@ -87,7 +79,6 @@
       </div>
     </div>
 
-    <!-- Footer del carrusel: Indicadores (dots) y enlace a calendario -->
     <div class="carousel-footer-bar">
       <div class="carousel-dots-group" *ngIf="getSlides(jornada.partidos).length > 1">
         <button 

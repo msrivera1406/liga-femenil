@@ -59,7 +59,6 @@ export class PosicionesComponent implements OnInit {
   posiciones = signal<PosicionTabla[]>([]);
   isLoading = signal<boolean>(true);
 
-  // Estadísticas rápidas computadas
   lider = computed<PosicionTabla | null>(() => {
     const list = this.posiciones();
     return list.length > 0 ? list[0] : null;
@@ -77,11 +76,9 @@ export class PosicionesComponent implements OnInit {
     this.isLoading.set(true);
     this.torneoService.getPosiciones().pipe(take(1)).subscribe({
       next: (data) => {
-        // Si es la temporada actual, usamos los datos reales/mock
         if (this.selectedSeason().id === '2026-apertura') {
           this.posiciones.set(data);
         } else {
-          // Generar vista histórica ordenada para temporadas pasadas
           const historico = [...data].reverse().map((item, idx) => ({
             ...item,
             posicion: idx + 1,

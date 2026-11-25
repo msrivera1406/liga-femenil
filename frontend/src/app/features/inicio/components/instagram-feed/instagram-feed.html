@@ -1,4 +1,3 @@
-<!-- 6. INSTAGRAM FEED EN VIVO -->
 <section class="instagram-feed-section" id="comunidad" *ngIf="instagramPosts$ | async as igPosts">
   <div class="container">
     <div class="ig-section-header">
@@ -40,13 +39,11 @@
       </div>
     </div>
 
-    <!-- Scrollable Track / Carousel -->
     <div class="ig-feed-track" #igTrack>
       <article class="ig-post-card" *ngFor="let post of igPosts">
         <div class="ig-card-media-wrapper">
           <img [src]="post.media_url" [alt]="post.caption" class="ig-card-img" loading="lazy" />
 
-          <!-- Media type badge (Reel or Album) -->
           <div class="ig-media-badge" *ngIf="post.media_type === 'VIDEO'" title="Video / Reel">
             <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
           </div>
@@ -54,7 +51,6 @@
             <svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 6H2v14c0 1.1.9 2 2 2h14v-2H4V6zm16-4H8c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm0 14H8V4h12v12z"/></svg>
           </div>
 
-          <!-- Overlay on hover -->
           <a [href]="post.permalink" target="_blank" rel="noopener noreferrer" class="ig-card-overlay">
             <div class="ig-overlay-top">
               <span class="ig-logo-stamp">
@@ -81,7 +77,6 @@
       </article>
     </div>
 
-    <!-- Bottom pill / call to action -->
     <div class="ig-feed-footer">
       <a href="https://www.instagram.com/liga_fut_mujeres_diversas_mex/" target="_blank" rel="noopener noreferrer" class="ig-follow-pill">
         <span>Ver todas las publicaciones y fotos en &#64;liga_fut_mujeres_diversas_mex</span>

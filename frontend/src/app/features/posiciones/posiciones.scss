@@ -11,7 +11,6 @@
   overflow-x: hidden;
   background-color: #FAF7F2;
 
-  // Fondo fotográfico con opacidad adecuada para mantener los colores vivos del estadio
   &::before {
     content: '';
     position: fixed;
@@ -26,7 +25,6 @@
     filter: saturate(1.15) contrast(1.04);
   }
 
-  // Gradiente atmosférico equilibrado para asegurar legibilidad manteniendo el color
   &::after {
     content: '';
     position: fixed;
@@ -51,7 +49,6 @@
   z-index: 1;
 }
 
-// 1. ENCABEZADO Y SELECTOR MODERNO DE TEMPORADAS
 .posiciones-hero {
   position: relative;
   z-index: 10;
@@ -120,7 +117,6 @@
     margin: 0;
   }
 
-  // Barra de Controles (Selector Temporada + Jornada Pill)
   .season-controls-bar {
     display: flex;
     align-items: center;
@@ -130,12 +126,10 @@
     flex-wrap: wrap;
   }
 
-  // Wrapper del dropdown
   .season-dropdown-wrapper {
     position: relative;
   }
 
-  // Botón selector moderno tipo pill
   .season-pill-btn {
     display: inline-flex;
     align-items: center;
@@ -187,7 +181,6 @@
     }
   }
 
-  // Menú flotante desplegable
   .season-dropdown-menu {
     position: absolute;
     top: calc(100% + 8px);
@@ -272,7 +265,6 @@
     }
   }
 
-  // Píldora de Jornada
   .jornada-pill-tag {
     display: inline-flex;
     align-items: center;
@@ -301,7 +293,6 @@
   }
 }
 
-// 2. CONTENEDOR PRINCIPAL Y TARJETA EDITORIAL
 .standings-main-container {
   padding: 36px 24px 60px;
 }
@@ -315,7 +306,6 @@
   position: relative;
   z-index: 2;
 
-  // Barra de Leyenda de Clasificación
   .card-legend-header {
     display: flex;
     justify-content: space-between;
@@ -371,14 +361,12 @@
     }
   }
 
-  // Wrapper con scroll horizontal responsivo
   .table-responsive-wrapper {
     width: 100%;
     overflow-x: auto;
     -webkit-overflow-scrolling: touch;
   }
 
-  // Tabla
   .standings-table {
     width: 100%;
     border-collapse: collapse;
@@ -433,7 +421,6 @@
         border-bottom: none;
       }
 
-      // Zona de Liguilla (Top 4)
       &.in-playoffs {
         background-color: rgba(155, 206, 193, 0.04);
 
@@ -471,7 +458,6 @@
             font-weight: 800;
             color: #5D544D;
 
-            // Podio: oro, plata y bronce metálicos
             &.rank-first {
               background: linear-gradient(135deg, #F7E08A 0%, #D4AF37 50%, #A8841F 100%);
               color: #FFFFFF;
@@ -610,7 +596,6 @@
     }
   }
 
-  // Pie de Tarjeta
   .standings-card-footer {
     display: flex;
     flex-direction: column;
@@ -640,14 +625,12 @@
   }
 }
 
-
 app-landing-footer {
   display: block;
   position: relative;
   z-index: 1;
 }
 
-// Animaciones
 @keyframes pulseGreen {
   0% {
     box-shadow: 0 0 0 0 rgba(0, 200, 83, 0.7);
@@ -671,9 +654,7 @@ app-landing-footer {
   }
 }
 
-// Media Queries Responsive
 @media (max-width: 768px) {
-  // Despeje equilibrado de la navbar fija en móvil
   .posiciones-hero {
     padding: 86px 0 18px;
 
@@ -708,7 +689,6 @@ app-landing-footer {
     }
   }
 
-  // Contenedor principal con distancia simétrica y equilibrada
   .standings-main-container {
     padding: 24px 14px;
   }
@@ -723,7 +703,6 @@ app-landing-footer {
       gap: 8px;
     }
 
-    // Tabla con columna de equipo fija para lectura óptima al deslizar horizontalmente
     .standings-table {
       th.th-team,
       td.td-team {

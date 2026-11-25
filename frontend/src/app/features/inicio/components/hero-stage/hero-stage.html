@@ -1,15 +1,10 @@
-<!-- 1. SCROLL-DRIVEN 3D ANIMATION STAGE (120 FRAMES INTERACTIVOS) -->
 <section class="scroll-track" #scrollTrack>
   <div class="sticky-stage">
-    <!-- Fondo estático con mesh -->
     <div class="stage-backdrop"></div>
 
-    <!-- Canvas interactivo que dibuja el frame según el scroll -->
     <canvas #scrollCanvas class="frames-canvas"></canvas>
 
-    <!-- Overlays editoriales sincronizados con el scroll -->
     <div class="stage-overlays container">
-      <!-- Fase 1: Introducción & Bienvenida -->
       <div class="overlay-phase phase-1" [class.active]="activePhase() === 1">
         <div class="phase-1-top">
           
@@ -27,7 +22,6 @@
         </div>
       </div>
 
-      <!-- Fase 2: Nuestros Diferenciadores (Sin tarjeta externa, estilo hero fluido) -->
       <div class="overlay-phase phase-2 phase-differentiators" [class.active]="activePhase() === 2">
         <h2 class="hero-title">
           Nuestros <br />
@@ -39,7 +33,6 @@
         </p>
 
         <div class="differentiator-list">
-          <!-- Fila 1: Comunidad de mujeres para mujeres -->
           <div class="differentiator-row">
             <div class="diff-icon-box diff-coral">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -57,7 +50,6 @@
             </div>
           </div>
 
-          <!-- Fila 2: Modo Ghost Player -->
           <div class="differentiator-row">
             <div class="diff-icon-box diff-mint">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -75,7 +67,6 @@
             </div>
           </div>
 
-          <!-- Fila 3: ¿Buscas equipo? Bolsa individual -->
           <div class="differentiator-row">
             <div class="diff-icon-box diff-blue">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -97,7 +88,6 @@
           </div>
         </div>
 
-        <!-- Botones de Acción -->
         <div class="hero-cta-group diff-cta-group">
           <a routerLink="/comunidad" class="btn-primary-hero">
             <span>¡Quiero Jugar!</span>
@@ -115,7 +105,6 @@
   </div>
 </section>
 
-<!-- 2. METRICS & IMPACT BAR -->
 <section class="metrics-section">
   <div class="container">
     <div class="metrics-grid">

@@ -1,4 +1,3 @@
-<!-- SECCIÓN 1: NUESTROS EQUIPOS (Con fondo_equipos.jpeg) -->
 <section class="section-equipos-wrapper" id="nuestros-equipos">
   <div class="equipos-bg-overlay"></div>
   <div class="container relative-z">
@@ -7,7 +6,6 @@
       <span class="pill-count-hint pill-count-white">11 Clubes Oficiales · Apertura 2026 (Haz clic para ver plantel y video)</span>
     </div>
 
-    <!-- Cuadrícula interactiva de 11 equipos (Boceto 1) -->
     <div class="equipos-grid">
       <article 
         class="team-card-btn" 
@@ -38,15 +36,11 @@
   </div>
 </section>
 
-<!-- MODAL DINÁMICO DEL EQUIPO (Boceto 2) -->
 <div class="team-modal-backdrop" *ngIf="isModalOpen() && selectedEquipo() as eq" (click)="closeTeamModal()">
   <div class="team-modal-card" (click)="$event.stopPropagation()">
-    <!-- Botón de Cerrar -->
     <button type="button" class="btn-close-team-modal" (click)="closeTeamModal()" aria-label="Cerrar modal de equipo">✕</button>
 
-    <!-- 1. CABECERA: LOGO + VIDEO INICIAL (Boceto 2) -->
     <div class="modal-top-grid">
-      <!-- BLOQUE LOGO -->
       <div class="modal-logo-block">
         <div class="modal-crest-wrap">
           <img [src]="eq.escudo_url" [alt]="eq.nombre" class="modal-crest-large" loading="lazy" decoding="async" />
@@ -57,11 +51,9 @@
         </div>
       </div>
 
-      <!-- BLOQUE VIDEO INICIAL (Autoplay, Loop, Muted) -->
       <div class="modal-video-block">
         <div class="video-container">
           @if (videoEmbedUrl(); as embed) {
-            <!-- YouTube o Vimeo: reproductor del sitio con sus controles (arranca en silencio) -->
             <iframe
               class="team-highlight-video team-highlight-iframe"
               [src]="embed"
@@ -70,8 +62,6 @@
               referrerpolicy="strict-origin-when-cross-origin"
             ></iframe>
           } @else {
-            <!-- Archivo de video; sin video_url válido no se pide nada y queda el póster -->
-            <!-- controls: el sonido se activa desde el control de volumen -->
             <video 
               class="team-highlight-video"
               [attr.src]="videoArchivoUrl()"
@@ -83,7 +73,6 @@
               poster="images/fondo_equipos.jpeg"
             ></video>
           }
-          <!-- YouTube y Vimeo ya muestran su propio título arriba; el distintivo solo va con archivos -->
           <div class="video-overlay-badge" *ngIf="!videoEmbedUrl()">
             <span class="live-dot-pulse"></span>
             <span>Clip Oficial del Club</span>
@@ -92,7 +81,6 @@
       </div>
     </div>
 
-    <!-- 2. TABLA DE ESTADÍSTICAS DEL EQUIPO (Boceto 2) -->
     <div class="modal-stats-section" *ngIf="selectedEquipoStats() as st">
       <h3 class="modal-section-heading">
         <span class="heading-icon">📊</span>
@@ -139,7 +127,6 @@
       </div>
     </div>
 
-    <!-- 3. ALINEACIONES DEL EQUIPO DISTRIBUIDAS POR LÍNEAS (Boceto 2) -->
     <div class="modal-roster-section">
       <h3 class="modal-section-heading">
         <span class="heading-icon">👥</span>
@@ -151,7 +138,6 @@
         Este club todavía no tiene jugadoras registradas.
       </p>
       <div class="roster-lines-grid" *ngIf="r.porteras.length || r.defensas.length || r.medios.length || r.delanteras.length">
-        <!-- A) Porteras -->
         <div class="roster-line-card">
           <div class="line-header">
             <span class="line-icon">🧤</span>
@@ -162,7 +148,6 @@
             <div class="player-roster-item" *ngFor="let p of r.porteras">
               <div class="player-avatar-mini">
                 <img *ngIf="p.autoriza_imagen && p.foto_url" [src]="p.foto_url" [alt]="p.nombre_deportivo" class="avatar-img" loading="lazy" decoding="async" />
-                <!-- Ghost Player Avatar -->
                 <div *ngIf="!p.autoriza_imagen || !p.foto_url" class="ghost-player-avatar" title="Identidad protegida (Modo Ghost Player)">
                   <span>#{{ p.dorsal || 1 }}</span>
                 </div>
@@ -175,7 +160,6 @@
           </div>
         </div>
 
-        <!-- B) Defensas -->
         <div class="roster-line-card">
           <div class="line-header">
             <span class="line-icon">🛡️</span>
@@ -198,7 +182,6 @@
           </div>
         </div>
 
-        <!-- C) Mediocampistas -->
         <div class="roster-line-card">
           <div class="line-header">
             <span class="line-icon">⚡</span>
@@ -221,7 +204,6 @@
           </div>
         </div>
 
-        <!-- D) Delanteras -->
         <div class="roster-line-card">
           <div class="line-header">
             <span class="line-icon">🎯</span>

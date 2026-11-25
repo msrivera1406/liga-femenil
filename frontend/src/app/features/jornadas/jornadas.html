@@ -1,5 +1,4 @@
 <div class="jornadas-page">
-  <!-- 1. ENCABEZADO EDITORIAL & SELECTOR RÁPIDO -->
   <header class="jornadas-hero">
     <div class="container">
       <div class="hero-top-row">
@@ -24,7 +23,6 @@
         </button>
       </div>
 
-      <!-- Barra de píldoras rápidas por jornada -->
       <nav class="jornadas-pills-bar" aria-label="Navegación de jornadas">
         <button
           type="button"
@@ -41,11 +39,9 @@
     </div>
   </header>
 
-  <!-- 2. STAGE DEL TAMBOR VERTICAL 3D (DRUM WHEEL) -->
   <main class="drum-container container" *ngIf="currentJornada() as current">
     <div class="drum-wheel-stage">
 
-      <!-- A) FILA SUPERIOR: JORNADA ANTERIOR (VISTA PREVIA ATENUADA) -->
       <section 
         class="drum-row drum-row-prev" 
         *ngIf="prevJornada() as prevJ" 
@@ -86,10 +82,8 @@
         </div>
       </section>
 
-      <!-- B) FILA CENTRAL: JORNADA ACTUAL / EN FOCO + BOTONES GRANDES A LA DERECHA -->
       <div class="active-stage-row">
         <section class="drum-row drum-row-active">
-          <!-- Cabecera exclusiva para móvil: flechas tradicionales en la parte superior -->
           <div class="mobile-jornada-nav-bar">
             <button 
               type="button" 
@@ -129,7 +123,6 @@
             </button>
           </div>
 
-          <!-- Cabecera de la jornada en foco (Escritorio) -->
           <div class="active-jornada-header">
             <div class="active-tag-group">
               <div class="active-jornada-badge">
@@ -150,7 +143,6 @@
             </div>
           </div>
 
-          <!-- PESTAÑAS PARA MÓVIL (PRIMEROS 3 Y RESTANTES) (SÓLO VISIBLES EN RESPONSIVE) -->
           <div class="mobile-matches-tabs" *ngIf="current.partidos && current.partidos.length > 3">
             <button 
               type="button" 
@@ -178,7 +170,6 @@
             </button>
           </div>
 
-          <!-- Grid de los partidos de la jornada (5 por fecha; 3 columnas por fila) -->
           <div 
             class="active-matches-grid"
             [class.filter-first]="mobileMatchTab() === 'first'"
@@ -192,7 +183,6 @@
               (click)="match.incidencias && match.incidencias.length > 0 ? openMatchModal(match) : null"
               [class.clickable]="match.incidencias && match.incidencias.length > 0"
             >
-              <!-- Header de la tarjeta: Horario, cancha y estado -->
               <div class="card-meta-bar">
                 <span class="meta-time-cancha">
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
@@ -206,9 +196,7 @@
                 <span class="status-pill status-prog" *ngIf="match.estado === 'programado'">Programado</span>
               </div>
 
-              <!-- Cuerpo del enfrentamiento -->
               <div class="card-teams-body">
-                <!-- Equipo Local -->
                 <div class="team-col local" [class.winner]="match.ganador_id === match.equipo_local_id">
                   <div class="crest-wrapper">
                     <img [src]="match.equipo_local?.escudo_url" [alt]="match.equipo_local?.nombre" class="team-crest" loading="lazy" decoding="async" />
@@ -216,7 +204,6 @@
                   <span class="team-name">{{ match.equipo_local?.nombre }}</span>
                 </div>
 
-                <!-- Centro: Marcador o VS -->
                 <div class="score-center-col">
                   <ng-container *ngIf="match.estado === 'finalizado'">
                     <div class="score-numbers">
@@ -225,7 +212,6 @@
                       <span [class.lead]="match.goles_visitante > match.goles_local">{{ match.goles_visitante }}</span>
                     </div>
 
-                    <!-- Badge de penales en caso de empate al minuto 18 -->
                     <div class="penalties-badge" *ngIf="match.empate_minuto_18" title="Muerte súbita de penales tras empate">
                       <span>Penales: {{ match.penales_local }} - {{ match.penales_visitante }}</span>
                     </div>
@@ -237,7 +223,6 @@
                   </ng-container>
                 </div>
 
-                <!-- Equipo Visitante -->
                 <div class="team-col away" [class.winner]="match.ganador_id === match.equipo_visitante_id">
                   <div class="crest-wrapper">
                     <img [src]="match.equipo_visitante?.escudo_url" [alt]="match.equipo_visitante?.nombre" class="team-crest" loading="lazy" decoding="async" />
@@ -246,7 +231,6 @@
                 </div>
               </div>
 
-              <!-- Footer siempre presente para que todas las tarjetas de una fila tengan la misma estructura -->
               <div class="card-footer">
                 @if (match.incidencias && match.incidencias.length > 0) {
                   <span class="view-incidences-link">
@@ -263,7 +247,6 @@
           </div>
         </section>
 
-        <!-- BOTONES A LA DERECHA DE LA TARJETA EN MÁS GRANDE -->
         <aside class="drum-side-controls" aria-label="Cambiar de jornada">
           <button 
             type="button" 
@@ -298,7 +281,6 @@
         </aside>
       </div>
 
-      <!-- C) FILA INFERIOR: JORNADA SIGUIENTE (VISTA PREVIA ATENUADA) -->
       <section 
         class="drum-row drum-row-next" 
         *ngIf="nextJornada() as nextJ" 
@@ -340,7 +322,6 @@
     </div>
   </main>
 
-  <!-- 3. MODAL DE INCIDENCIAS & DETALLES DEL PARTIDO -->
   <div class="match-modal-backdrop" *ngIf="selectedMatch() as match" (click)="closeMatchModal()">
     <div class="match-modal-card" (click)="$event.stopPropagation()">
       <div class="modal-header">
@@ -351,7 +332,6 @@
         <button type="button" class="btn-close-modal" (click)="closeMatchModal()" aria-label="Cerrar detalles">✕</button>
       </div>
 
-      <!-- Marcador Principal -->
       <div class="modal-score-banner">
         <div class="modal-team-block">
           <img [src]="match.equipo_local?.escudo_url" [alt]="match.equipo_local?.nombre" class="modal-crest" loading="lazy" decoding="async" />
@@ -372,7 +352,6 @@
         </div>
       </div>
 
-      <!-- Lista de Incidencias -->
       <div class="modal-incidences-body" *ngIf="match.incidencias && match.incidencias.length > 0">
         <h4 class="incidences-heading">Minuto a Minuto & Goles</h4>
         <ul class="incidences-list">
@@ -398,7 +377,6 @@
     </div>
   </div>
 
-  <!-- 4. FOOTER EDITORIAL -->
   <app-landing-footer></app-landing-footer>
   
 </div>

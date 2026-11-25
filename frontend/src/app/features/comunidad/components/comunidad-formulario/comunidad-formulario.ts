@@ -19,7 +19,6 @@ import { NivelExperiencia, PosicionJugadora, TipoSangre } from '../../../../core
 export class ComunidadFormularioComponent {
   private jugadorasService = inject(JugadorasService);
 
-  // Formulario de registro "Únete a nosotros"
   registroForm = this.formularioVacio();
   isSubmitting = signal<boolean>(false);
   registroExitoso = signal<{ folio: string; nombre: string } | null>(null);
@@ -42,8 +41,6 @@ export class ComunidadFormularioComponent {
     };
   }
 
-  // Devuelve el primer problema encontrado, o null si el formulario es válido.
-  // Las reglas coinciden con las de backend/registrar.php.
   private validar(): string | null {
     const f = this.registroForm;
     const requeridos = [
@@ -66,7 +63,6 @@ export class ComunidadFormularioComponent {
     return null;
   }
 
-  // Envío del formulario
   onSubmitRegistro(): void {
     const error = this.validar();
     if (error) {
@@ -97,7 +93,6 @@ export class ComunidadFormularioComponent {
           nombre: f.nombre_deportivo
         });
       },
-      // Si falla, no se muestra éxito: la jugadora debe saber que su registro no se guardó
       error: (err: Error) => {
         this.isSubmitting.set(false);
         alert(err?.message || 'No se pudo completar el registro. Inténtalo de nuevo.');

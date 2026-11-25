@@ -1,16 +1,10 @@
 <div class="admin-entrenadores-wrapper">
 
-  <!-- ============================================== -->
-  <!-- NOTIFICACIÓN TOAST FLOTANTE                    -->
-  <!-- ============================================== -->
   <div class="entrenadores-toast" *ngIf="toastMessage()">
     <span class="toast-icon">✨</span>
     <span class="toast-text">{{ toastMessage() }}</span>
   </div>
 
-  <!-- ============================================== -->
-  <!-- TOOLBAR SUPERIOR: FILTROS & ACCIONES           -->
-  <!-- ============================================== -->
   <header class="entrenadores-toolbar">
     <div class="toolbar-left">
       <div class="toolbar-tag-badge">
@@ -27,7 +21,6 @@
     </div>
 
     <div class="toolbar-actions">
-      <!-- Buscador en tiempo real -->
       <div class="search-box">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="search-svg">
           <circle cx="11" cy="11" r="8"/>
@@ -47,7 +40,6 @@
           title="Limpiar búsqueda">✕</button>
       </div>
 
-      <!-- Botón de alta -->
       <button type="button" class="btn-create-trainer" (click)="openCreateModal()">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
           <line x1="12" y1="5" x2="12" y2="19"/>
@@ -58,9 +50,6 @@
     </div>
   </header>
 
-  <!-- ============================================== -->
-  <!-- BARRA DE FILTROS SECUNDARIOS                   -->
-  <!-- ============================================== -->
   <div class="entrenadores-subfilters-bar">
     <div class="filter-group">
       <label class="filter-label">Estado:</label>
@@ -89,7 +78,6 @@
       </div>
     </div>
 
-    <!-- Chips de Disciplinas -->
     <div class="filter-group disciplines-filter-group" *ngIf="disciplinasUnicas().length > 0">
       <label class="filter-label">Disciplina:</label>
       <div class="discipline-pills-scroll">
@@ -112,12 +100,8 @@
     </div>
   </div>
 
-  <!-- ============================================== -->
-  <!-- CUADRÍCULA DE TARJETAS DE ENTRENADORES         -->
-  <!-- ============================================== -->
   <div class="entrenadores-grid">
 
-    <!-- Tarjeta Wireframe para Añadir -->
     <div class="entrenador-card-item card-create-new" (click)="openCreateModal()">
       <div class="create-circle">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
@@ -129,13 +113,11 @@
       <p class="create-sub">Añade perfil, foto, disciplinas, zonas CDMX y matriz horaria</p>
     </div>
 
-    <!-- Tarjetas de Entrenadores Oficiales -->
     <article 
       *ngFor="let e of filteredEntrenadores()" 
       class="entrenador-card-item trainer-profile-card"
       [class.is-paused]="!e.activo">
 
-      <!-- Header de la Tarjeta: Badges & Estado -->
       <div class="trainer-card-header">
         <div class="header-status-badge" [class.is-active]="e.activo" [class.is-paused]="!e.activo">
           <span class="status-dot"></span>
@@ -147,7 +129,6 @@
         </div>
       </div>
 
-      <!-- Avatar Centrado y Foto -->
       <div class="trainer-avatar-center">
         <div class="avatar-frame" [class.no-photo]="!e.foto_url">
           <img *ngIf="e.foto_url" [src]="e.foto_url" [alt]="e.nombre_completo" class="avatar-photo" />
@@ -164,7 +145,6 @@
         </div>
       </div>
 
-      <!-- Información Principal -->
       <div class="trainer-info-block">
         <h4 class="trainer-name" [title]="e.nombre_completo">{{ e.nombre_completo }}</h4>
         
@@ -176,7 +156,6 @@
           <span class="zone-text">{{ e.zonas_cobertura }}</span>
         </div>
 
-        <!-- Chips de Disciplinas -->
         <div class="trainer-disciplines-row">
           <span class="discipline-tag" *ngFor="let disc of getDisciplinasList(e.disciplinas).slice(0, 3)">
             {{ disc }}
@@ -186,10 +165,8 @@
           </span>
         </div>
 
-        <!-- Bio resumida -->
         <p class="trainer-bio-snip" [title]="e.bio">{{ e.bio }}</p>
 
-        <!-- Disponibilidad Resumida -->
         <div class="trainer-schedule-chip">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
             <circle cx="12" cy="12" r="10"/>
@@ -199,9 +176,7 @@
         </div>
       </div>
 
-      <!-- Pie de Tarjeta: Acciones del Staff -->
       <div class="trainer-card-actions">
-        <!-- Ver Ficha y Agenda Semanal -->
         <button 
           type="button" 
           class="btn-card-action btn-view-sheet" 
@@ -216,7 +191,6 @@
           <span>Ficha & Horarios</span>
         </button>
 
-        <!-- Test Enlace WhatsApp -->
         <a 
           [href]="getWhatsAppLink(e)" 
           target="_blank" 
@@ -229,7 +203,6 @@
           </svg>
         </a>
 
-        <!-- Pausar / Activar Toggle -->
         <button 
           type="button" 
           class="btn-card-action btn-toggle-state" 
@@ -245,7 +218,6 @@
           </svg>
         </button>
 
-        <!-- Editar -->
         <button 
           type="button" 
           class="btn-card-action btn-edit" 
@@ -256,7 +228,6 @@
           </svg>
         </button>
 
-        <!-- Eliminar -->
         <button 
           type="button" 
           class="btn-card-action btn-delete" 
@@ -271,7 +242,6 @@
 
     </article>
 
-    <!-- Estado Vacío -->
     <div *ngIf="filteredEntrenadores().length === 0" class="entrenadores-empty-state">
       <div class="empty-icon">🥊</div>
       <h4>No se encontraron entrenadores con los filtros aplicados</h4>
@@ -280,9 +250,6 @@
 
   </div>
 
-  <!-- ============================================== -->
-  <!-- MODAL 1: FORMULARIO CREAR / EDITAR ENTRENADOR  -->
-  <!-- ============================================== -->
   <div class="subdialog-backdrop" *ngIf="showFormModal()">
     <div class="subdialog-card form-dialog-card">
       
@@ -296,7 +263,6 @@
 
       <div class="subdialog-body">
         
-        <!-- SECCIÓN 1: Identidad y Fotografía -->
         <div class="form-section-title">
           <span>1. Identidad y Fotografía</span>
         </div>
@@ -342,7 +308,6 @@
           </div>
         </div>
 
-        <!-- URL de Foto con Previsualización en Vivo -->
         <div class="form-field-group photo-preview-group">
           <div class="photo-input-col">
             <label class="field-label">URL de Fotografía de Perfil:</label>
@@ -359,7 +324,6 @@
           </div>
         </div>
 
-        <!-- SECCIÓN 2: Especialidad y Cobertura -->
         <div class="form-section-title">
           <span>2. Especialidad & Zonas de Cobertura</span>
         </div>
@@ -384,7 +348,6 @@
           </div>
         </div>
 
-        <!-- SECCIÓN 3: Biografía y Filosofía -->
         <div class="form-section-title">
           <span>3. Biografía y Enfoque Profesional</span>
         </div>
@@ -398,7 +361,6 @@
             class="styled-text-input"></textarea>
         </div>
 
-        <!-- SECCIÓN 4: Matriz Horaria Semanal -->
         <div class="form-section-title">
           <span>4. Matriz Horaria de Disponibilidad Semanal</span>
         </div>
@@ -423,7 +385,6 @@
                 placeholder="Ej. 07:00 - 08:30, 18:00 - 19:30" 
                 class="styled-text-input day-hours-input" />
               
-              <!-- Presets rápidos -->
               <div class="quick-presets">
                 <button type="button" class="preset-btn" (click)="setPresetHorario(dia, 'manana')">Mañana</button>
                 <button type="button" class="preset-btn" (click)="setPresetHorario(dia, 'tarde')">Tarde</button>
@@ -454,9 +415,6 @@
     </div>
   </div>
 
-  <!-- ============================================== -->
-  <!-- MODAL 2: FICHA COMPLETA & AGENDA SEMANAL       -->
-  <!-- ============================================== -->
   <div class="subdialog-backdrop" *ngIf="showDetailModal() && detailTarget()">
     <div class="subdialog-card detail-sheet-card">
       
@@ -470,7 +428,6 @@
 
       <div class="subdialog-body">
         
-        <!-- Perfil Hero -->
         <div class="detail-hero-box">
           <div class="hero-avatar">
             <img *ngIf="detailTarget()?.foto_url" [src]="detailTarget()?.foto_url" [alt]="detailTarget()?.nombre_completo" />
@@ -503,13 +460,11 @@
           </div>
         </div>
 
-        <!-- Biografía -->
         <div class="detail-section">
           <h5>📖 Reseña y Enfoque de Entrenamiento</h5>
           <p class="detail-bio-text">{{ detailTarget()?.bio }}</p>
         </div>
 
-        <!-- Matriz Horaria de Disponibilidad -->
         <div class="detail-section">
           <h5>📅 Disponibilidad Semanal para Sesiones</h5>
           
@@ -549,9 +504,6 @@
     </div>
   </div>
 
-  <!-- ============================================== -->
-  <!-- MODAL 3: CONFIRMACIÓN DE ELIMINACIÓN           -->
-  <!-- ============================================== -->
   <div class="subdialog-backdrop" *ngIf="showDeleteModal() && targetToDelete()">
     <div class="subdialog-card delete-confirm-card">
       <div class="delete-icon-circle">🗑️</div>

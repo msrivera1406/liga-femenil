@@ -8,7 +8,7 @@ export interface Partido {
   jornada_id: number;
   equipo_local_id: number;
   equipo_visitante_id: number;
-  horario: string; // Formato HH:mm:ss o HH:mm
+  horario: string;
   goles_local: number;
   goles_visitante: number;
   empate_minuto_18: boolean;
@@ -19,7 +19,6 @@ export interface Partido {
   cancha: string;
   notas_mesa: string | null;
 
-  // Propiedades enriquecidas para UI
   equipo_local?: Equipo;
   equipo_visitante?: Equipo;
   ganador?: Equipo;

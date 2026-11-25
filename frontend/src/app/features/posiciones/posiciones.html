@@ -1,5 +1,4 @@
 <div class="posiciones-page">
-  <!-- 1. ENCABEZADO EDITORIAL & SELECTOR MODERNO DE TEMPORADA -->
   <header class="posiciones-hero">
     <div class="container">
       <div class="hero-top-row">
@@ -12,9 +11,7 @@
           </p>
         </div>
 
-        <!-- SELECTOR MODERNO DE TEMPORADA & JORNADA (Fiel al boceto) -->
         <div class="season-controls-bar">
-          <!-- Selector Desplegable de Temporada -->
           <div class="season-dropdown-wrapper">
             <button 
               type="button" 
@@ -36,7 +33,6 @@
               </svg>
             </button>
 
-            <!-- Menú Flotante de Temporadas -->
             <div class="season-dropdown-menu" *ngIf="isSeasonDropdownOpen()" (click)="$event.stopPropagation()">
               <div class="menu-header">Temporadas Registradas</div>
               <button 
@@ -56,7 +52,6 @@
             </div>
           </div>
 
-          <!-- Píldora de Jornada Actual / Corte de Jornada -->
           <div class="jornada-pill-tag" title="Corte oficial de partidos disputados">
             <span class="jornada-dot"></span>
             <span class="jornada-text">{{ selectedSeason().jornadaCorte }}</span>
@@ -66,10 +61,8 @@
     </div>
   </header>
 
-  <!-- 2. TARJETA PRINCIPAL DE POSICIONES (GRAN CONTENEDOR REDONDEADO) -->
   <main class="container standings-main-container">
     <section class="standings-card">
-      <!-- Barra Superior de la Tarjeta con Leyenda de Clasificación -->
       <div class="card-legend-header">
         <div class="legend-group">
           <div class="legend-item playoff">
@@ -87,7 +80,6 @@
         </div>
       </div>
 
-      <!-- Tabla Editorial de Posiciones con Scroll Horizontal en Móvil -->
       <div class="table-responsive-wrapper">
         <table class="standings-table">
           <thead>
@@ -111,7 +103,6 @@
               [class.top-one]="idx === 0"
               [class.in-playoffs]="idx < 4"
             >
-              <!-- Posición (#) con Badge Editorial -->
               <td class="td-pos">
                 <span 
                   class="rank-badge" 
@@ -127,7 +118,6 @@
                 </span>
               </td>
 
-              <!-- Equipo: Escudo + Nombre (Columna fija en scroll móvil) -->
               <td class="td-team">
                 <div class="team-cell-wrap">
                   <div class="crest-frame">
@@ -143,7 +133,6 @@
                 </div>
               </td>
 
-              <!-- Estadísticas numéricas -->
               <td class="td-stat">{{ item.pj }}</td>
               <td class="td-stat">{{ item.pg }}</td>
               <td class="td-stat">{{ item.pp }}</td>
@@ -153,12 +142,10 @@
                 {{ item.dg > 0 ? '+' + item.dg : item.dg }}
               </td>
 
-              <!-- Puntos Totales -->
               <td class="td-pts">
                 <span class="pts-badge-pill">{{ item.pts }}</span>
               </td>
 
-              <!-- Racha Reciente (Burbujas G/P) -->
               <td class="td-form">
                 <div class="form-bubbles-container">
                   <span 
@@ -177,7 +164,6 @@
         </table>
       </div>
 
-      <!-- Pie de Tarjeta: Criterio Oficial del Torneo -->
       <footer class="standings-card-footer">
         <div class="footer-note-item">
           <span><strong>Reglamento de competencia:</strong> 3 puntos por victoria (tiempo regular o muerte súbita de penales).</span>
@@ -189,7 +175,6 @@
     </section>
   </main>
 
-  <!-- 3. FOOTER EDITORIAL -->
   <app-landing-footer></app-landing-footer>
   
 </div>

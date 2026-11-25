@@ -1,6 +1,5 @@
 <div class="rep-club-container">
   
-  <!-- Banner de Notificación de Éxito -->
   <div class="rep-alert-toast success-toast" *ngIf="successMessage()" role="alert">
     <div class="toast-icon">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
@@ -14,7 +13,6 @@
     </div>
   </div>
 
-  <!-- Banner de Error -->
   <div class="rep-alert-toast error-toast" *ngIf="errorMessage()" role="alert">
     <div class="toast-icon">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
@@ -29,7 +27,6 @@
     </div>
   </div>
 
-  <!-- Barra de pestañas para navegación rápida en móvil y escritorio -->
   <div class="rep-tabs-bar">
     <button 
       type="button" 
@@ -70,15 +67,10 @@
     </button>
   </div>
 
-  <!-- Layout dividido: Formulario oficial + Credencial en vivo -->
   <div class="rep-split-grid">
     
-    <!-- Columna Izquierda: Formulario interactivo -->
     <div class="form-column">
       
-      <!-- ============================================== -->
-      <!-- PESTAÑA 1: IDENTIDAD & ESCUDO                  -->
-      <!-- ============================================== -->
       <section class="tab-pane-content" *ngIf="activeTab() === 'identidad'">
         <div class="section-card-panel">
           <div class="panel-header">
@@ -112,7 +104,6 @@
             <p class="panel-subtitle">El escudo representará a tu club en el portal, transmisiones y gráficas de partidos.</p>
           </div>
 
-          <!-- Selector visual del escudo con Avatar Preview -->
           <div class="crest-uploader-layout">
             <div class="crest-avatar-preview">
               <img *ngIf="escudoUrl" [src]="escudoUrl" alt="Escudo del club" class="crest-img" />
@@ -149,7 +140,6 @@
             </div>
           </div>
 
-          <!-- Presets rápidos de la liga -->
           <div class="crest-presets-strip">
             <span class="presets-label">Selección rápida de prueba:</span>
             <div class="presets-chips-row">
@@ -167,9 +157,6 @@
         </div>
       </section>
 
-      <!-- ============================================== -->
-      <!-- PESTAÑA 2: COLORES DE JUEGO                    -->
-      <!-- ============================================== -->
       <section class="tab-pane-content" *ngIf="activeTab() === 'multimedia'">
         <div class="section-card-panel">
           <div class="panel-header">
@@ -179,7 +166,6 @@
 
           <div class="colors-selectors-grid">
             
-            <!-- Color Local (Principal) -->
             <div class="color-picker-box">
               <div class="color-badge-header">
                 <span class="color-dot" [style.background-color]="colorPrimario"></span>
@@ -194,7 +180,6 @@
                 <input type="text" class="color-hex-input" [(ngModel)]="colorPrimario" maxlength="7" />
               </div>
 
-              <!-- Paleta predefinida -->
               <div class="color-swatches-row">
                 <button 
                   *ngFor="let c of colorPresets"
@@ -208,7 +193,6 @@
               </div>
             </div>
 
-            <!-- Color Visitante (Secundario) -->
             <div class="color-picker-box">
               <div class="color-badge-header">
                 <span class="color-dot" [style.background-color]="colorSecundario"></span>
@@ -223,7 +207,6 @@
                 <input type="text" class="color-hex-input" [(ngModel)]="colorSecundario" maxlength="7" />
               </div>
 
-              <!-- Paleta predefinida -->
               <div class="color-swatches-row">
                 <button 
                   *ngFor="let c of colorPresets"
@@ -239,7 +222,6 @@
 
           </div>
 
-          <!-- Vista previa de franja de colores combinados -->
           <div class="colors-banner-preview">
             <span class="preview-tag">Combinación de camiseta:</span>
             <div class="jersey-stripe-preview" [style.background]="'linear-gradient(135deg, ' + colorPrimario + ' 50%, ' + colorSecundario + ' 50%)'">
@@ -249,9 +231,6 @@
         </div>
       </section>
 
-      <!-- ============================================== -->
-      <!-- PESTAÑA 3: VIDEO & CONTACTO                    -->
-      <!-- ============================================== -->
       <section class="tab-pane-content" *ngIf="activeTab() === 'contacto'">
         <div class="section-card-panel">
           <div class="panel-header">
@@ -327,7 +306,6 @@
 
     </div>
 
-    <!-- Columna Derecha: Ficha Oficial / Credencial en Vivo (Live Card) -->
     <div class="preview-column">
       <div class="official-credential-card">
         <div class="credential-ribbon">
@@ -337,7 +315,6 @@
 
         <div class="credential-body">
           
-          <!-- Escudo Grande -->
           <div class="credential-crest-wrap">
             <div class="crest-halo" [style.border-color]="colorPrimario">
               <img *ngIf="escudoUrl" [src]="escudoUrl" [alt]="nombre" class="credential-crest-img" />
@@ -347,7 +324,6 @@
             </div>
           </div>
 
-          <!-- Nombre y Sello -->
           <h3 class="credential-club-title">{{ nombre || 'Nombre de tu Club' }}</h3>
           <span class="credential-badge-verified">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
@@ -356,7 +332,6 @@
             <span>Club Registrado en Federación</span>
           </span>
 
-          <!-- Colores Oficiales en la Credencial -->
           <div class="credential-colors-bar">
             <span class="colors-label">Kit Oficial:</span>
             <div class="color-chips-group">
@@ -365,7 +340,6 @@
             </div>
           </div>
 
-          <!-- Resumen Deportivo del Club -->
           <div class="credential-stats-grid">
             <div class="cred-stat-cell">
               <span class="c-label">POSICIÓN</span>
@@ -385,7 +359,6 @@
             </div>
           </div>
 
-          <!-- Acceso rápido a Jugadoras del Plantel -->
           <div class="credential-roster-cta" (click)="onIrAJugadoras()">
             <div class="roster-cta-info">
               <span class="cta-title">Plantel Oficial</span>
@@ -404,7 +377,6 @@
 
   </div>
 
-  <!-- Barra Inferior de Acciones (Guardar / Cancelar) -->
   <div class="rep-modal-footer-bar">
     <div class="footer-left-info">
       <span class="footer-team-indicator">

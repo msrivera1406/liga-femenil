@@ -1,6 +1,6 @@
 export interface HorarioDia {
   activo: boolean;
-  horas: string[]; // Ej: ['07:00 - 08:30', '18:00 - 19:30']
+  horas: string[];
 }
 
 export interface DisponibilidadEntrenador {
@@ -17,8 +17,8 @@ export interface DisponibilidadEntrenador {
 export interface Entrenador {
   id: number;
   nombre_completo: string;
-  disciplinas: string; // Ej: 'Boxeo, Karate, Acondicionamiento funcional'
-  zonas_cobertura: string; // Ej: 'Cuauhtémoc, Coyoacán, Benito Juárez'
+  disciplinas: string;
+  zonas_cobertura: string;
   bio: string;
   precio_sesion: number;
   telefono_publico: string;

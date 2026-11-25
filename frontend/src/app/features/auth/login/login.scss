@@ -17,7 +17,6 @@
   padding: 24px 16px;
   background-color: #2C2623;
 
-  // Fondo temático a pantalla completa con fondo_destacadas.jpeg
   .login-bg-media {
     position: absolute;
     inset: 0;
@@ -30,7 +29,6 @@
     z-index: 0;
   }
 
-  // Capa difuminada de profundidad atmosférica
   .login-backdrop-overlay {
     position: absolute;
     inset: 0;
@@ -54,7 +52,6 @@
     justify-content: center;
   }
 
-  // Tarjeta Glassmorphism (Fiel al boceto)
   .login-glass-card {
     width: 100%;
     background: rgba(255, 255, 255, 0.88);
@@ -72,7 +69,6 @@
     text-align: center;
     animation: loginCardAppear 0.4s cubic-bezier(0.16, 1, 0.3, 1);
 
-    // 1. Logo circular
     .login-logo-wrapper {
       margin-bottom: 16px;
 
@@ -105,7 +101,6 @@
       }
     }
 
-    // 2. Mensaje de bienvenida
     .login-header-text {
       margin-bottom: 24px;
 
@@ -131,7 +126,6 @@
       }
     }
 
-    // 3. Formulario
     .login-form {
       width: 100%;
       display: flex;
@@ -306,7 +300,6 @@
       }
     }
 
-    // 4. Enlace a WhatsApp
     .login-footer-action {
       margin-top: 22px;
       padding-top: 18px;
@@ -362,7 +355,6 @@
   to { transform: rotate(360deg); }
 }
 
-// Media Queries Responsive
 @media (max-width: 480px) {
   .login-glass-card {
     padding: 30px 22px 24px;

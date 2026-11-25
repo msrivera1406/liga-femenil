@@ -9,7 +9,6 @@ export class VoiceRecognitionService {
   private mediaStream: MediaStream | null = null;
   private timerInterval: any = null;
 
-  // Signals reactivos
   readonly isRecording = signal<boolean>(false);
   readonly recordingSeconds = signal<number>(0);
   readonly permissionDenied = signal<boolean>(false);
@@ -24,9 +23,6 @@ export class VoiceRecognitionService {
     }
   }
 
-  /**
-   * Solicita proactivamente el permiso del micrófono al usuario
-   */
   async requestPermission(): Promise<boolean> {
     if (typeof navigator === 'undefined' || !navigator.mediaDevices?.getUserMedia) {
       return false;
@@ -47,11 +43,6 @@ export class VoiceRecognitionService {
     }
   }
 
-  /**
-   * Inicia la grabación directa del micrófono mediante MediaRecorder nativo.
-   * Totalmente compatible con Brave, Chrome, Firefox y Linux sin requerir
-   * servicios en la nube de terceros en el navegador.
-   */
   async startRecording(): Promise<void> {
     if (typeof navigator === 'undefined' || !navigator.mediaDevices?.getUserMedia) {
       this.permissionError.set('Tu navegador no soporta captura de micrófono.');
@@ -75,7 +66,6 @@ export class VoiceRecognitionService {
         }
       });
 
-      // Determinar el MIME type compatible soportado por el navegador
       let mimeType = 'audio/webm;codecs=opus';
       if (!MediaRecorder.isTypeSupported(mimeType)) {
         if (MediaRecorder.isTypeSupported('audio/webm')) {
@@ -102,13 +92,12 @@ export class VoiceRecognitionService {
         this.permissionDenied.set(false);
         this.permissionError.set(null);
 
-        // Contador de segundos
         this.timerInterval = setInterval(() => {
           this.recordingSeconds.update(s => s + 1);
         }, 1000);
       };
 
-      this.mediaRecorder.start(250); // Emitir chunks cada 250ms
+      this.mediaRecorder.start(250);
     } catch (err: any) {
       console.error('Error al acceder al micrófono:', err);
       this.isRecording.set(false);
@@ -128,9 +117,6 @@ export class VoiceRecognitionService {
     }
   }
 
-  /**
-   * Detiene la grabación y devuelve el Blob de audio listo para enviarse a Gemini Multimodal.
-   */
   stopRecording(): Promise<Blob | null> {
     return new Promise((resolve) => {
       this.stopTimer();
@@ -160,9 +146,6 @@ export class VoiceRecognitionService {
     });
   }
 
-  /**
-   * Cancela la grabación sin guardar nada
-   */
   cancelRecording(): void {
     this.stopTimer();
     if (this.mediaRecorder && this.mediaRecorder.state !== 'inactive') {

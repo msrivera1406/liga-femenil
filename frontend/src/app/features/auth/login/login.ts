@@ -19,11 +19,9 @@ export class LoginComponent {
   private router = inject(Router);
   private route = inject(ActivatedRoute);
 
-  // Modelos del formulario
   identificador: string = '';
   contrasena: string = '';
 
-  // Estados reactivos
   showPassword = signal<boolean>(false);
   isLoading = signal<boolean>(false);
   errorMessage = signal<string | null>(null);
@@ -34,7 +32,6 @@ export class LoginComponent {
     }
   }
 
-  // Regresa a la pantalla pedida solo si pertenece al panel del rol; si no, va al panel por defecto
   private destinoTrasLogin(user: Usuario): string {
     const panel = user.rol === 'superadmin' ? '/admin' : '/representante';
     const volver = this.route.snapshot.queryParamMap.get('volver') || '';
@@ -42,7 +39,6 @@ export class LoginComponent {
     return esDelPanel ? volver : panel;
   }
 
-  // Enlace directo a WhatsApp de la Directora con número configurable y mensaje pre-llenado
   readonly whatsappUrl = enlaceWhatsApp(
     'Hola Directora, solicito apoyo para restablecer la contraseña de mi cuenta de acceso a la plataforma oficial.'
   );

@@ -57,7 +57,6 @@ export class AdminComponent implements OnInit, OnDestroy {
   private authService = inject(AuthService);
   private torneoService = inject(TorneoService);
 
-  // Estados del widget de resumen de tabla y partidos
   topPosiciones = signal<PosicionTabla[]>([]);
   proximaJornada = signal<Jornada | null>(null);
   partidosProximos = signal<Partido[]>([]);
@@ -69,10 +68,8 @@ export class AdminComponent implements OnInit, OnDestroy {
     return list[idx] || null;
   });
 
-  // Filtro de categorías de servicios ('todos' | 'torneo' | 'comunidad')
   activeCategory = signal<'todos' | 'torneo' | 'comunidad'>('todos');
 
-  // Catálogo completo de servicios del panel
   readonly servicesList: ServiceCardItem[] = [
     {
       id: 'registrar-partido',
@@ -148,7 +145,6 @@ export class AdminComponent implements OnInit, OnDestroy {
     this.activeCategory.set(category);
   }
 
-  // Estado del modal dinámico activo
   activeModal = signal<string | null>(null);
   selectedInitialMatchId = signal<number | null>(null);
 
@@ -190,7 +186,6 @@ export class AdminComponent implements OnInit, OnDestroy {
     return key ? this.modalMetadata[key] || null : null;
   });
 
-  // Control de autoplay del carrusel de partidos
   private carouselInterval: ReturnType<typeof setInterval> | null = null;
   private isCarouselPaused = false;
 
@@ -203,12 +198,10 @@ export class AdminComponent implements OnInit, OnDestroy {
   }
 
   cargarDatosDashboard(): void {
-    // 1. Cargar Top de la tabla de posiciones (primeros 4)
     this.torneoService.getPosiciones().pipe(take(1)).subscribe(data => {
       this.topPosiciones.set(data.slice(0, 4));
     });
 
-    // 2. Cargar partidos de la jornada actual/próxima
     this.torneoService.getJornadaActual().pipe(take(1)).subscribe(jornada => {
       this.proximaJornada.set(jornada);
       if (jornada?.partidos && jornada.partidos.length > 0) {
@@ -224,7 +217,7 @@ export class AdminComponent implements OnInit, OnDestroy {
       if (!this.isCarouselPaused && this.partidosProximos().length > 1) {
         this.nextMatch();
       }
-    }, 4000); // Avanza automáticamente cada 4 segundos
+    }, 4000);
   }
 
   stopCarouselAutoplay(): void {
@@ -248,7 +241,7 @@ export class AdminComponent implements OnInit, OnDestroy {
     if (this.currentMatchIndex() < total - 1) {
       this.currentMatchIndex.update(idx => idx + 1);
     } else {
-      this.currentMatchIndex.set(0); // Ciclo continuo automático
+      this.currentMatchIndex.set(0);
     }
   }
 

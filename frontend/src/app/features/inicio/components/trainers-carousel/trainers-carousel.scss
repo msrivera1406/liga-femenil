@@ -11,7 +11,6 @@
   padding: 0 24px;
 }
 
-// 6. NUESTROS SERVICIOS Y STAFF DE ENTRENADORAS
 .services-trainers-section {
   padding: 80px 0 96px;
   background: radial-gradient(circle at 85% 15%, rgba(255, 182, 166, 0.18) 0%, transparent 45%),
@@ -112,7 +111,6 @@
     }
   }
 
-  // Horizontal Carousel Track
   .trainers-carousel-track {
     display: flex;
     gap: 24px;
@@ -127,7 +125,6 @@
     }
   }
 
-  // Trainer Card
   .trainer-card {
     flex: 0 0 340px;
     scroll-snap-align: start;
@@ -151,7 +148,6 @@
       }
     }
 
-    // Header with Photo & Badges
     .trainer-card-header {
       position: relative;
       height: 220px;
@@ -200,7 +196,6 @@
       }
     }
 
-    // Body
     .trainer-card-body {
       padding: 20px 22px 14px;
       display: flex;
@@ -297,7 +292,6 @@
       }
     }
 
-    // Footer with CTA
     .trainer-card-footer {
       padding: 14px 22px 18px;
       border-top: 1px solid rgba(46, 39, 36, 0.06);
@@ -347,7 +341,6 @@
     }
   }
 
-  // Responsive Breakpoints
   @media (max-width: 768px) {
     padding: 56px 0 68px;
 

@@ -1,6 +1,5 @@
 <div class="rep-jugadoras-container">
   
-  <!-- Banner de Notificación de Éxito -->
   <div class="rep-alert-toast" *ngIf="successToast()" role="alert">
     <div class="toast-icon">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
@@ -14,10 +13,8 @@
     </div>
   </div>
 
-  <!-- Barra Superior de Control y Filtros -->
   <div class="roster-toolbar-capsule">
     
-    <!-- Izquierda: Búsqueda reactiva -->
     <div class="search-input-wrap">
       <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
         <circle cx="11" cy="11" r="8"/>
@@ -36,7 +33,6 @@
         aria-label="Limpiar búsqueda">✕</button>
     </div>
 
-    <!-- Filtros por posición -->
     <div class="position-filter-pills">
       <button 
         type="button" 
@@ -84,7 +80,6 @@
       </button>
     </div>
 
-    <!-- Botón Principal: Registrar Nueva Jugadora -->
     <div class="toolbar-actions-right">
       <button type="button" class="btn-add-player" (click)="openCreateModal()">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
@@ -97,13 +92,11 @@
 
   </div>
 
-  <!-- Estado de Carga -->
   <div class="roster-loading-state" *ngIf="isLoading()">
     <div class="loading-spinner"></div>
     <span>Consultando nómina oficial de jugadoras...</span>
   </div>
 
-  <!-- Rejilla de Jugadoras Oficiales -->
   <div class="roster-cards-grid" *ngIf="!isLoading() && filteredJugadoras().length > 0">
     
     <article 
@@ -111,7 +104,6 @@
       *ngFor="let jugadora of filteredJugadoras()"
       [ngClass]="'pos-theme-' + jugadora.posicion.toLowerCase()">
       
-      <!-- Fila Superior de la tarjeta: Dorsal y Posición -->
       <div class="card-head-row">
         <span class="player-dorsal-badge" [title]="'Dorsal #' + (jugadora.dorsal || '-')">
           #{{ jugadora.dorsal !== null ? jugadora.dorsal : '-' }}
@@ -124,7 +116,6 @@
         </div>
       </div>
 
-      <!-- Centro de la tarjeta: Foto y Nombre -->
       <div class="card-center-body">
         <div class="player-avatar-circle">
           <img 
@@ -144,7 +135,6 @@
           </span>
         </div>
 
-        <!-- Chips de datos deportivos/médicos clave -->
         <div class="player-meta-strip">
           <span class="meta-chip" *ngIf="jugadora.edad">
             <strong>{{ jugadora.edad }}</strong> años
@@ -155,7 +145,6 @@
         </div>
       </div>
 
-      <!-- Barra de Acciones de la Tarjeta -->
       <div class="card-footer-actions">
         <button 
           type="button" 
@@ -198,7 +187,6 @@
 
   </div>
 
-  <!-- Estado Vacío (Sin jugadoras encontradas) -->
   <div class="roster-empty-state" *ngIf="!isLoading() && filteredJugadoras().length === 0">
     <div class="empty-icon-circle">
       <span>⚽</span>
@@ -215,9 +203,6 @@
     </button>
   </div>
 
-  <!-- ============================================== -->
-  <!-- MODAL: REGISTRAR / EDITAR JUGADORA             -->
-  <!-- ============================================== -->
   <div class="rep-submodal-backdrop" *ngIf="showFormModal()" (click)="closeFormModal()">
     <div class="rep-submodal-card form-submodal" (click)="$event.stopPropagation()">
       
@@ -233,7 +218,6 @@
 
       <div class="submodal-body">
         
-        <!-- Fila 1: Nombre Deportivo y Dorsal -->
         <div class="form-row-two">
           <div class="form-field flex-2">
             <label class="field-label">
@@ -262,7 +246,6 @@
           </div>
         </div>
 
-        <!-- Fila 2: Posición -->
         <div class="form-row-two">
           <div class="form-field flex-1">
             <label class="field-label">Posición en cancha</label>
@@ -272,7 +255,6 @@
           </div>
         </div>
 
-        <!-- Fila 3: Fotografía Oficial con Uploader local -->
         <div class="form-field">
           <label class="field-label">Fotografía oficial de la jugadora</label>
           <div class="photo-uploader-box">
@@ -303,7 +285,6 @@
           </div>
         </div>
 
-        <!-- Fila 4: Nombre legal y Edad -->
         <div class="form-row-two">
           <div class="form-field flex-2">
             <label class="field-label">Nombre legal completo (cédula arbitral)</label>
@@ -326,7 +307,6 @@
           </div>
         </div>
 
-        <!-- Fila 5: Teléfono y Tipo de Sangre -->
         <div class="form-row-two">
           <div class="form-field">
             <label class="field-label">Teléfono de contacto</label>
@@ -345,7 +325,6 @@
           </div>
         </div>
 
-        <!-- Fila 6: Contacto de Emergencia -->
         <div class="sub-form-section">
           <h5 class="sub-section-title">Contacto de Emergencia Oficial</h5>
           <div class="form-row-two">
@@ -369,7 +348,6 @@
           </div>
         </div>
 
-        <!-- Consentimiento de imagen -->
         <label class="checkbox-label-wrap">
           <input type="checkbox" [(ngModel)]="formAutorizaImagen" />
           <span>Autoriza publicación de fotografía en cédulas y tablas de goleo oficial.</span>
@@ -395,9 +373,6 @@
     </div>
   </div>
 
-  <!-- ============================================== -->
-  <!-- MODAL: FICHA / EXPEDIENTE DEPORTIVO            -->
-  <!-- ============================================== -->
   <div class="rep-submodal-backdrop" *ngIf="showDetailModal()" (click)="closeDetailModal()">
     <div class="rep-submodal-card detail-submodal" (click)="$event.stopPropagation()" *ngIf="detailJugadora() as jug">
       
@@ -464,9 +439,6 @@
     </div>
   </div>
 
-  <!-- ============================================== -->
-  <!-- MODAL: CONFIRMACIÓN DE BAJA                    -->
-  <!-- ============================================== -->
   <div class="rep-submodal-backdrop" *ngIf="showDeleteModal()" (click)="closeDeleteModal()">
     <div class="rep-submodal-card delete-confirm-submodal" (click)="$event.stopPropagation()" *ngIf="jugadoraToDelete() as jug">
       <div class="delete-icon-box">⚠️</div>

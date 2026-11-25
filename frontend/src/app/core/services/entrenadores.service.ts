@@ -12,12 +12,10 @@ export class EntrenadoresService {
   private api = inject(BackendApiService);
 
   getEntrenadores(): Observable<Entrenador[]> {
-    // consulta.php solo devuelve entrenadores activos (catálogo público)
     return this.api.consulta<EntrenadorApi[]>('entrenadores')
       .pipe(map(rows => rows.map(mapEntrenador)));
   }
 
-  // Catálogo completo para la Directora, incluidos los pausados
   getEntrenadoresAdmin(): Observable<Entrenador[]> {
     return this.api.consulta<EntrenadorApi[]>('entrenadores_admin')
       .pipe(map(rows => rows.map(mapEntrenador)));

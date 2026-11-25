@@ -23,7 +23,7 @@ export class JornadasComponent implements OnInit {
   private torneoService = inject(TorneoService);
 
   jornadas = signal<Jornada[]>([]);
-  currentIndex = signal<number>(4); // Default: Jornada 5 (índice 4)
+  currentIndex = signal<number>(4);
   readonly JORNADA_ACTUAL_NUMERO = 5;
 
   selectedMatch = signal<Partido | null>(null);
@@ -63,7 +63,6 @@ export class JornadasComponent implements OnInit {
   ngOnInit(): void {
     this.torneoService.getJornadas().pipe(take(1)).subscribe(data => {
       this.jornadas.set(data);
-      // Localizar el índice de la jornada actual (J5)
       const actualIdx = data.findIndex(j => j.numero_jornada === this.JORNADA_ACTUAL_NUMERO);
       if (actualIdx !== -1) {
         this.currentIndex.set(actualIdx);

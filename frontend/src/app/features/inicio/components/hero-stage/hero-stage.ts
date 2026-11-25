@@ -31,7 +31,6 @@ export class HeroStageComponent implements AfterViewInit, OnDestroy {
   private canvasH = 1080;
   private isScrollTicking = false;
 
-  // Signal for UI Text Phases (Fase 1 Bienvenida, Fase 2 Diferenciadores)
   activePhase = signal<number>(1);
 
   private scrollListenerBound = () => this.onScrollThrottled();

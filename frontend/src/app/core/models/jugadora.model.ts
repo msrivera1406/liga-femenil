@@ -9,13 +9,12 @@ export interface JugadoraPublica {
   dorsal: number | null;
   posicion: PosicionJugadora;
   foto_url: string | null;
-  autoriza_imagen: boolean; // Si es false, se renderiza avatar con silueta y dorsal (Ghost Player)
+  autoriza_imagen: boolean;
   es_independiente: boolean;
   activo: boolean;
   creado_en?: string;
   nombre_equipo?: string;
 
-  // Datos integrados del formulario público de la web
   folio_registro?: string;
   nombre_legal?: string;
   edad?: number | null;
@@ -29,14 +28,11 @@ export interface JugadoraPublica {
 }
 
 export interface JugadoraCompleta extends JugadoraPublica {
-  // Datos privados y sensibles (solo accesibles por la Directora / Superadmin)
   aviso_privacidad_aceptado: boolean;
 }
 
 export type Jugadora = JugadoraPublica | JugadoraCompleta;
 
-// Coincide con lo que valida backend/registrar.php (filtro 'jugadora_independiente').
-// tipo_sangre y alergias_condiciones se guardan en la tabla jugadoras_datos_medicos.
 export interface RegistroJugadoraIndependienteDTO {
   nombre_deportivo: string;
   posicion: PosicionJugadora;

@@ -17,7 +17,6 @@ export class EquiposService {
   }
 
   getEquipoById(id: number): Observable<Equipo | undefined> {
-    // Incluye el plantel público. Si el equipo no existe se devuelve undefined, como en el mock.
     return this.api.consulta<EquipoDetalleApi>('equipo_detalle', { id }).pipe(
       map(mapEquipoDetalle),
       catchError(err => err instanceof BackendRespuestaError ? of(undefined) : throwError(() => err))

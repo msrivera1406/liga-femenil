@@ -32,7 +32,6 @@ export class App {
   private reintentosAncla: ReturnType<typeof setTimeout>[] = [];
 
   constructor() {
-    // Deja libre el alto del header flotante al ir a una sección (#fragmento)
     this.scroller.setOffset([0, 88]);
 
     this.router.events.pipe(
@@ -45,11 +44,6 @@ export class App {
     });
   }
 
-  /**
-   * Algunas secciones aparecen o crecen cuando llegan sus datos, después de que el router
-   * ya hizo el desplazamiento. Se repite unos instantes hasta que la sección quede en su lugar,
-   * y se detiene si la persona hace scroll por su cuenta.
-   */
   private irAlAncla(fragmento: string | null): void {
     this.reintentosAncla.forEach(clearTimeout);
     this.reintentosAncla = [];

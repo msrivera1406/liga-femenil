@@ -23,7 +23,7 @@ export interface IncidenciaLocal {
   minuto: number;
   dorsal?: string | number;
   jugadora?: string;
-  jugadora_id?: number; // presente cuando la incidencia viene de un acta ya guardada
+  jugadora_id?: number;
   detalle?: string;
 }
 
@@ -109,7 +109,6 @@ export class AdminRegistrarPartidoComponent implements OnInit {
   saveSuccessToast = signal<string | null>(null);
   isSavingActa = signal<boolean>(false);
 
-  // Estados del Escáner Inteligente con IA
   showAiScanModal = signal<boolean>(false);
   aiScanStep = signal<'upload' | 'scanning' | 'review'>('upload');
   aiScanFile = signal<File | null>(null);
@@ -123,15 +122,8 @@ export class AdminRegistrarPartidoComponent implements OnInit {
     this.cargarTodasLasJornadas();
   }
 
-  // Recuerda el partido abierto para que, al refrescar la página, se vuelva a él
   private static readonly CLAVE_PARTIDO = 'liga_admin_partido_acta';
 
-  /**
-   * Carga las jornadas y elige qué partido mostrar, en este orden:
-   * 1. El indicado (el recién guardado, o el que se pidió desde el tablero).
-   * 2. El último que se tenía abierto antes de refrescar.
-   * 3. El primer partido pendiente de la jornada en curso.
-   */
   cargarTodasLasJornadas(partidoPreferidoId: number | null = this.initialMatchId ?? null): void {
     this.torneoService.getJornadas(1).pipe(take(1)).subscribe(jornadas => {
       this.todasLasJornadas.set(jornadas);
@@ -516,7 +508,6 @@ export class AdminRegistrarPartidoComponent implements OnInit {
   }
 
   private aplicarIncidenciaDeVoz(data: AiVoiceIncidentData): void {
-    // 1. Validar que la acción sea deportiva y relevante
     if (data.valido === false || data.tipo === 'desconocido' || !data.tipo) {
       const msg = data.mensaje || data.resumen || 'Audio ignorado: No se detectó ninguna acción de fútbol válida (goles, tarjetas, cambios o faltas).';
       this.voiceService.permissionError.set(msg);
@@ -549,15 +540,12 @@ export class AdminRegistrarPartidoComponent implements OnInit {
       detalle: data.detalle || 'Registrado por dictado por voz (IA)'
     };
 
-    // Agregar a la lista de incidencias
     this.regIncidencias.update(list => [newInc, ...list]);
 
-    // Si es gol, incrementar automáticamente el marcador
     if (tipoIncidencia === 'gol') {
       this.adjustScore(equipoLado, 1);
     }
 
-    // Mostrar Toast con opción de "Deshacer"
     if (this.voiceUndoTimeout) {
       clearTimeout(this.voiceUndoTimeout);
     }
@@ -578,10 +566,8 @@ export class AdminRegistrarPartidoComponent implements OnInit {
     const toast = this.voiceSuccessToast();
     if (!toast) return;
 
-    // Remover la incidencia
     this.regIncidencias.update(list => list.filter(item => item.id !== toast.id));
 
-    // Si fue gol, revertir el marcador
     if (toast.tipo === 'gol') {
       this.adjustScore(toast.equipo, -1);
     }
@@ -711,16 +697,13 @@ export class AdminRegistrarPartidoComponent implements OnInit {
     const match = this.activeRegistrationMatch();
     const data = res.data;
 
-    // 1. Sincronizar marcador
     this.regGolesLocal.set(data.marcador_final.local);
     this.regGolesVisitante.set(data.marcador_final.visitante);
     this.regEstado.set('finalizado');
 
-    // 2. Generar incidencias
     const newIncidencias: IncidenciaLocal[] = [];
     let incCounter = 1;
 
-    // Procesar jugadoras locales
     const allLocal = [...data.equipo_local.titulares, ...data.equipo_local.cambios];
     allLocal.forEach(p => {
       if (!p.nombre || p.nombre.trim() === '') return;
@@ -728,7 +711,6 @@ export class AdminRegistrarPartidoComponent implements OnInit {
       const nombreJugadora = matchRoster?.matched && matchRoster.nombre_oficial ? matchRoster.nombre_oficial : p.nombre;
       const dorsal = matchRoster?.dorsal_oficial || p.dorsal || undefined;
 
-      // Goles
       for (let g = 0; g < p.goles; g++) {
         newIncidencias.push({
           id: `ai-gol-loc-${incCounter++}`,
@@ -742,7 +724,6 @@ export class AdminRegistrarPartidoComponent implements OnInit {
         });
       }
 
-      // Tarjetas amarillas
       for (let t = 0; t < p.ta; t++) {
         newIncidencias.push({
           id: `ai-ta-loc-${incCounter++}`,
@@ -756,7 +737,6 @@ export class AdminRegistrarPartidoComponent implements OnInit {
         });
       }
 
-      // Tarjetas rojas
       for (let r = 0; r < p.tr; r++) {
         newIncidencias.push({
           id: `ai-tr-loc-${incCounter++}`,
@@ -771,7 +751,6 @@ export class AdminRegistrarPartidoComponent implements OnInit {
       }
     });
 
-    // Procesar jugadoras visitantes
     const allVis = [...data.equipo_visitante.titulares, ...data.equipo_visitante.cambios];
     allVis.forEach(p => {
       if (!p.nombre || p.nombre.trim() === '') return;
@@ -779,7 +758,6 @@ export class AdminRegistrarPartidoComponent implements OnInit {
       const nombreJugadora = matchRoster?.matched && matchRoster.nombre_oficial ? matchRoster.nombre_oficial : p.nombre;
       const dorsal = matchRoster?.dorsal_oficial || p.dorsal || undefined;
 
-      // Goles
       for (let g = 0; g < p.goles; g++) {
         newIncidencias.push({
           id: `ai-gol-vis-${incCounter++}`,
@@ -793,7 +771,6 @@ export class AdminRegistrarPartidoComponent implements OnInit {
         });
       }
 
-      // Tarjetas amarillas
       for (let t = 0; t < p.ta; t++) {
         newIncidencias.push({
           id: `ai-ta-vis-${incCounter++}`,
@@ -807,7 +784,6 @@ export class AdminRegistrarPartidoComponent implements OnInit {
         });
       }
 
-      // Tarjetas rojas
       for (let r = 0; r < p.tr; r++) {
         newIncidencias.push({
           id: `ai-tr-vis-${incCounter++}`,
@@ -822,14 +798,12 @@ export class AdminRegistrarPartidoComponent implements OnInit {
       }
     });
 
-    // Si había observaciones o árbitros, añadirlos a las notas
     let notas = `Árbitro: ${data.arbitro || 'S/D'} | Asistente: ${data.asistente || 'S/D'}`;
     if (data.observaciones) {
       notas += `\nNotas: ${data.observaciones}`;
     }
     this.regNotasMesa.set(notas);
 
-    // Actualizar lista de incidencias
     this.regIncidencias.set(newIncidencias);
 
     this.closeAiScanModal();
@@ -843,7 +817,6 @@ export class AdminRegistrarPartidoComponent implements OnInit {
     const match = this.activeRegistrationMatch();
     if (!match || this.isSavingActa()) return;
     this.isSavingActa.set(true);
-    // Se necesitan los planteles para traducir cada dorsal a la jugadora real
     forkJoin([
       this.jugadorasService.getJugadorasByEquipo(match.equipo_local_id),
       this.jugadorasService.getJugadorasByEquipo(match.equipo_visitante_id)
@@ -856,7 +829,7 @@ export class AdminRegistrarPartidoComponent implements OnInit {
         this.isSavingActa.set(false);
         this.saveSuccessToast.set(`¡Acta del partido ${match.equipo_local?.nombre} vs ${match.equipo_visitante?.nombre} guardada exitosamente!`);
         this.actaGuardada.emit(match);
-        this.cargarTodasLasJornadas(match.id); // recarga lo guardado sin cambiar de partido
+        this.cargarTodasLasJornadas(match.id);
         setTimeout(() => this.saveSuccessToast.set(null), 4000);
       },
       error: (err: Error) => {
@@ -866,18 +839,12 @@ export class AdminRegistrarPartidoComponent implements OnInit {
     });
   }
 
-  /**
-   * Arma el acta para el backend. Goles y tarjetas se guardan como incidencias;
-   * fueras de juego y sustituciones no existen en la base de datos, así que se
-   * anotan en las notas de mesa para no perderlos. Lanza error si una incidencia
-   * no corresponde a ninguna jugadora del plantel.
-   */
   private construirActa(match: Partido, rosterLocal: JugadoraPublica[], rosterVisitante: JugadoraPublica[]): GuardarActaPartidoDTO {
     const incidencias: RegistrarIncidenciaDTO[] = [];
     const enNotas: string[] = [];
     const sinJugadora: string[] = [];
 
-    for (const inc of [...this.regIncidencias()].reverse()) { // en orden de captura
+    for (const inc of [...this.regIncidencias()].reverse()) {
       const equipoId = inc.equipo === 'local' ? match.equipo_local_id : match.equipo_visitante_id;
       if (inc.tipo === 'fuera_juego' || inc.tipo === 'sustitucion') {
         enNotas.push(`${inc.minuto}' ${inc.equipoNombre}: ${inc.detalle || inc.tipo}${inc.dorsal ? ` (#${inc.dorsal})` : ''}`);

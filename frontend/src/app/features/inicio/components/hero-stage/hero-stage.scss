@@ -11,7 +11,6 @@
   padding: 0 24px;
 }
 
-// 1. SCROLL-DRIVEN 3D ANIMATION STAGE (APPLE-STYLE CANVAS)
 .scroll-track {
   position: relative;
   height: 400vh;
@@ -29,7 +28,6 @@
   z-index: 10;
 }
 
-// Fondo fotográfico estático con mesh
 .stage-backdrop {   
   position: absolute;
   inset: 0;
@@ -49,7 +47,6 @@
   }
 }
 
-// Canvas interactivo idéntico a ejemplo-scroll.html
 .frames-canvas {
   width: 100vw;
   max-width: 1920px;
@@ -58,7 +55,6 @@
   pointer-events: none;
 }
 
-// Línea superior de progreso de la jugada
 .scroll-progress-line {
   position: absolute;
   top: 0;
@@ -80,7 +76,6 @@
   }
 }
 
-// Overlays editoriales sincronizados con el scroll
 .stage-overlays {
   position: absolute;
   inset: 0;
@@ -111,7 +106,6 @@
     transform: translateY(-50%);
   }
 
-  // Fases específicas
   &.phase-1 {
     left: auto;
     right: 0;
@@ -165,12 +159,11 @@
       text-shadow: 0 0 6px rgba(0, 0, 0, 0.9), 0 0 14px rgba(254, 250, 243, 0.7);
 
       strong {
-        color: #D6185A; // rosa del título, un tono más oscuro para que se lea
+        color: #D6185A;
         font-weight: 800;
         text-shadow: 0 0 6px rgba(254, 250, 243, 0.95);
       }
     }
-
 
     @media (max-width: 768px) {
       position: absolute;
@@ -312,10 +305,8 @@
       max-width: 540px;
     }
 
-    // Glassmorphism: vidrio esmerilado con tinte del acento de cada fila,
-    // borde con reflejo de luz (gradiente) y brillo interior superior.
     .differentiator-row {
-      --glass-accent: 255, 182, 166; // coral por defecto (RGB)
+      --glass-accent: 255, 182, 166;
 
       position: relative;
       isolation: isolate;
@@ -337,7 +328,6 @@
         0 0 24px rgba(var(--glass-accent), 0.25);
       transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
 
-      // Borde de vidrio: gradiente claro arriba-izquierda que se desvanece
       &::before {
         content: '';
         position: absolute;
@@ -357,15 +347,13 @@
         z-index: -1;
       }
 
-      &:nth-child(2) { --glass-accent: 155, 206, 193; } // menta
-      &:nth-child(3) { --glass-accent: 103, 162, 197; } // azul
+      &:nth-child(2) { --glass-accent: 155, 206, 193; }
+      &:nth-child(3) { --glass-accent: 103, 162, 197; }
 
-      // Al pasar el cursor solo "salta"; el color no cambia
       &:hover {
         transform: translateX(4px) translateY(-1px);
       }
 
-      // Navegadores sin backdrop-filter: superficie sólida legible
       @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
         background: rgba(254, 250, 243, 0.94);
       }
@@ -489,7 +477,6 @@
   }
 }
 
-// Badges temáticos
 .hero-badge {
   display: inline-flex;
   align-items: center;
@@ -528,7 +515,6 @@
   }
 }
 
-// Títulos y textos de las fases
 .hero-title,
 .phase-title {
   font-family: $font-display;
@@ -568,7 +554,6 @@
   }
 }
 
-// Indicador visual de scroll
 .scroll-hint {
   display: inline-flex;
   align-items: center;
@@ -629,14 +614,12 @@
   }
 }
 
-// Botones de acción limpios
 .hero-cta-group {
   display: flex;
   flex-wrap: wrap;
   gap: 16px;
   margin-top: 24px;
 
-  // Primario: coral → rosa del título
   .btn-primary-hero {
     display: inline-flex;
     align-items: center;
@@ -667,7 +650,6 @@
     }
   }
 
-  // Secundario: vidrio con tinte azul celeste
   .btn-secondary-hero {
     display: inline-flex;
     align-items: center;
@@ -711,7 +693,6 @@
   }
 }
 
-// 2. METRICS SECTION
 .metrics-section {
   background: rgba(255, 255, 255, 0.85);
   backdrop-filter: blur(14px);

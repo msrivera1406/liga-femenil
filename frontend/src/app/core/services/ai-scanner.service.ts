@@ -4,7 +4,6 @@ import { Observable, catchError, throwError } from 'rxjs';
 import { environment } from '../../../environments/environment';
 import { AiCedulaScanResponse, AiVoiceIncidentResponse } from '../models';
 
-// Status 0 = el navegador no pudo conectarse (el servicio Flask no está corriendo o no hay red)
 function mensajeErrorIa(err: HttpErrorResponse, porDefecto: string): string {
   if (err?.status === 0) {
     return 'El servicio de inteligencia artificial no está disponible. Verifica que esté encendido e inténtalo de nuevo.';

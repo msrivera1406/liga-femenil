@@ -214,7 +214,6 @@ export class AdminProgramarCalendarioComponent implements OnInit {
           this.calHasChanges.set(false);
           this.calSuccessToast.set(`¡Calendario oficial de la Jornada ${this.calSelectedJornadaNum()} guardado con éxito!`);
           this.calendarioGuardado.emit();
-          // Recarga lo guardado (los partidos ya jugados no se reprograman)
           this.torneoService.getJornadas(1).pipe(take(1)).subscribe(jornadas => {
             this.calJornadas.set(jornadas);
             this.initCalendarForJornada();

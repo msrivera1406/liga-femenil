@@ -1,6 +1,3 @@
-// ==============================================
-// VARIABLES & DESIGN TOKENS
-// ==============================================
 $font-display: 'Cinzel', serif;
 $font-body: 'Plus Jakarta Sans', sans-serif;
 
@@ -8,9 +5,6 @@ $font-body: 'Plus Jakarta Sans', sans-serif;
   position: relative;
   width: 100%;
 
-  // ==============================================
-  // NOTIFICACIÓN TOAST FLOTANTE
-  // ==============================================
   .entrenadores-toast {
     position: fixed;
     bottom: 28px;
@@ -31,9 +25,6 @@ $font-body: 'Plus Jakarta Sans', sans-serif;
     .toast-icon { font-size: 16px; }
   }
 
-  // ==============================================
-  // TOOLBAR SUPERIOR
-  // ==============================================
   .entrenadores-toolbar {
     display: flex;
     align-items: center;
@@ -176,9 +167,6 @@ $font-body: 'Plus Jakarta Sans', sans-serif;
     }
   }
 
-  // ==============================================
-  // BARRA DE FILTROS SECUNDARIOS
-  // ==============================================
   .entrenadores-subfilters-bar {
     display: flex;
     align-items: center;
@@ -294,9 +282,6 @@ $font-body: 'Plus Jakarta Sans', sans-serif;
     }
   }
 
-  // ==============================================
-  // CUADRÍCULA DE TARJETAS
-  // ==============================================
   .entrenadores-grid {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
@@ -316,7 +301,6 @@ $font-body: 'Plus Jakarta Sans', sans-serif;
       position: relative;
     }
 
-    // Tarjeta Wireframe para Añadir
     .card-create-new {
       border: 2px dashed rgba(22, 86, 68, 0.3);
       background: rgba(22, 86, 68, 0.02);
@@ -378,7 +362,6 @@ $font-body: 'Plus Jakarta Sans', sans-serif;
       }
     }
 
-    // Tarjeta de Entrenadora
     .trainer-profile-card {
       border: 1.5px solid rgba(46, 39, 36, 0.08);
 
@@ -398,7 +381,6 @@ $font-body: 'Plus Jakarta Sans', sans-serif;
         }
       }
 
-      // 1. Header de Tarjeta
       .trainer-card-header {
         display: flex;
         align-items: center;
@@ -451,7 +433,6 @@ $font-body: 'Plus Jakarta Sans', sans-serif;
         }
       }
 
-      // 2. Avatar Circular
       .trainer-avatar-center {
         display: flex;
         flex-direction: column;
@@ -520,7 +501,6 @@ $font-body: 'Plus Jakarta Sans', sans-serif;
         }
       }
 
-      // 3. Bloque de Información
       .trainer-info-block {
         text-align: center;
         margin-bottom: 12px;
@@ -628,7 +608,6 @@ $font-body: 'Plus Jakarta Sans', sans-serif;
         }
       }
 
-      // 4. Acciones al Pie
       .trainer-card-actions {
         display: flex;
         align-items: center;
@@ -740,7 +719,6 @@ $font-body: 'Plus Jakarta Sans', sans-serif;
       }
     }
 
-    // Estado Vacío
     .entrenadores-empty-state {
       grid-column: 1 / -1;
       text-align: center;
@@ -770,9 +748,6 @@ $font-body: 'Plus Jakarta Sans', sans-serif;
     }
   }
 
-  // ==============================================
-  // SUB-MODALES (FORMULARIO, FICHA, ELIMINAR)
-  // ==============================================
   .subdialog-backdrop {
     position: fixed;
     inset: 0;
@@ -798,7 +773,6 @@ $font-body: 'Plus Jakarta Sans', sans-serif;
       flex-direction: column;
       animation: scaleInSubdialog 0.26s cubic-bezier(0.16, 1, 0.3, 1);
 
-      // Header del Modal
       .subdialog-header {
         display: flex;
         align-items: flex-start;
@@ -848,7 +822,6 @@ $font-body: 'Plus Jakarta Sans', sans-serif;
         }
       }
 
-      // Body del Modal
       .subdialog-body {
         padding: 20px 24px;
         overflow-y: auto;
@@ -975,7 +948,6 @@ $font-body: 'Plus Jakarta Sans', sans-serif;
           }
         }
 
-        // Matriz de disponibilidad semanal
         .agenda-helper-text {
           font-size: 11.5px;
           color: #7A726B;
@@ -1073,7 +1045,6 @@ $font-body: 'Plus Jakarta Sans', sans-serif;
         }
       }
 
-      // Footer del Modal
       .subdialog-footer {
         display: flex;
         align-items: center;
@@ -1131,7 +1102,6 @@ $font-body: 'Plus Jakarta Sans', sans-serif;
       }
     }
 
-    // Modal 2: Ficha Detallada
     .detail-sheet-card {
       max-width: 740px;
 
@@ -1346,7 +1316,6 @@ $font-body: 'Plus Jakarta Sans', sans-serif;
       }
     }
 
-    // Modal 3: Confirmación de Baja
     .delete-confirm-card {
       max-width: 440px;
       text-align: center;
@@ -1416,9 +1385,6 @@ $font-body: 'Plus Jakarta Sans', sans-serif;
   }
 }
 
-// ==============================================
-// KEYFRAMES ANIMACIONES
-// ==============================================
 @keyframes fadeInSubdialog {
   from { opacity: 0; }
   to { opacity: 1; }
@@ -1434,9 +1400,6 @@ $font-body: 'Plus Jakarta Sans', sans-serif;
   to { opacity: 1; transform: translateY(0); }
 }
 
-// ==============================================
-// RESPONSIVO
-// ==============================================
 @media (max-width: 768px) {
   .admin-entrenadores-wrapper {
     .entrenadores-toolbar {

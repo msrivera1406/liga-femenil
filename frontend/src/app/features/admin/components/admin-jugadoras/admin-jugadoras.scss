@@ -195,7 +195,6 @@
     }
   }
 
-  // Filtros secundarios (Club y Posición)
   .jugadoras-subfilters-bar {
     display: flex;
     align-items: center;
@@ -316,13 +315,11 @@
     }
   }
 
-  // Cuadrícula de Jugadoras (Cédulas)
   .jugadoras-cards-grid {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
     gap: 18px;
 
-    // Tarjeta Wireframe para añadir jugadora (en Planteles)
     .card-create-new-player {
       border: 2px dashed rgba(22, 86, 68, 0.3);
       background: rgba(22, 86, 68, 0.02);
@@ -385,9 +382,6 @@
       }
     }
 
-    // ==============================================
-    // BASE COMÚN: TARJETAS DE JUGADORAS (PLANTEL & BOLSA)
-    // ==============================================
     .jugadora-card-item {
       background: #FFFFFF;
       border-radius: 20px;
@@ -401,7 +395,6 @@
       transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
       position: relative;
 
-      // 1. Avatar Circular Centrado y Estandarizado (mismas dimensiones y aspecto)
       .cedula-avatar-center {
         display: flex;
         flex-direction: column;
@@ -481,7 +474,6 @@
         }
       }
 
-      // 2. Bloque de Nombre y Submetas (Espaciado profesional)
       .cedula-info-block {
         text-align: center;
         margin-bottom: 10px;
@@ -507,7 +499,6 @@
           gap: 8px;
           margin-bottom: 10px;
 
-
           .legal-name-sub {
             font-size: 12px;
             color: #7A726B;
@@ -520,7 +511,6 @@
         }
       }
 
-      // 3. Chips de Posición
       .cedula-pos-chip {
         padding: 3px 9px;
         border-radius: 999px;
@@ -553,9 +543,6 @@
       }
     }
 
-    // ==============================================
-    // TARJETA DE CÉDULA OFICIAL (PLANTELES)
-    // ==============================================
     .player-cedula-card {
       min-height: 290px;
       padding: 14px 14px 12px;
@@ -652,7 +639,6 @@
           margin-bottom: 6px;
           gap: 6px;
 
-
           .legal-name-sub {
             font-size: 11.5px;
           }
@@ -743,9 +729,6 @@
       }
     }
 
-    // ==============================================
-    // TARJETA DE SOLICITUDES (BOLSA LIBRE)
-    // ==============================================
     .player-bolsa-card {
       min-height: 415px;
       padding: 16px 16px 14px;
@@ -966,9 +949,6 @@
     }
   }
 
-  // ==============================================
-  // SUBDIÁLOGOS (ALTA, FICHAR, FICHA MÉDICA, BAJA)
-  // ==============================================
   .player-subdialog-backdrop {
     position: fixed;
     inset: 0;
@@ -993,7 +973,6 @@
     overflow: hidden;
     animation: popUpSubdialog 0.25s cubic-bezier(0.16, 1, 0.3, 1);
 
-    // Padding por defecto para el cuerpo del subdiálogo
     .subdialog-body {
       padding: 24px 28px;
       display: flex;
@@ -1061,7 +1040,6 @@
       }
     }
 
-    // Formularios
     .form-section-divider {
       margin: 8px 0 2px;
       padding-bottom: 6px;
@@ -1137,7 +1115,6 @@
       }
     }
 
-    // Switch Ghost Player
     .ghost-toggle-container {
       display: flex;
       align-items: center;
@@ -1206,7 +1183,6 @@
       }
     }
 
-    // Modal Asignar / Fichar (AMPLIO, ESPACIOSO Y CON MÁRGENES GENEROSOS)
     &.card-assign-player {
       max-width: 520px;
       border-radius: 24px;
@@ -1317,7 +1293,6 @@
       }
     }
 
-    // Modal Ficha Completa
     &.card-player-sheet {
       max-width: 600px;
 
@@ -1480,7 +1455,6 @@
       }
     }
 
-    // Modal Confirmar Baja
     &.card-delete-confirm {
       max-width: 440px;
       padding: 30px 26px;
@@ -1668,7 +1642,6 @@
   0% { transform: scale(1); opacity: 0.8; }
   100% { transform: scale(1.3); opacity: 0; }
 }
-
 
 @media (max-width: 640px) {
   .jugadoras-top-toolbar {

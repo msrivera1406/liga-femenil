@@ -1,8 +1,3 @@
-/**
- * Traducen las filas que devuelve backend/consulta.php a los modelos del frontend.
- * MySQL entrega los TINYINT como 0/1 y los SUM/DECIMAL como texto, por eso se
- * convierten aquí a boolean y number.
- */
 import {
   DisponibilidadEntrenador,
   Entrenador,
@@ -29,14 +24,13 @@ const num = (v: Num | null | undefined): number => Number(v ?? 0);
 const numOrNull = (v: Num | null | undefined): number | null => (v === null || v === undefined ? null : Number(v));
 const bool = (v: Bool | null | undefined): boolean => v === true || Number(v) === 1;
 
-// ---------- Posiciones (vista_posiciones) ----------
 export interface PosicionApi {
   pos: Num;
   equipo_id: Num;
   equipo: string;
   escudo_url: string | null;
   PJ: Num; PG: Num; PE: Num; PP: Num; GF: Num; GC: Num; DG: Num; Pts: Num;
-  racha?: string; // ej. 'GGPG', del partido más antiguo al más reciente
+  racha?: string;
 }
 
 export function mapPosicion(r: PosicionApi): PosicionTabla {
@@ -57,7 +51,6 @@ export function mapPosicion(r: PosicionApi): PosicionTabla {
   };
 }
 
-// ---------- Jornadas, partidos e incidencias ----------
 export interface IncidenciaApi {
   id: Num;
   partido_id: Num;
@@ -82,7 +75,7 @@ export interface PartidoApi {
   penales_local: Num | null;
   penales_visitante: Num | null;
   ganador_id: Num | null;
-  notas_mesa?: string | null; // solo llega si la sesión es de la Directora
+  notas_mesa?: string | null;
   equipo_local_id: Num;
   equipo_local: string;
   escudo_local: string | null;
@@ -154,7 +147,6 @@ export function mapJornada(r: JornadaApi): Jornada {
   };
 }
 
-// ---------- Equipos y jugadoras públicas ----------
 export interface EquipoApi {
   id: Num;
   capitana_id: Num | null;
@@ -198,7 +190,7 @@ export function mapJugadoraPublica(r: JugadoraPublicaApi, equipo: Pick<Equipo, '
     foto_url: r.foto_url,
     autoriza_imagen: bool(r.autoriza_imagen),
     es_independiente: false,
-    activo: true, // consulta.php solo devuelve jugadoras activas
+    activo: true,
     nombre_equipo: equipo.nombre
   };
 }
@@ -209,7 +201,6 @@ export function mapEquipoDetalle(r: EquipoDetalleApi): Equipo {
   return { ...equipo, jugadoras, total_jugadoras: jugadoras.length };
 }
 
-// ---------- Entrenadores ----------
 export interface EntrenadorApi {
   id: Num;
   nombre_completo: string;
@@ -218,7 +209,7 @@ export interface EntrenadorApi {
   bio: string;
   precio_sesion: Num;
   telefono_publico: string;
-  disponibilidad_json: string | DisponibilidadEntrenador | null; // MySQL lo entrega como texto JSON
+  disponibilidad_json: string | DisponibilidadEntrenador | null;
   foto_url: string | null;
   activo: Bool;
 }
@@ -248,7 +239,6 @@ export function mapEntrenador(r: EntrenadorApi): Entrenador {
   };
 }
 
-// ---------- Jugadora con datos privados (jugadoras_admin / plantel_privado) ----------
 export interface JugadoraPrivadaApi extends JugadoraPublicaApi {
   equipo_id: Num | null;
   nombre_equipo: string | null;
@@ -294,7 +284,6 @@ export function mapJugadoraPrivada(r: JugadoraPrivadaApi): JugadoraPublica {
   };
 }
 
-// ---------- Jugadoras destacadas (filtro 'lideres') ----------
 interface JugadoraLiderApi {
   jugadora_id: Num;
   nombre_deportivo: string;
@@ -329,7 +318,6 @@ export function mapLideres(r: LideresApi): LideresTorneo {
   const goleadoras: Goleadora[] = r.goleadoras.map(g => ({
     ...mapJugadoraLider(g), goles: num(g.goles), partidos_equipo: num(g.partidos_equipo)
   }));
-  // Equipos sin portera registrada no tienen a quién premiar
   const porteras: PorteraLider[] = r.porteria.filter(p => p.jugadora_id !== null).map(p => ({
     ...mapJugadoraLider(p), vallas_invictas: num(p.vallas_invictas), goles_recibidos: num(p.goles_recibidos), partidos_jugados: num(p.PJ)
   }));
@@ -338,7 +326,6 @@ export function mapLideres(r: LideresApi): LideresTorneo {
     const m = r.mvp_jornada;
     const gano = bool(m.gano);
     const [a, b] = [num(m.goles_local), num(m.goles_visitante)];
-    // Marcador visto desde su equipo: el mayor primero si ganó, el menor si perdió
     const marcador = gano ? `${Math.max(a, b)}-${Math.min(a, b)}` : `${Math.min(a, b)}-${Math.max(a, b)}`;
     figura_jornada = { ...mapJugadoraLider(m), numero_jornada: num(m.numero_jornada), goles: num(m.goles), rival: m.rival, marcador, gano };
   }

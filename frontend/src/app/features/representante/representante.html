@@ -1,13 +1,9 @@
 <div class="rep-dashboard-page">
-  <!-- Fondo oficial del panel con fondo_equipos.jpeg -->
   <div class="rep-bg-wallpaper"></div>
   <div class="rep-bg-overlay"></div>
 
   <div class="rep-main-container relative-z">
     
-    <!-- ============================================== -->
-    <!-- 1. NAVBAR FLOTANTE (Reciclada del admin) -->
-    <!-- ============================================== -->
     <header class="rep-navbar-capsule">
       <div class="nav-brand-left">
         <div class="nav-logo-circle">
@@ -19,7 +15,6 @@
         </div>
       </div>
 
-      <!-- Centro: Mensaje de bienvenida y Club activo -->
       <div class="nav-center-welcome">
         <div class="welcome-text-group">
           <span class="welcome-center-text">
@@ -32,7 +27,6 @@
       </div>
 
       <div class="nav-actions-right">
-        <!-- Chip del club activo con escudo -->
         <div class="club-profile-capsule" *ngIf="miEquipo() as eq" [title]="eq.nombre">
           <img *ngIf="eq.escudo_url" [src]="eq.escudo_url" [alt]="eq.nombre" class="profile-crest-mini" />
           <span *ngIf="!eq.escudo_url" class="profile-placeholder-mini">⚽</span>
@@ -56,18 +50,13 @@
     </header>
 
     @if (miEquipoId() === null) {
-      <!-- Cuenta de capitana sin club asignado -->
       <section class="rep-sin-club">
         <h2>Tu cuenta todavía no tiene un club asignado</h2>
         <p>Pide a la Directora del Programa que te asigne como capitana de tu equipo para administrar su plantel.</p>
       </section>
     } @else {
-    <!-- ============================================== -->
-    <!-- 2. RESUMEN: TABLA ENFOCADA & PARTIDO DE FECHA -->
-    <!-- ============================================== -->
     <section class="rep-overview-grid">
       
-      <!-- TARJETA 1: TABLA DE POSICIONES ENFOCADA EN TU EQUIPO -->
       <article class="overview-card standings-overview-card">
         <div class="card-top-bar">
           <div class="title-with-icon">
@@ -94,7 +83,6 @@
           </span>
         </div>
 
-        <!-- Banner de métricas destacadas de tu club -->
         <div class="my-team-stats-strip" *ngIf="miPosicion() as myPos">
           <div class="stat-box">
             <span class="stat-label">LUGAR</span>
@@ -119,7 +107,6 @@
           </div>
         </div>
 
-        <!-- Mini Tabla de posiciones con highlight del equipo propio -->
         <div class="standings-mini-table-wrapper" *ngIf="posiciones().length > 0; else loadingPosiciones">
           <table class="standings-mini-table">
             <thead>
@@ -171,7 +158,6 @@
         </ng-template>
       </article>
 
-      <!-- TARJETA 2: PARTIDO DE LA JORNADA DE TU EQUIPO -->
       <article class="overview-card matches-overview-card team-match-card">
         <div class="card-top-bar">
           <div class="title-with-icon">
@@ -191,7 +177,6 @@
             </div>
           </div>
 
-          <!-- Selector de Jornada (‹ Jornada X de 11 ›) -->
           <div class="carousel-nav-arrows" *ngIf="jornadas().length > 0">
             <button type="button" class="btn-arrow" (click)="prevJornada()" [disabled]="selectedJornadaIndex() === 0" aria-label="Jornada anterior">‹</button>
             <span class="carousel-counter">Jornada {{ selectedJornadaIndex() + 1 }} / {{ jornadas().length }}</span>
@@ -201,10 +186,8 @@
 
         <div class="matches-carousel-viewport" *ngIf="!isLoading(); else loadingMatch">
           
-          <!-- Caso A: El equipo tiene partido en esta jornada -->
           <div class="match-slide-card rep-match-slide" *ngIf="partidoDeMiEquipo() as match; else byeJornada">
             
-            <!-- Barra de metadatos: horario, cancha y badge de estado -->
             <div class="match-meta-pill">
               <span class="meta-time">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
@@ -221,10 +204,8 @@
               </span>
             </div>
 
-            <!-- Enfrentamiento visual: Local vs Visitante -->
             <div class="teams-versus-row rep-teams-versus">
               
-              <!-- Equipo Local -->
               <div class="team-side local" [class.is-my-club]="match.equipo_local_id === miEquipoId() || match.equipo_local?.id === miEquipoId()">
                 <div class="crest-box">
                   <img *ngIf="match.equipo_local?.escudo_url" [src]="match.equipo_local?.escudo_url" [alt]="match.equipo_local?.nombre" class="match-crest" />
@@ -237,7 +218,6 @@
                 </span>
               </div>
 
-              <!-- Centro: Marcador o VS -->
               <div class="versus-center-container">
                 <div *ngIf="match.estado === 'finalizado' || match.estado === 'en_juego'" class="score-result-badge">
                   <span class="score-numbers">{{ match.goles_local }} - {{ match.goles_visitante }}</span>
@@ -251,7 +231,6 @@
                 </div>
               </div>
 
-              <!-- Equipo Visitante -->
               <div class="team-side visitante" [class.is-my-club]="match.equipo_visitante_id === miEquipoId() || match.equipo_visitante?.id === miEquipoId()">
                 <div class="crest-box">
                   <img *ngIf="match.equipo_visitante?.escudo_url" [src]="match.equipo_visitante?.escudo_url" [alt]="match.equipo_visitante?.nombre" class="match-crest" />
@@ -267,7 +246,6 @@
 
           </div>
 
-          <!-- Caso B: Jornada de descanso para este equipo -->
           <ng-template #byeJornada>
             <div class="rep-bye-state">
               <div class="bye-icon">☕</div>
@@ -285,9 +263,6 @@
 
     </section>
 
-    <!-- ============================================== -->
-    <!-- 2.5 ESTADÍSTICAS OFICIALES DEL CLUB -->
-    <!-- ============================================== -->
     <section class="rep-stats-section">
       <div class="stats-header-wrap">
         <span class="section-tag-gold">ESTADÍSTICAS OFICIALES DEL CLUB</span>
@@ -295,7 +270,6 @@
         <p class="section-desc">Balance oficial de goles marcados, solidez defensiva y estatus de amonestaciones de tus jugadoras.</p>
       </div>
 
-      <!-- Franja Superior de KPIs Rápidos (4 cápsulas) -->
       <div class="stats-kpis-strip">
         <div class="kpi-card">
           <div class="kpi-icon-wrap icon-gf">
@@ -364,10 +338,8 @@
         </div>
       </div>
 
-      <!-- Rejilla de 2 Tarjetas Gemelas: Goleo vs Disciplina -->
       <div class="stats-twin-grid">
         
-        <!-- Tarjeta 1: Tabla de Goleadoras de tu Club -->
         <article class="stat-module-card module-goleadoras">
           <div class="module-header-row">
             <div class="module-title-group">
@@ -380,7 +352,6 @@
             <span class="badge-total-goals">{{ statsGolesFavor() }} Goles Totales</span>
           </div>
 
-          <!-- Lista de Goleadoras del Club -->
           <div class="scorers-list">
             @if (clubGoleadoras().length === 0) {
               <p class="stats-empty-note">Todavía no hay goles con anotadora registrada en las actas.</p>
@@ -401,7 +372,6 @@
                   <h4 class="scorer-name">{{ g.nombre }}</h4>
                   <span class="scorer-pos">{{ g.posicion }}</span>
                 </div>
-                <!-- Barra de progreso visual de goles -->
                 <div class="scorer-bar-wrap">
                   <div class="scorer-bar-fill" [style.width.%]="(g.goles / maxGolesJugadora()) * 100"></div>
                 </div>
@@ -419,7 +389,6 @@
           }
         </article>
 
-        <!-- Tarjeta 2: Semáforo Disciplinario y Fair Play -->
         <article class="stat-module-card module-disciplina">
           <div class="module-header-row">
             <div class="module-title-group">
@@ -434,7 +403,6 @@
             </span>
           </div>
 
-          <!-- Banner de estado para la próxima jornada -->
           <div class="eligibility-status-banner" [class.banner-alert]="statsSuspendidas() > 0">
             <div class="status-icon-glow">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
@@ -453,7 +421,6 @@
             </div>
           </div>
 
-          <!-- Lista de jugadoras amonestadas -->
           <div class="disciplinary-list">
             <div class="disciplinary-head-bar">
               <span>Jugadora Amonestada</span>
@@ -490,7 +457,6 @@
               </div>
             </div>
 
-            <!-- Estatus Fair Play Summary -->
             <div class="fairplay-summary-footer">
               <div class="fp-metric">
                 <span class="fp-label">TARJETAS AMARILLAS</span>
@@ -514,9 +480,6 @@
       </div>
     </section>
 
-    <!-- ============================================== -->
-    <!-- 3. MÓDULOS DE ADMINISTRACIÓN DE TU EQUIPO -->
-    <!-- ============================================== -->
     <section class="rep-services-section">
       <div class="services-header-wrap">
         <span class="section-tag-gold">MÓDULOS DE GESTIÓN OFICIAL</span>
@@ -524,14 +487,11 @@
         <p class="section-desc">Accede a las herramientas de control para actualizar la ficha de tu club y administrar el plantel de jugadoras oficiales.</p>
       </div>
 
-      <!-- Rejilla de 2 tarjetas oficiales: Mi Club y Plantel de Jugadoras -->
       <div class="services-grid two-cards-grid">
         
-        <!-- Tarjeta 1: Mi Club y Escudo -->
         <article class="service-card rep-card-club" (click)="openService('club')">
           <div class="service-card-top">
             <div class="service-icon-box icon-club">
-              <!-- SVG Escudo / Club -->
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
                 <path d="M12 6v12"/>
@@ -557,11 +517,9 @@
           </div>
         </article>
 
-        <!-- Tarjeta 2: Plantel de Jugadoras -->
         <article class="service-card rep-card-jugadoras" (click)="openService('jugadoras')">
           <div class="service-card-top">
             <div class="service-icon-box icon-jugadoras">
-              <!-- SVG Jugadoras / Nómina -->
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
                 <circle cx="9" cy="7" r="4"/>
@@ -593,13 +551,9 @@
 
     }
 
-    <!-- ============================================== -->
-    <!-- 4. MODAL DINÁMICO DE SERVICIOS (Lazy Loaded) -->
-    <!-- ============================================== -->
     <div class="rep-modal-backdrop" *ngIf="activeModal()" (click)="closeModal()">
       <div class="rep-modal-card modal-wide-split" (click)="$event.stopPropagation()">
         
-        <!-- Cabecera del modal -->
         <div class="modal-header-row">
           <div class="modal-title-group">
             <div class="modal-header-icon-wrap" [ngClass]="'icon-' + activeModal()">
@@ -629,10 +583,8 @@
           </button>
         </div>
 
-        <!-- Cuerpo del modal interactivo con lazy loading -->
         <div class="modal-workspace-body">
           
-          <!-- Vista Servicio 1: Mi Club -->
           @if (activeModal() === 'club') {
             <app-rep-club 
               [equipoId]="miEquipoId()"
@@ -644,9 +596,7 @@
               (irAJugadoras)="openService('jugadoras')">
             </app-rep-club>
           }
-          
 
-          <!-- Vista Servicio 2: Plantel de Jugadoras -->
           @if (activeModal() === 'jugadoras') {
             <app-rep-jugadoras 
               [equipoId]="miEquipoId()"
@@ -657,7 +607,6 @@
               (irAClub)="openService('club')">
             </app-rep-jugadoras>
           }
-          
 
         </div>
       </div>

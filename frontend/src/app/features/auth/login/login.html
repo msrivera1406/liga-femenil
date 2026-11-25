@@ -1,21 +1,16 @@
 <div class="login-page-wrapper">
-  <!-- Fondo decorativo temático con fondo_destacadas.jpeg -->
   <div class="login-bg-media"></div>
   <div class="login-backdrop-overlay"></div>
 
-  <!-- Contenedor central -->
   <div class="login-center-container">
-    <!-- Tarjeta Glassmorphism (Fiel al boceto del usuario) -->
     <div class="login-glass-card">
 
-      <!-- 1. Logo circular de la liga en cabecera -->
       <div class="login-logo-wrapper">
         <div class="logo-circle">
           <img src="/images/logo.png" alt="Liga Femenil & Comunidad Diversa" class="league-logo-img" />
         </div>
       </div>
 
-      <!-- 2. Mensaje de bienvenida -->
       <div class="login-header-text">
         <h1 class="welcome-heading">Panel de Control & Clubes</h1>
         <p class="welcome-subheading">
@@ -23,16 +18,13 @@
         </p>
       </div>
 
-      <!-- 3. Formulario de acceso -->
       <form class="login-form" (ngSubmit)="onSubmitLogin()" #loginForm="ngForm">
 
-        <!-- Alerta de error si las credenciales fallan -->
         <div class="login-error-badge" *ngIf="errorMessage()">
           <span class="error-icon">⚠️</span>
           <span class="error-text">{{ errorMessage() }}</span>
         </div>
 
-        <!-- Campo Correo (Estilo Cápsula/Pill como en el boceto) -->
         <div class="form-pill-group">
           <label for="identificador" class="visually-hidden">Correo electrónico</label>
           <div class="input-pill-wrapper">
@@ -47,7 +39,6 @@
           </div>
         </div>
 
-        <!-- Campo Contraseña (Estilo Cápsula/Pill con toggle de visibilidad) -->
         <div class="form-pill-group">
           <label for="contrasena" class="visually-hidden">Contraseña</label>
           <div class="input-pill-wrapper">
@@ -75,7 +66,6 @@
           </div>
         </div>
 
-        <!-- Botón de Entrada -->
         <button type="submit" class="btn-submit-login" [disabled]="isLoading() || !identificador || !contrasena">
           <span *ngIf="!isLoading()">Iniciar Sesión</span>
           <span *ngIf="isLoading()" class="loading-state">
@@ -88,7 +78,6 @@
         </button>
       </form>
 
-      <!-- 4. Enlace inferior: Redirigir a WhatsApp de la Directora -->
       <div class="login-footer-action">
         <a [href]="whatsappUrl" target="_blank" rel="noopener noreferrer" class="link-wsp-directora"
           title="Contactar a la Directora vía WhatsApp">

@@ -47,8 +47,6 @@ button {
     padding-bottom: 0;
   }
 }
-// Aviso de éxito de los módulos del panel (acta, calendario, equipos, jugadoras).
-// Es global porque lo comparten varios componentes y los estilos de Angular están encapsulados.
 .registration-toast-success {
   position: sticky;
   top: 0;

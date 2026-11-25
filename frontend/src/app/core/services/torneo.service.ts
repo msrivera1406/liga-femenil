@@ -16,7 +16,6 @@ export class TorneoService {
       .pipe(map(rows => rows.map(mapPosicion)));
   }
 
-  // Goleadoras, porteras y figura de la última jornada (solo partidos finalizados)
   getLideres(): Observable<LideresTorneo> {
     return this.api.consulta<LideresApi>('lideres').pipe(map(mapLideres));
   }
@@ -27,7 +26,6 @@ export class TorneoService {
   }
 
   getJornadaActual(): Observable<Jornada> {
-    // Jornada actual = la primera con algún partido sin finalizar (o la última si ya terminó el torneo)
     return this.getJornadas().pipe(
       map(jornadas => jornadas.find(j => j.partidos?.some(p => p.estado !== 'finalizado')) ?? jornadas[jornadas.length - 1])
     );
@@ -40,7 +38,6 @@ export class TorneoService {
   }
 
   guardarActaPartido(dto: GuardarActaPartidoDTO): Observable<ApiResponse<{ guardado: boolean }>> {
-    // El backend recalcula el ganador y reemplaza las incidencias del partido
     return this.api.registrar<{ ok: true; ganador_id: number | null }>('guardar_acta', { ...dto }).pipe(
       map(() => ({ success: true, data: { guardado: true }, message: 'Acta arbitral guardada.' }))
     );

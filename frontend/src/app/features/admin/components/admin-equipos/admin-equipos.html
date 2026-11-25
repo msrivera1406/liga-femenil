@@ -1,12 +1,10 @@
         <div class="service-pane pane-equipos">
           
-          <!-- Toast de éxito -->
           <div class="registration-toast-success" *ngIf="teamSuccessToast()">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
             <span>{{ teamSuccessToast() }}</span>
           </div>
 
-          <!-- Barra superior de gestión de equipos -->
           <div class="teams-top-toolbar">
             <div class="teams-stats-info">
               <span class="teams-count-badge">
@@ -16,7 +14,6 @@
             </div>
 
             <div class="teams-toolbar-actions">
-              <!-- Buscador de equipos en tiempo real -->
               <div class="teams-search-box">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                   <circle cx="11" cy="11" r="8"/>
@@ -35,7 +32,6 @@
                   (click)="equiposSearchQuery.set('')">✕</button>
               </div>
 
-              <!-- Botón Añadir Nuevo Club -->
               <button type="button" class="btn-add-club-primary" (click)="openCreateTeamModal()">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
                   <line x1="12" y1="5" x2="12" y2="19"/>
@@ -46,10 +42,8 @@
             </div>
           </div>
 
-          <!-- CUADRÍCULA DE CLUBES -->
           <div class="teams-cards-grid">
             
-            <!-- Tarjeta 1: Botón Crear Nuevo Club (Estilo Wireframe con Círculo + Grande) -->
             <div class="team-card-item card-create-new-team" (click)="openCreateTeamModal()">
               <div class="create-circle-btn">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
@@ -61,12 +55,10 @@
               <p class="create-sub">Asigna escudo, nombre y detalles oficiales del equipo</p>
             </div>
 
-            <!-- Tarjetas de Equipos Existentes -->
             <div 
               *ngFor="let eq of filteredEquipos()" 
               class="team-card-item team-club-card">
               
-              <!-- Escudo Principal -->
               <div class="club-crest-container">
                 <img *ngIf="eq.escudo_url" [src]="eq.escudo_url" [alt]="eq.nombre" class="club-crest-img" />
                 <div *ngIf="!eq.escudo_url" class="club-crest-placeholder">
@@ -74,7 +66,6 @@
                 </div>
               </div>
 
-              <!-- Nombre y Detalles -->
               <div class="club-info-block">
                 <h4 class="club-name" [title]="eq.nombre">{{ eq.nombre }}</h4>
                 <div class="club-meta-chips">
@@ -85,7 +76,6 @@
                 </div>
               </div>
 
-              <!-- Botones de Acción: Ver Plantel, Editar, Eliminar -->
               <div class="club-actions-footer">
                 <button type="button" class="btn-club-action btn-view-roster" (click)="openRosterPreview(eq)" title="Ver plantilla del club">
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -114,7 +104,6 @@
 
           </div>
 
-          <!-- Diálogo Emergente: Crear / Editar Equipo -->
           <div class="team-subdialog-backdrop" *ngIf="showTeamFormModal()" (click)="closeTeamFormModal()">
             <div class="team-subdialog-card" (click)="$event.stopPropagation()">
               <div class="subdialog-header">
@@ -126,7 +115,6 @@
               </div>
 
               <div class="subdialog-body">
-                <!-- Previsualización en vivo del escudo -->
                 <div class="crest-preview-uploader">
                   <div class="preview-crest-circle">
                     <img *ngIf="teamFormEscudoUrl" [src]="teamFormEscudoUrl" alt="Escudo preview" class="preview-img" (error)="teamFormEscudoUrl = ''" />
@@ -140,7 +128,6 @@
                   </div>
                 </div>
 
-                <!-- Input Nombre del Club -->
                 <div class="form-field-group">
                   <label class="field-label">Nombre del Club:</label>
                   <input 
@@ -150,7 +137,6 @@
                     class="styled-text-input" />
                 </div>
 
-                <!-- Input URL Escudo -->
                 <div class="form-field-group">
                   <label class="field-label">URL del Escudo Oficial:</label>
                   <input 
@@ -160,7 +146,6 @@
                     class="styled-text-input" />
                 </div>
 
-                <!-- Input Video URL -->
                 <div class="form-field-group">
                   <label class="field-label">Video de Presentación / Highlights (Opcional):</label>
                   <input 
@@ -184,7 +169,6 @@
             </div>
           </div>
 
-          <!-- Diálogo Emergente: Confirmar Eliminación -->
           <div class="team-subdialog-backdrop" *ngIf="showDeleteTeamModal()" (click)="closeDeleteTeamModal()">
             <div class="team-subdialog-card card-delete-confirm" (click)="$event.stopPropagation()">
               <div class="delete-icon-warning">⚠️</div>
@@ -199,7 +183,6 @@
             </div>
           </div>
 
-          <!-- Diálogo Emergente: Ver Plantilla del Club (Preview Rápida) -->
           <div class="team-subdialog-backdrop" *ngIf="showRosterPreviewModal()" (click)="closeRosterPreviewModal()">
             <div class="team-subdialog-card card-roster-preview" (click)="$event.stopPropagation()">
               <div class="subdialog-header">
@@ -246,4 +229,3 @@
 
         </div>
 
-        <!-- Vista Servicio 4: Jugadoras & Bolsa de Solicitudes -->

@@ -1,12 +1,10 @@
         <div class="service-pane pane-programar-calendario">
           
-          <!-- Notificación de guardado exitoso -->
           <div class="registration-toast-success" *ngIf="calSuccessToast()">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
             <span>{{ calSuccessToast() }}</span>
           </div>
 
-          <!-- Barra de Control Superior de la Jornada -->
           <div class="calendar-top-controls-card">
             <div class="cal-jornada-selector-row">
               <div class="jornada-badge-stepper">
@@ -18,7 +16,6 @@
                 <button type="button" class="btn-jornada-arrow" (click)="nextCalJornada()" title="Siguiente jornada">›</button>
               </div>
 
-              <!-- Selector de fecha dominical -->
               <div class="cal-date-picker-group">
                 <label class="control-sublabel">Fecha del Domingo:</label>
                 <div class="styled-date-input-wrap">
@@ -32,7 +29,6 @@
                 </div>
               </div>
 
-              <!-- Indicador de Cancha Única -->
               <div class="cal-venue-chip">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                   <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/>
@@ -44,7 +40,6 @@
                 </div>
               </div>
 
-              <!-- Switch Borrador / Publicado -->
               <div class="cal-publish-toggle-wrap">
                 <button 
                   type="button" 
@@ -58,7 +53,6 @@
               </div>
             </div>
 
-            <!-- Barra de Acciones Inteligentes Rápidas -->
             <div class="cal-quick-actions-bar">
               <div class="actions-left-summary">
                 <span class="summary-pill">
@@ -84,7 +78,6 @@
             </div>
           </div>
 
-          <!-- Banner de Advertencia si hay Empalmes en la Cancha Única -->
           <div class="cal-conflict-banner" *ngIf="calConflictTimes().length > 0">
             <div class="conflict-icon-wrap">⚠️</div>
             <div class="conflict-text">
@@ -96,7 +89,6 @@
             </div>
           </div>
 
-          <!-- LISTA DE TARJETAS DIRECTAS DE PARTIDOS -->
           <div class="calendar-direct-cards-grid">
             <div 
               *ngFor="let match of calPartidos(); let i = index" 
@@ -104,7 +96,6 @@
               [class.has-conflict]="hasTimeConflict(match.horario)"
               [class.is-postponed]="match.estado === 'suspendido'">
               
-              <!-- Cabecera de la tarjeta del partido -->
               <div class="direct-card-top-bar">
                 <div class="match-order-badge">
                   <span class="order-num">#{{ i + 1 }}</span>
@@ -119,7 +110,6 @@
                   </span>
                 </div>
 
-                <!-- Selector de Horario Directo -->
                 <div class="direct-time-select-wrap">
                   <label class="time-select-label">Hora inicio:</label>
                   <select 
@@ -131,9 +121,7 @@
                 </div>
               </div>
 
-              <!-- Cuerpo del Enfrentamiento Visual -->
               <div class="direct-versus-stage">
-                <!-- Equipo Local -->
                 <div class="team-direct-side local">
                   <div class="team-crest-box">
                     <img *ngIf="match.equipo_local?.escudo_url" [src]="match.equipo_local?.escudo_url" [alt]="match.equipo_local?.nombre" class="direct-crest" />
@@ -145,7 +133,6 @@
                   </div>
                 </div>
 
-                <!-- Botón central interactivo para Invertir Localía -->
                 <div class="direct-center-action">
                   <button 
                     type="button" 
@@ -163,7 +150,6 @@
                   <span class="vs-label">VS</span>
                 </div>
 
-                <!-- Equipo Visitante -->
                 <div class="team-direct-side visitante">
                   <div class="team-crest-box">
                     <img *ngIf="match.equipo_visitante?.escudo_url" [src]="match.equipo_visitante?.escudo_url" [alt]="match.equipo_visitante?.nombre" class="direct-crest" />
@@ -176,7 +162,6 @@
                 </div>
               </div>
 
-              <!-- Barra Inferior de la Tarjeta con Chips de Horario Rápido y Estado -->
               <div class="direct-card-footer-bar">
                 <div class="quick-hours-chips">
                   <span class="chips-hint">Horarios sugeridos:</span>
@@ -204,7 +189,6 @@
             </div>
           </div>
 
-          <!-- Barra de Guardado Inferior Fija -->
           <div class="calendar-submit-sticky-bar">
             <div class="save-status-info">
               <span class="status-summary-text">
@@ -233,4 +217,3 @@
 
         </div>
 
-        <!-- Vista Servicio 3: Equipos (Cuadrícula de Clubes con Alta, Edición, Eliminación y Vista Previa de Plantel) -->

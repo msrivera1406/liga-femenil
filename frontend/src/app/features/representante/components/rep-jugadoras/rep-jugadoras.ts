@@ -33,14 +33,12 @@ export class RepJugadorasComponent implements OnInit {
   @Output() totalJugadorasChange = new EventEmitter<number>();
   @Output() irAClub = new EventEmitter<void>();
 
-  // Lista y estado del plantel
   jugadorasList = signal<JugadoraPublica[]>([]);
   isLoading = signal<boolean>(true);
   searchQuery = signal<string>('');
   selectedPosicionFilter = signal<string>('todos');
   successToast = signal<string | null>(null);
 
-  // Modales interactivos
   showFormModal = signal<boolean>(false);
   isEditing = signal<boolean>(false);
   editingJugadoraId: number | null = null;
@@ -52,7 +50,6 @@ export class RepJugadorasComponent implements OnInit {
   showDeleteModal = signal<boolean>(false);
   jugadoraToDelete = signal<JugadoraPublica | null>(null);
 
-  // Campos del formulario
   formNombreDeportivo: string = '';
   formDorsal: number | null = null;
   formPosicion: PosicionJugadora = 'Medio';
@@ -67,11 +64,9 @@ export class RepJugadorasComponent implements OnInit {
   formAlergiasCondiciones: string = '';
   formAutorizaImagen: boolean = true;
 
-  // Catálogos
   readonly posicionesCatalog: PosicionJugadora[] = ['Portera', 'Defensa', 'Medio', 'Delantera'];
   readonly tiposSangre = ['O+', 'O-', 'A+', 'A-', 'B+', 'B-', 'AB+', 'AB-'];
 
-  // Jugadoras filtradas por búsqueda y posición
   filteredJugadoras = computed(() => {
     let list = this.jugadorasList();
     const pos = this.selectedPosicionFilter();
@@ -92,7 +87,6 @@ export class RepJugadorasComponent implements OnInit {
     return list;
   });
 
-  // Conteo por posiciones
   statsConteo = computed(() => {
     const list = this.jugadorasList();
     return {
@@ -126,7 +120,6 @@ export class RepJugadorasComponent implements OnInit {
     });
   }
 
-  // Apertura del modal para crear jugadora
   openCreateModal(): void {
     this.isEditing.set(false);
     this.editingJugadoraId = null;
@@ -146,7 +139,6 @@ export class RepJugadorasComponent implements OnInit {
     this.showFormModal.set(true);
   }
 
-  // Apertura del modal para editar jugadora
   openEditModal(jugadora: JugadoraPublica): void {
     this.isEditing.set(true);
     this.editingJugadoraId = jugadora.id;
@@ -171,7 +163,6 @@ export class RepJugadorasComponent implements OnInit {
     this.editingJugadoraId = null;
   }
 
-  // Carga de foto con FileReader
   onFotoFileSelected(event: Event): void {
     const input = event.target as HTMLInputElement;
     if (input.files && input.files[0]) {
@@ -180,7 +171,6 @@ export class RepJugadorasComponent implements OnInit {
         alert('La foto supera el límite de 3 MB.');
         return;
       }
-      // Se sube al servidor y se guarda su URL (la base de datos no almacena la imagen)
       this.backendApi.subirImagen(file, 'jugadora').pipe(take(1)).subscribe({
         next: url => this.formFotoUrl = url,
         error: (err: Error) => alert(err.message)
@@ -188,7 +178,6 @@ export class RepJugadorasComponent implements OnInit {
     }
   }
 
-  // Guardar jugadora (Crear o Actualizar)
   guardarJugadora(): void {
     if (!this.formNombreDeportivo.trim()) return;
 
@@ -243,7 +232,6 @@ export class RepJugadorasComponent implements OnInit {
     }
   }
 
-  // Ficha deportiva detallada
   openDetailModal(jugadora: JugadoraPublica): void {
     this.detailJugadora.set(jugadora);
     this.showDetailModal.set(true);
@@ -254,7 +242,6 @@ export class RepJugadorasComponent implements OnInit {
     this.detailJugadora.set(null);
   }
 
-  // Baja de jugadora con confirmación
   openDeleteModal(jugadora: JugadoraPublica): void {
     this.jugadoraToDelete.set(jugadora);
     this.showDeleteModal.set(true);

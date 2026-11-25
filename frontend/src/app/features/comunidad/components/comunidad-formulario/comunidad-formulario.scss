@@ -51,9 +51,6 @@
   }
 }
 
-// ==========================================
-// SECCIÓN 2: ÚNETE A NOSOTROS
-// ==========================================
 .section-formulario-wrapper {
   padding: 56px 0 68px;
   position: relative;
@@ -219,7 +216,6 @@
       }
     }
 
-    // Caja de Privacidad
     .form-privacy-box {
       display: flex;
       flex-direction: column;
@@ -266,7 +262,6 @@
       }
     }
 
-    // Barra de Acciones
     .form-actions-bar {
       display: flex;
       justify-content: flex-end;
@@ -312,7 +307,6 @@
   }
 }
 
-// MODAL DE ÉXITO
 .success-modal-backdrop {
   position: fixed;
   inset: 0;

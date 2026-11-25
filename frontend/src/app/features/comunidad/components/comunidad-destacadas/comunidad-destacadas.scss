@@ -39,16 +39,12 @@
   }
 }
 
-// ==========================================
-// SECCIÓN 3: JUGADORAS DESTACADAS (Con fondo_destacadas.jpeg)
-// ==========================================
 .section-destacadas-wrapper {
   position: relative;
   padding: 50px 0 72px;
   overflow: hidden;
   background-color: #FAF7F2;
 
-  // Fondo temático con foto de destacadas vívida y colorida
   &::before {
     content: '';
     position: absolute;
@@ -75,7 +71,6 @@
     pointer-events: none;
   }
 
-  // Cuadrícula de jugadoras con fotos discretas y píldora superior (Fiel al boceto)
   .destacadas-discreet-grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
@@ -111,7 +106,6 @@
         }
       }
 
-      // 1. Píldora de premio / distinción superior (Como en el boceto)
       .award-pill-badge {
         display: inline-flex;
         align-items: center;
@@ -139,7 +133,6 @@
         }
       }
 
-      // 2. Foto circular discreta en tamaño (Como en el boceto)
       .avatar-circle-wrapper {
         position: relative;
         width: 134px;
@@ -191,7 +184,6 @@
         }
       }
 
-      // 3. Tarjeta compacta con datos de la jugadora
       .player-compact-card {
         background: rgba(255, 255, 255, 0.94);
         backdrop-filter: blur(10px);
@@ -278,7 +270,6 @@
   }
 }
 
-// Mensaje cuando todavía no hay partidos finalizados
 .destacadas-empty-msg {
   max-width: 520px;
   margin: 8px auto 0;

@@ -5,11 +5,6 @@ import { catchError, throwError } from 'rxjs';
 import { environment } from '../../../environments/environment';
 import { AuthService } from '../services/auth.service';
 
-/**
- * Si el backend responde 401 mientras la app cree que hay sesión, la sesión del
- * servidor ya venció: se limpia la sesión local y se manda al login con un aviso.
- * Al volver a entrar, el login regresa a la pantalla donde se quedó la usuaria.
- */
 export const sesionExpiradaInterceptor: HttpInterceptorFn = (req, next) => {
   const auth = inject(AuthService);
   const router = inject(Router);

@@ -28,20 +28,16 @@ interface DiaAgendaForm {
 export class AdminEntrenadoresComponent implements OnInit {
   private entrenadoresService = inject(EntrenadoresService);
 
-  // Lista de entrenadores
   entrenadoresList = signal<Entrenador[]>([]);
   isLoading = signal<boolean>(true);
 
-  // Filtros de búsqueda
   searchQuery = signal<string>('');
   disciplinaFilter = signal<string>('todas');
-  statusFilter = signal<string>('todos'); // 'todos' | 'activos' | 'pausados'
+  statusFilter = signal<string>('todos');
 
-  // Notificación Toast flotante
   toastMessage = signal<string | null>(null);
   private toastTimeout: any = null;
 
-  // Estados de modales
   showFormModal = signal<boolean>(false);
   isEditing = signal<boolean>(false);
   editingId: number | null = null;
@@ -53,7 +49,6 @@ export class AdminEntrenadoresComponent implements OnInit {
   showDeleteModal = signal<boolean>(false);
   targetToDelete = signal<Entrenador | null>(null);
 
-  // Campos de formulario reactivo
   formNombreCompleto: string = '';
   formDisciplinas: string = '';
   formZonasCobertura: string = '';
@@ -63,7 +58,6 @@ export class AdminEntrenadoresComponent implements OnInit {
   formFotoUrl: string = '';
   formActivo: boolean = true;
 
-  // Matriz de disponibilidad semanal para el formulario
   formAgendaDias: DiaAgendaForm[] = [
     { key: 'lunes', label: 'Lunes', activo: true, horasStr: '07:00 - 08:30, 18:00 - 19:30' },
     { key: 'martes', label: 'Martes', activo: true, horasStr: '07:00 - 08:30, 18:00 - 19:30' },
@@ -74,12 +68,10 @@ export class AdminEntrenadoresComponent implements OnInit {
     { key: 'domingo', label: 'Domingo', activo: false, horasStr: '' }
   ];
 
-  // Métricas computadas
   totalCount = computed(() => this.entrenadoresList().length);
   activeCount = computed(() => this.entrenadoresList().filter(e => e.activo).length);
   pausedCount = computed(() => this.entrenadoresList().filter(e => !e.activo).length);
 
-  // Lista filtrada para la cuadrícula
   filteredEntrenadores = computed(() => {
     let list = this.entrenadoresList();
     const query = this.searchQuery().trim().toLowerCase();
@@ -108,7 +100,6 @@ export class AdminEntrenadoresComponent implements OnInit {
     return list;
   });
 
-  // Lista única de disciplinas para los chips de filtro
   disciplinasUnicas = computed(() => {
     const set = new Set<string>();
     this.entrenadoresList().forEach(e => {
@@ -134,7 +125,6 @@ export class AdminEntrenadoresComponent implements OnInit {
     });
   }
 
-  // Apertura de modal para crear
   openCreateModal(): void {
     this.isEditing.set(false);
     this.editingId = null;
@@ -160,7 +150,6 @@ export class AdminEntrenadoresComponent implements OnInit {
     this.showFormModal.set(true);
   }
 
-  // Apertura de modal para editar
   openEditModal(entrenador: Entrenador): void {
     this.isEditing.set(true);
     this.editingId = entrenador.id;
@@ -173,7 +162,6 @@ export class AdminEntrenadoresComponent implements OnInit {
     this.formFotoUrl = entrenador.foto_url || '';
     this.formActivo = entrenador.activo;
 
-    // Mapear agenda desde disponibilidad_json
     const disp = entrenador.disponibilidad_json || {};
     this.formAgendaDias = [
       { key: 'lunes', label: 'Lunes', activo: !!disp.lunes?.activo, horasStr: disp.lunes?.horas?.join(', ') || '' },
@@ -192,7 +180,6 @@ export class AdminEntrenadoresComponent implements OnInit {
     this.showFormModal.set(false);
   }
 
-  // Aplicar horarios predefinidos rápidos a un día
   setPresetHorario(dia: DiaAgendaForm, preset: 'manana' | 'tarde' | 'ambos'): void {
     dia.activo = true;
     if (preset === 'manana') {
@@ -204,13 +191,11 @@ export class AdminEntrenadoresComponent implements OnInit {
     }
   }
 
-  // Guardar creación o edición
   saveForm(): void {
     if (!this.formNombreCompleto.trim()) return;
 
     this.isSaving.set(true);
 
-    // Construir disponibilidad_json
     const dispJson: DisponibilidadEntrenador = {};
     for (const d of this.formAgendaDias) {
       if (d.activo && d.horasStr.trim()) {
@@ -263,7 +248,6 @@ export class AdminEntrenadoresComponent implements OnInit {
     }
   }
 
-  // Toggle rápido Activo / Pausado
   toggleActivo(entrenador: Entrenador, event: Event): void {
     event.stopPropagation();
     const nuevoEstado = !entrenador.activo;
@@ -281,7 +265,6 @@ export class AdminEntrenadoresComponent implements OnInit {
     });
   }
 
-  // Modal de Detalle Completo (Ficha y Agenda)
   openDetailModal(entrenador: Entrenador): void {
     this.detailTarget.set(entrenador);
     this.showDetailModal.set(true);
@@ -292,7 +275,6 @@ export class AdminEntrenadoresComponent implements OnInit {
     this.detailTarget.set(null);
   }
 
-  // Modal de Confirmación de Baja
   openDeleteConfirm(entrenador: Entrenador): void {
     this.targetToDelete.set(entrenador);
     this.showDeleteModal.set(true);
@@ -317,7 +299,6 @@ export class AdminEntrenadoresComponent implements OnInit {
     });
   }
 
-  // Utilidades de renderizado idénticas a Home Page
   getDisciplinasList(disciplinasStr: string): string[] {
     if (!disciplinasStr) return [];
     return disciplinasStr.split(',').map(d => d.trim()).filter(Boolean);

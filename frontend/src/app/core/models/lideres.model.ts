@@ -1,5 +1,3 @@
-// Jugadoras destacadas calculadas por el backend (consulta.php, filtro 'lideres').
-// foto_url llega en null si la jugadora no autorizó su imagen (modo Ghost Player).
 interface JugadoraLider {
   jugadora_id: number;
   nombre_deportivo: string;
@@ -25,7 +23,7 @@ export interface FiguraJornada extends JugadoraLider {
   numero_jornada: number;
   goles: number;
   rival: string;
-  marcador: string; // "2-1", desde el punto de vista del equipo de la jugadora
+  marcador: string;
   gano: boolean;
 }
 

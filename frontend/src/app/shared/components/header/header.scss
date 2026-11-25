@@ -16,7 +16,6 @@
   transition: all 0.3s ease;
 }
 
-// Nav Container
 .nav-container {
   max-width: 1240px;
   margin: 0 auto;
@@ -33,7 +32,6 @@
   }
 }
 
-// Brand
 .brand {
   .brand-link {
     display: flex;
@@ -74,10 +72,9 @@
 
     .title {
       font-family: $font-display;
-      font-weight: 700; // 700 es el máximo de Fraunces que carga la app
+      font-weight: 500; 
       font-size: 18.5px;
       letter-spacing: -0.005em;
-      // Contorno del mismo color: engrosa el trazo sin cargar otro peso de la fuente
       -webkit-text-stroke: 0.45px currentColor;
       color: $text-primary;
       text-shadow: 0 1px 4px rgba(254, 250, 243, 0.9), 0 0 10px rgba(254, 250, 243, 0.7);
@@ -98,7 +95,6 @@
   }
 }
 
-// Desktop Navigation
 .desktop-nav {
   display: none;
 
@@ -132,7 +128,6 @@
     transition: all 0.25s cubic-bezier(0.2, 0.8, 0.2, 1);
     position: relative;
 
-    // Hover effect with new stable palette wash
     &:hover {
       color: $text-primary;
       background: linear-gradient(
@@ -144,7 +139,6 @@
       transform: translateY(-1px);
     }
 
-    // Active State with ball icon and vibrant glow
     &.active {
       color: #2C2623;
       font-weight: 700;
@@ -182,7 +176,6 @@
   }
 }
 
-// Actions
 .header-actions {
   display: flex;
   align-items: center;
@@ -227,7 +220,6 @@
     }
   }
 
-  // Primary CTA Button - Clean White & Coral Accents (like 'ver partidos')
   .btn-primary-header {
     display: inline-flex;
     align-items: center;

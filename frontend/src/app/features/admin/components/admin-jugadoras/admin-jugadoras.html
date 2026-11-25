@@ -1,15 +1,12 @@
         <div class="service-pane pane-jugadoras">
           
-          <!-- Toast de éxito -->
           <div class="registration-toast-success" *ngIf="jugadoraSuccessToast()">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
             <span>{{ jugadoraSuccessToast() }}</span>
           </div>
 
-          <!-- Barra superior de pestañas y herramientas -->
           <div class="jugadoras-top-toolbar">
             
-            <!-- Selector de Pestañas -->
             <div class="jugadoras-nav-tabs">
               <button 
                 type="button" 
@@ -42,9 +39,7 @@
               </button>
             </div>
 
-            <!-- Acciones de Cabecera -->
             <div class="jugadoras-toolbar-actions">
-              <!-- Buscador en tiempo real -->
               <div class="jugadoras-search-box">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                   <circle cx="11" cy="11" r="8"/>
@@ -63,7 +58,6 @@
                   (click)="jugadorasSearchQuery.set('')">✕</button>
               </div>
 
-              <!-- Botón Alta Manual de Jugadora -->
               <button type="button" class="btn-add-player-primary" (click)="openCreateJugadoraModal()">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
                   <line x1="12" y1="5" x2="12" y2="19"/>
@@ -75,7 +69,6 @@
 
           </div>
 
-          <!-- FILTROS SECUNDARIOS (Para Planteles) -->
           <div class="jugadoras-subfilters-bar" *ngIf="jugadorasTab() === 'planteles'">
             <div class="filter-group-item">
               <label class="filter-label">Club:</label>
@@ -84,7 +77,6 @@
                 [ngModel]="jugadorasClubFilter()" 
                 (ngModelChange)="jugadorasClubFilter.set($event)">
                 <option [ngValue]="'todos'">Todos los Clubes ({{ jugadorasPlanteles().length }})</option>
-                <!-- ngValue conserva el id como número; [value] lo volvía texto y el filtro nunca coincidía -->
                 <option *ngFor="let eq of equiposList()" [ngValue]="eq.id">{{ eq.nombre }}</option>
               </select>
             </div>
@@ -121,7 +113,6 @@
             </div>
           </div>
 
-          <!-- FILTROS SECUNDARIOS (Para Bolsa Libre) -->
           <div class="jugadoras-subfilters-bar bolsa-info-bar" *ngIf="jugadorasTab() === 'bolsa'">
             <div class="bolsa-banner-intro">
               <span class="bolsa-badge-flash">⚡ Solicitudes Web</span>
@@ -160,12 +151,8 @@
             </div>
           </div>
 
-          <!-- ============================================== -->
-          <!-- CUADRÍCULA DE CÉDULAS DEPORTIVAS (PLANTELES)   -->
-          <!-- ============================================== -->
           <div class="jugadoras-cards-grid" *ngIf="jugadorasTab() === 'planteles'">
             
-            <!-- Tarjeta Wireframe para añadir nueva jugadora -->
             <div class="jugadora-card-item card-create-new-player" (click)="openCreateJugadoraModal(jugadorasClubFilter())">
               <div class="create-player-circle">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
@@ -177,12 +164,10 @@
               <p class="create-player-sub">Da de alta una jugadora con dorsal y datos médicos</p>
             </div>
 
-            <!-- Tarjetas de Jugadoras en Plantel -->
             <div 
               *ngFor="let j of filteredJugadorasPlanteles()" 
               class="jugadora-card-item player-cedula-card">
               
-              <!-- Cabecera de la Cédula -->
               <div class="cedula-card-top">
                 <div class="cedula-dorsal-badge" [title]="'Dorsal #' + (j.dorsal || '-')">
                   #{{ j.dorsal || '-' }}
@@ -196,7 +181,6 @@
                 </div>
               </div>
 
-              <!-- Avatar y Modo Ghost Player -->
               <div class="cedula-avatar-center">
                 <div class="avatar-frame" [class.is-ghost]="!j.foto_url || !j.autoriza_imagen">
                   <img *ngIf="j.foto_url && j.autoriza_imagen" [src]="j.foto_url" [alt]="j.nombre_deportivo" class="avatar-photo" />
@@ -210,14 +194,12 @@
                 </div>
               </div>
 
-              <!-- Información Principal -->
               <div class="cedula-info-block">
                 <h4 class="player-sport-name" [title]="j.nombre_deportivo">{{ j.nombre_deportivo }}</h4>
                 <div class="player-sub-meta">
                   <span class="legal-name-sub" [title]="j.nombre_legal || 'Nombre legal reservado'">{{ j.nombre_legal || 'Cédula Oficial' }}</span>
                 </div>
 
-                <!-- Chips Médicos / Contacto Rápido -->
                 <div class="cedula-health-row">
                   <span class="health-chip" title="Tipo de Sangre">🩸 {{ j.tipo_sangre || 'O+' }}</span>
                   <span class="health-chip" title="Edad">🎂 {{ j.edad || 22 }}a</span>
@@ -225,7 +207,6 @@
                 </div>
               </div>
 
-              <!-- Acciones al pie de la cédula -->
               <div class="cedula-card-actions">
                 <button type="button" class="btn-cedula-action btn-view-sheet" (click)="openDetailModal(j)" title="Ver ficha médica y deportiva completa">
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -263,7 +244,6 @@
 
             </div>
 
-            <!-- Estado Vacío -->
             <div *ngIf="filteredJugadorasPlanteles().length === 0" class="jugadoras-empty-state">
               <div class="empty-icon">👥</div>
               <h4>No se encontraron jugadoras con los filtros aplicados</h4>
@@ -272,16 +252,12 @@
 
           </div>
 
-          <!-- ============================================== -->
-          <!-- CUADRÍCULA DE SOLICITUDES (BOLSA LIBRE)        -->
-          <!-- ============================================== -->
           <div class="jugadoras-cards-grid bolsa-grid" *ngIf="jugadorasTab() === 'bolsa'">
             
             <div 
               *ngFor="let j of filteredJugadorasBolsa()" 
               class="jugadora-card-item player-bolsa-card">
               
-              <!-- Cabecera de la Solicitud -->
               <div class="bolsa-card-header">
                 <span class="folio-tag">Folio: {{ j.folio_registro || ('IND-' + j.id) }}</span>
                 <span class="cedula-pos-chip" [ngClass]="'pos-' + j.posicion.toLowerCase()">
@@ -289,7 +265,6 @@
                 </span>
               </div>
 
-              <!-- Avatar y Status (Idéntico a Planteles) -->
               <div class="cedula-avatar-center">
                 <div class="avatar-frame" [class.is-ghost]="!j.foto_url || !j.autoriza_imagen">
                   <img *ngIf="j.foto_url && j.autoriza_imagen" [src]="j.foto_url" [alt]="j.nombre_deportivo" class="avatar-photo" />
@@ -304,7 +279,6 @@
                 </div>
               </div>
 
-              <!-- Información de la Solicitud -->
               <div class="cedula-info-block">
                 <h4 class="player-sport-name">{{ j.nombre_deportivo }}</h4>
                 <div class="player-sub-meta">
@@ -327,7 +301,6 @@
                 </div>
               </div>
 
-              <!-- Acciones de Fichaje -->
               <div class="bolsa-card-actions">
                 <button type="button" class="btn-fichar-primary" (click)="openAssignModal(j)">
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
@@ -364,7 +337,6 @@
 
             </div>
 
-            <!-- Estado Vacío Bolsa -->
             <div *ngIf="filteredJugadorasBolsa().length === 0" class="jugadoras-empty-state">
               <div class="empty-icon">✨</div>
               <h4>No hay solicitudes libres en este momento</h4>
@@ -373,9 +345,6 @@
 
           </div>
 
-          <!-- ============================================== -->
-          <!-- SUBDIÁLOGO 1: ALTA / EDICIÓN DE JUGADORA       -->
-          <!-- ============================================== -->
           <div class="player-subdialog-backdrop" *ngIf="showJugadoraFormModal()" (click)="closeJugadoraFormModal()">
             <div class="player-subdialog-card form-scrollable-card" (click)="$event.stopPropagation()">
               <div class="subdialog-header">
@@ -388,7 +357,6 @@
 
               <div class="subdialog-body">
                 
-                <!-- SECCIÓN 1: IDENTIDAD DEPORTIVA -->
                 <div class="form-section-divider">
                   <span>1. Identidad Deportiva & Privacidad</span>
                 </div>
@@ -444,7 +412,6 @@
                     class="styled-text-input" />
                 </div>
 
-                <!-- SWITCH GHOST PLAYER -->
                 <div class="ghost-toggle-container">
                   <label class="switch-control">
                     <input type="checkbox" [(ngModel)]="formJAutorizaImagen" />
@@ -458,7 +425,6 @@
                   </div>
                 </div>
 
-                <!-- SECCIÓN 2: DATOS DEL REGISTRO PÚBLICO & FICHA MÉDICA -->
                 <div class="form-section-divider">
                   <span>2. Ficha Médica y Contacto de Emergencia</span>
                 </div>
@@ -560,7 +526,6 @@
                     class="styled-text-input" />
                 </div>
 
-
               </div>
 
               <div class="subdialog-footer">
@@ -576,9 +541,6 @@
             </div>
           </div>
 
-          <!-- ============================================== -->
-          <!-- SUBDIÁLOGO 2: FICHAR / ASIGNAR CLUB            -->
-          <!-- ============================================== -->
           <div class="player-subdialog-backdrop" *ngIf="showAssignJugadoraModal()" (click)="closeAssignModal()">
             <div class="player-subdialog-card card-assign-player" (click)="$event.stopPropagation()">
               <div class="subdialog-header">
@@ -641,9 +603,6 @@
             </div>
           </div>
 
-          <!-- ============================================== -->
-          <!-- SUBDIÁLOGO 3: FICHA MÉDICA & DEPORTIVA (DETALLE)-->
-          <!-- ============================================== -->
           <div class="player-subdialog-backdrop" *ngIf="showDetailJugadoraModal()" (click)="closeDetailModal()">
             <div class="player-subdialog-card card-player-sheet" (click)="$event.stopPropagation()">
               <div class="subdialog-header">
@@ -655,7 +614,6 @@
               </div>
 
               <div class="subdialog-body sheet-body">
-                <!-- Header Atleta -->
                 <div class="sheet-hero-box">
                   <div class="avatar-frame large" [class.is-ghost]="!detailTargetJugadora()?.foto_url || !detailTargetJugadora()?.autoriza_imagen">
                     <img *ngIf="detailTargetJugadora()?.foto_url && detailTargetJugadora()?.autoriza_imagen" [src]="detailTargetJugadora()?.foto_url" class="avatar-photo" />
@@ -673,7 +631,6 @@
                   </div>
                 </div>
 
-                <!-- Bloques de Información -->
                 <div class="sheet-info-grid">
                   <div class="sheet-card-section">
                     <h5>🏥 Ficha Médica de Urgencia</h5>
@@ -705,9 +662,6 @@
             </div>
           </div>
 
-          <!-- ============================================== -->
-          <!-- SUBDIÁLOGO 4: CONFIRMAR ELIMINACIÓN            -->
-          <!-- ============================================== -->
           <div class="player-subdialog-backdrop" *ngIf="showDeleteJugadoraModal()" (click)="closeDeleteJugadoraModal()">
             <div class="player-subdialog-card card-delete-confirm" (click)="$event.stopPropagation()">
               <div class="delete-icon-warning">⚠️</div>

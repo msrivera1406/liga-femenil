@@ -4,7 +4,6 @@ import { Observable, throwError } from 'rxjs';
 import { catchError, map } from 'rxjs/operators';
 import { environment } from '../../../environments/environment';
 
-/** El backend respondió, pero rechazó la operación ({ ok: false, error }). */
 export class BackendRespuestaError extends Error {
   constructor(message: string, readonly status = 200) {
     super(message);
@@ -22,12 +21,6 @@ function esRespuestaError(res: unknown): res is RespuestaError {
   return !!res && typeof res === 'object' && !Array.isArray(res) && (res as { ok?: unknown }).ok === false;
 }
 
-/**
- * Cliente de los PHP del backend. Cada archivo recibe un POST con un campo `filtro`
- * que elige la operación. Las consultas responden los datos tal cual; las escrituras
- * responden { ok: true, ... }. Cualquier { ok: false, error } se convierte en error.
- * Todas las peticiones envían la cookie de sesión (withCredentials).
- */
 @Injectable({
   providedIn: 'root'
 })
@@ -51,7 +44,6 @@ export class BackendApiService {
     return this.enviar<T>('auth.php', filtro, params);
   }
 
-  /** Sube una imagen (JPG, PNG o WebP, máx. 3 MB) y devuelve su URL pública. */
   subirImagen(archivo: File, tipo: 'escudo' | 'jugadora'): Observable<string> {
     const datos = new FormData();
     datos.append('tipo', tipo);
@@ -71,7 +63,6 @@ export class BackendApiService {
   private enviar<T>(archivo: ArchivoBackend, filtro: string, params: Record<string, unknown>): Observable<T> {
     return this.http.post<T | RespuestaError>(`${this.baseUrl}/${archivo}`, { filtro, ...params }, { withCredentials: true }).pipe(
       catchError((err: HttpErrorResponse) => {
-        // 400/401/403 traen { ok: false, error } con un mensaje para la usuaria
         if (esRespuestaError(err.error)) {
           return throwError(() => new BackendRespuestaError(err.error.error || 'El servidor rechazó la operación.', err.status));
         }

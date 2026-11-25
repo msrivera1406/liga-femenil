@@ -13,10 +13,6 @@ export class InstagramService {
   private http = inject(HttpClient);
   private apiUrl = environment.apiUrl;
 
-  /**
-   * Obtiene las publicaciones recientes de la cuenta oficial de Instagram.
-   * Si está en modo mock o la API de Meta no responde, devuelve los posts mockeados.
-   */
   getLatestPosts(): Observable<InstagramPost[]> {
     if (environment.mocks.instagram) {
       return of(MOCK_INSTAGRAM_POSTS).pipe(delay(200));

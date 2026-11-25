@@ -16,7 +16,6 @@
   z-index: 2;
 }
 
-// Píldora de encabezado de sección
 .section-pill-header {
   display: flex;
   align-items: center;
@@ -51,9 +50,6 @@
   }
 }
 
-// ==========================================
-// SECCIÓN 1: NUESTROS EQUIPOS (Con fondo_equipos.jpeg)
-// ==========================================
 .section-equipos-wrapper {
   position: relative;
   padding: 44px 0 64px;
@@ -188,9 +184,6 @@
   }
 }
 
-// ==========================================
-// MODAL DINÁMICO DEL EQUIPO
-// ==========================================
 .team-modal-backdrop {
   position: fixed;
   inset: 0;
@@ -247,7 +240,6 @@
 
   .modal-top-grid {
     display: grid;
-    // El video lleva más ancho: YouTube oculta su control de volumen en reproductores chicos
     grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr);
     gap: 24px;
     align-items: center;
@@ -333,7 +325,6 @@
           background: #14100F;
         }
 
-        // Arriba para no tapar la barra de controles del reproductor; deja pasar los clics
         .video-overlay-badge {
           position: absolute;
           top: 10px;
@@ -377,7 +368,6 @@
     }
   }
 
-  // TABLA DE ESTADÍSTICAS
   .stats-table-wrapper {
     overflow-x: auto;
     background: #FAF7F2;
@@ -487,7 +477,6 @@
     }
   }
 
-  // ALINEACIONES POR LÍNEA
   .modal-roster-section {
     .roster-lines-grid {
       display: grid;
@@ -618,8 +607,6 @@
     gap: 12px;
   }
 
-  // En celular el modal ocupa toda la pantalla y el video va de borde a borde:
-  // YouTube solo muestra "Activar sonido" si el reproductor mide ~358 px de ancho o más
   .team-modal-backdrop {
     padding: 0;
   }
@@ -652,7 +639,6 @@
   }
 }
 
-// Club sin jugadoras registradas
 .roster-empty-msg {
   padding: 18px;
   text-align: center;

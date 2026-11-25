@@ -40,7 +40,6 @@ export class RepClubComponent implements OnInit {
   @Output() clubActualizado = new EventEmitter<Equipo>();
   @Output() irAJugadoras = new EventEmitter<void>();
 
-  // Estado del formulario
   nombre: string = '';
   escudoUrl: string = '';
   videoUrl: string = '';
@@ -50,13 +49,11 @@ export class RepClubComponent implements OnInit {
   contactoTelefono: string = '';
   instagramHandle: string = '';
 
-  // Estados de interfaz reactivos
   isSaving = signal<boolean>(false);
   successMessage = signal<string | null>(null);
   errorMessage = signal<string | null>(null);
   activeTab = signal<'identidad' | 'multimedia' | 'contacto'>('identidad');
 
-  // Paleta de colores preestablecidos para equipaciones
   readonly colorPresets: ColorPreset[] = [
     { name: 'Esmeralda', hex: '#165644' },
     { name: 'Dorado', hex: '#C5A059' },
@@ -68,7 +65,6 @@ export class RepClubComponent implements OnInit {
     { name: 'Negro Azabache', hex: '#18181B' }
   ];
 
-  // Escudos predefinidos de la liga para selección rápida
   readonly presetEscudos = [
     { label: 'Queer Goals', url: '/images/Escudos/Queer_goals.jpeg' },
     { label: 'Valquirias', url: '/images/Escudos/Valquirias.jpeg' },
@@ -102,7 +98,6 @@ export class RepClubComponent implements OnInit {
     this.instagramHandle = '@' + this.nombre.toLowerCase().replace(/\s+/g, '_');
   }
 
-  // Selección de color predefinido
   selectColorPrimario(hex: string): void {
     this.colorPrimario = hex;
   }
@@ -111,25 +106,21 @@ export class RepClubComponent implements OnInit {
     this.colorSecundario = hex;
   }
 
-  // Selección rápida de escudo
   selectPresetEscudo(url: string): void {
     this.escudoUrl = url;
   }
 
-  // Carga de archivo de imagen local para el escudo (FileReader)
   onEscudoFileSelected(event: Event): void {
     const input = event.target as HTMLInputElement;
     if (input.files && input.files[0]) {
       const file = input.files[0];
       
-      // Validación de tamaño (máx 3MB)
       if (file.size > 3 * 1024 * 1024) {
         this.errorMessage.set('La imagen seleccionada supera el límite recomendado de 3MB.');
         setTimeout(() => this.errorMessage.set(null), 4000);
         return;
       }
 
-      // Se sube al servidor y se guarda su URL (la base de datos no almacena la imagen)
       this.backendApi.subirImagen(file, 'escudo').pipe(take(1)).subscribe({
         next: url => this.escudoUrl = url,
         error: (err: Error) => {
@@ -140,7 +131,6 @@ export class RepClubComponent implements OnInit {
     }
   }
 
-  // Guardar cambios oficiales del club
   guardarCambios(): void {
     const nombreTrim = this.nombre.trim();
     if (!nombreTrim) {

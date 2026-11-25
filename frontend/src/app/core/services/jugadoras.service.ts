@@ -12,13 +12,11 @@ export class JugadorasService {
   private api = inject(BackendApiService);
 
   getJugadoras(): Observable<JugadoraPublica[]> {
-    // Padrón completo con datos privados (solo Directora)
     return this.api.consulta<JugadoraPrivadaApi[]>('jugadoras_admin')
       .pipe(map(rows => rows.map(mapJugadoraPrivada)));
   }
 
   getJugadorasByEquipo(equipoId: number): Observable<JugadoraPublica[]> {
-    // Plantel público (sin datos privados) desde la ficha del equipo
     return this.api.consulta<EquipoDetalleApi>('equipo_detalle', { id: equipoId })
       .pipe(map(r => mapEquipoDetalle(r).jugadoras ?? []));
   }
@@ -33,7 +31,6 @@ export class JugadorasService {
   }
 
   registrarIndependiente(dto: RegistroJugadoraIndependienteDTO): Observable<ApiResponse<{ folio_registro: string }>> {
-    // backend/registrar.php responde { ok: true, id, folio_registro } o { ok: false, error }
     return this.api.registrar<{ ok: true; id: number; folio_registro: string }>('jugadora_independiente', { ...dto })
       .pipe(map(res => ({ success: true, data: { folio_registro: res.folio_registro }, message: null })));
   }

@@ -1,7 +1,5 @@
-<!-- 6. NUESTROS SERVICIOS & STAFF DE ENTRENADORAS -->
 <section class="services-trainers-section" id="servicios" *ngIf="entrenadores$ | async as trainers">
   <div class="container">
-    <!-- Section Header -->
     <div class="services-header">
       <div class="services-header-left">
         <h2 class="services-title">
@@ -10,7 +8,6 @@
       </div>
 
       <div class="services-header-right">
-        <!-- Navigation Arrows for Carousel -->
         <div class="trainers-nav-arrows">
           <button type="button" class="trainer-nav-btn" (click)="scrollTrainers('left')" aria-label="Entrenadora anterior">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="15 18 9 12 15 6"/></svg>
@@ -22,16 +19,13 @@
       </div>
     </div>
 
-    <!-- Horizontal Carousel of Trainer Cards -->
     <div class="trainers-carousel-track" #trainersTrack>
       <article class="trainer-card" *ngFor="let trainer of trainers">
-        <!-- Card Photo / Header -->
         <div class="trainer-card-header">
           <img [src]="trainer.foto_url" [alt]="trainer.nombre_completo" class="trainer-photo" loading="lazy" />
           <div class="trainer-photo-overlay"></div>
         </div>
 
-        <!-- Card Body -->
         <div class="trainer-card-body">
           <div class="trainer-identity">
             <h3 class="trainer-name">{{ trainer.nombre_completo }}</h3>
@@ -44,17 +38,14 @@
             </div>
           </div>
 
-          <!-- Disciplines -->
           <div class="trainer-disciplines-tags">
             <span class="discipline-chip" *ngFor="let disc of getDisciplinasList(trainer.disciplinas)">
               {{ disc }}
             </span>
           </div>
 
-          <!-- Bio -->
           <p class="trainer-bio">{{ trainer.bio }}</p>
 
-          <!-- Availability -->
           <div class="trainer-schedule-info">
             <div class="schedule-icon-wrap">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -66,7 +57,6 @@
           </div>
         </div>
 
-        <!-- Card Actions -->
         <div class="trainer-card-footer">
           <a [href]="getWhatsAppLink(trainer)" target="_blank" rel="noopener noreferrer" class="trainer-wa-btn" [title]="'Agendar sesión con ' + trainer.nombre_completo">
             <svg viewBox="0 0 24 24" fill="currentColor" class="wa-icon">

@@ -12,10 +12,8 @@
   width: 100%;
   padding: 24px 0 64px;
   background-color: #2C2623;
-  // 'clip' evita el desbordamiento horizontal sin romper position: sticky
   overflow-x: clip;
 
-  // Fondo oficial del panel con fondo_admin.jpeg (FIJO con scroll de contenido)
   .admin-bg-wallpaper {
     position: fixed;
     inset: 0;
@@ -27,7 +25,6 @@
     z-index: 0;
   }
 
-  // Capa ambiental translúcida suave (menos blanca y menos opaca para mantener colores vivos)
   .admin-bg-overlay {
     position: fixed;
     inset: 0;
@@ -53,9 +50,6 @@
   z-index: 2;
 }
 
-// ==========================================
-// 1. NAVBAR FLOTANTE CON BIENVENIDA AL CENTRO
-// ==========================================
 .admin-navbar-capsule {
   position: sticky;
   top: 14px;
@@ -105,7 +99,7 @@
       .nav-portal-tag {
         font-size: 10px;
         font-weight: 800;
-        color: #F7D08A; // Acorde dorado que resalta sobre el verde
+        color: #F7D08A;
         letter-spacing: 0.1em;
         text-transform: uppercase;
         display: block;
@@ -127,7 +121,6 @@
     }
   }
 
-  // Mensaje de bienvenida al centro de la navbar
   .nav-center-welcome {
     display: flex;
     align-items: center;
@@ -168,7 +161,7 @@
         width: 7px;
         height: 7px;
         border-radius: 50%;
-        background: #4ADE80; // Punto vivo de estado activo
+        background: #4ADE80;
         box-shadow: 0 0 8px #4ADE80;
       }
     }
@@ -206,10 +199,6 @@
   }
 }
 
-
-// ==========================================
-// 3. FILA DE RESUMEN (2 TARJETAS)
-// ==========================================
 .admin-overview-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -332,7 +321,6 @@
     }
   }
 
-  // Mini tabla de posiciones
   .standings-mini-table-wrapper {
     overflow-x: auto;
 
@@ -436,7 +424,6 @@
     }
   }
 
-  // Carrusel de partidos
   .matches-carousel-viewport {
     .match-slide-card {
       display: flex;
@@ -581,9 +568,6 @@
   }
 }
 
-// ==========================================
-// 4. PANEL DE SERVICIOS CON TABS FILTRADORAS
-// ==========================================
 .desktop-only {
   display: flex;
 }
@@ -686,7 +670,6 @@
     }
   }
 
-  // Header compacto para móviles
   .services-filter-header-mobile {
     display: none;
     align-items: center;
@@ -872,9 +855,6 @@
   }
 }
 
-// ==========================================
-// 5. DOCK FLOTANTE MÓVIL (Estilo App)
-// ==========================================
 .admin-bottom-dock {
   position: fixed;
   bottom: 16px;
@@ -975,9 +955,6 @@
   }
 }
 
-// ==========================================
-// 6. MODAL DINÁMICO DE SERVICIO
-// ==========================================
 .admin-modal-backdrop {
   position: fixed;
   inset: 0;
@@ -1257,9 +1234,6 @@
     transform: translateY(0) scale(1);
   }
 }
-
-
-
 
 @media (max-width: 768px) {
   .desktop-only {

@@ -11,7 +11,7 @@ export interface JugadoraDestacada {
   dorsal: number | null;
   equipo: string;
   escudoEquipo: string | null;
-  fotoUrl: string | null; // null = Ghost Player (no autorizó su imagen) o sin foto
+  fotoUrl: string | null;
   metricaPrincipal: string;
   detalle: string;
 }
@@ -28,7 +28,6 @@ const plural = (n: number, uno: string, varios: string) => `${n} ${n === 1 ? uno
 export class ComunidadDestacadasComponent implements OnInit {
   private torneoService = inject(TorneoService);
 
-  // null mientras carga; [] si todavía no hay partidos finalizados con goles
   jugadorasDestacadas = signal<JugadoraDestacada[] | null>(null);
 
   ngOnInit(): void {

@@ -11,7 +11,6 @@
   overflow-x: hidden;
   background-color: #FAF7F2;
 
-  // Fondo fotográfico estático del estadio de plastilina con mayor color y viveza
   &::before {
     content: '';
     position: fixed;
@@ -26,7 +25,6 @@
     filter: saturate(1.15) contrast(1.04);
   }
 
-  // Gradiente atmosférico más ligero para que resalten los colores vivos del estadio
   &::after {
     content: '';
     position: fixed;
@@ -51,7 +49,6 @@
   z-index: 1;
 }
 
-// 1. ENCABEZADO Y SELECTOR RÁPIDO (con padding-top para despejar la navbar fija)
 .jornadas-hero {
   position: relative;
   z-index: 1;
@@ -151,7 +148,6 @@
     }
   }
 
-  // Píldoras rápidas
   .jornadas-pills-bar {
     display: flex;
     align-items: center;
@@ -212,7 +208,6 @@
   }
 }
 
-// 2. STAGE DEL TAMBOR VERTICAL 3D (DRUM WHEEL)
 .drum-container {
   padding: 40px 24px 60px;
   position: relative;
@@ -225,7 +220,6 @@ app-landing-footer {
   z-index: 1;
 }
 
-
 .drum-wheel-stage {
   perspective: 1200px;
   display: flex;
@@ -233,12 +227,10 @@ app-landing-footer {
   gap: 24px;
 }
 
-// Estructura general de filas
 .drum-row {
   border-radius: 24px;
   transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
 
-  // Filas atenuadas (anterior y siguiente)
   &.drum-row-prev,
   &.drum-row-next {
     background: rgba(255, 255, 255, 0.6);
@@ -276,7 +268,6 @@ app-landing-footer {
     }
   }
 
-  // Encabezado de fila previa/siguiente
   .drum-row-header {
     display: flex;
     justify-content: space-between;
@@ -312,7 +303,6 @@ app-landing-footer {
     }
   }
 
-  // Grid de 3 tarjetas compactas en vista previa
   .drum-cards-preview-grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
@@ -397,7 +387,6 @@ app-landing-footer {
     }
   }
 
-  // Fila Central Activa (100% Destacada)
   &.drum-row-active {
     background: #FFFFFF;
     border: 2px solid rgba(155, 206, 193, 0.65);
@@ -408,7 +397,6 @@ app-landing-footer {
     z-index: 5;
     transform: scale(1);
 
-    // Elementos exclusivos de móvil (ocultos en escritorio)
     .mobile-jornada-nav-bar,
     .mobile-matches-tabs {
       display: none;
@@ -489,7 +477,6 @@ app-landing-footer {
       }
     }
 
-    // Grid de los partidos de la jornada (5 por fecha, 3 columnas)
     .active-matches-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -719,7 +706,6 @@ app-landing-footer {
   }
 }
 
-// 2. FILA DE LA JORNADA ACTIVA CON CONTROLES LATERALES GRANDES
 .active-stage-row {
   display: flex;
   align-items: center;
@@ -732,7 +718,6 @@ app-landing-footer {
     min-width: 0;
   }
 
-  // Controles grandes a la derecha de la tarjeta
   .drum-side-controls {
     display: flex;
     flex-direction: column;
@@ -868,7 +853,6 @@ app-landing-footer {
   }
 }
 
-// 3. MODAL DE INCIDENCIAS & DETALLES
 .match-modal-backdrop {
   position: fixed;
   inset: 0;
@@ -1100,7 +1084,6 @@ app-landing-footer {
   }
 }
 
-// Keyframes
 @keyframes actualPulse {
   0% {
     box-shadow: 0 0 0 0 rgba(0, 200, 83, 0.7);
@@ -1129,7 +1112,6 @@ app-landing-footer {
   }
 }
 
-// Media Queries Responsive
 @media (max-width: 1024px) {
   .drum-row.drum-row-active .active-matches-grid {
     grid-template-columns: repeat(2, 1fr);
@@ -1137,7 +1119,6 @@ app-landing-footer {
 }
 
 @media (max-width: 768px) {
-  // 1. PADDING SUPERIOR EQUILIBRADO AL RESPONSIVE PARA DESPEJAR LA NAVBAR FIJA SIN EXCESO
   .jornadas-hero {
     padding: 86px 0 16px;
 
@@ -1166,13 +1147,11 @@ app-landing-footer {
     }
   }
 
-  // 2. EN MÓVIL SÓLO MOSTRAR UNA JORNADA A LA VEZ (OCULTAR PREVIEWS ANTERIOR Y SIGUIENTE)
   .drum-row.drum-row-prev,
   .drum-row.drum-row-next {
     display: none !important;
   }
 
-  // 3. OCULTAR CONTROLES LATERALES DE ESCRITORIO Y CABECERA DE ESCRITORIO
   .drum-side-controls {
     display: none !important;
   }
@@ -1181,7 +1160,6 @@ app-landing-footer {
     display: none !important;
   }
 
-  // 4. CABECERA MÓVIL CON FLECHAS TRADICIONALES EN LA PARTE SUPERIOR DE LA JORNADA
   .drum-row.drum-row-active .mobile-jornada-nav-bar {
     display: flex !important;
     align-items: center;
@@ -1272,7 +1250,6 @@ app-landing-footer {
     }
   }
 
-  // 5. PESTAÑAS PARA DIVIDIR LOS PARTIDOS EN 3 Y 3
   .drum-row.drum-row-active .mobile-matches-tabs {
     display: flex !important;
     align-items: center;
@@ -1309,7 +1286,6 @@ app-landing-footer {
     }
   }
 
-  // 6. FILTRO DE VISIBILIDAD 3 Y 3
   .drum-row.drum-row-active .active-matches-grid {
     grid-template-columns: 1fr !important;
     gap: 10px !important;
@@ -1323,9 +1299,8 @@ app-landing-footer {
     }
   }
 
-  // 7. COMPACTACIÓN DE TARJETAS EN MÓVIL Y CENTRADO VERTICAL EQUILIBRADO
   .drum-container {
-    padding: 24px 14px !important; // Distancia superior e inferior exactamente equilibrada
+    padding: 24px 14px !important;
   }
 
   .drum-wheel-stage {

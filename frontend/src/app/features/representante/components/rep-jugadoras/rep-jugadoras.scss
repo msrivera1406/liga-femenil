@@ -13,7 +13,6 @@
   font-family: $font-body;
 }
 
-// Toast de notificación
 .rep-alert-toast {
   display: flex;
   align-items: center;
@@ -54,9 +53,6 @@
   }
 }
 
-// ==============================================
-// 1. BARRA SUPERIOR DE FILTROS & CONTROL
-// ==============================================
 .roster-toolbar-capsule {
   display: flex;
   align-items: center;
@@ -121,7 +117,6 @@
     }
   }
 
-  // Pills de filtros por posición
   .position-filter-pills {
     display: flex;
     align-items: center;
@@ -209,9 +204,6 @@
   }
 }
 
-// ==============================================
-// 2. REJILLA DE TARJETAS DE JUGADORAS (COMPACTAS)
-// ==============================================
 .roster-cards-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
@@ -435,7 +427,6 @@
   }
 }
 
-// Estado de Carga
 .roster-loading-state {
   display: flex;
   flex-direction: column;
@@ -457,7 +448,6 @@
   }
 }
 
-// Estado Vacío
 .roster-empty-state {
   display: flex;
   flex-direction: column;
@@ -518,9 +508,6 @@
   }
 }
 
-// ==============================================
-// 3. SUBMODALES (FORMULARIO, FICHA, BAJA)
-// ==============================================
 .rep-submodal-backdrop {
   position: fixed;
   inset: 0;
@@ -807,7 +794,6 @@
   }
 }
 
-// Submodal de detalle / ficha
 .detail-submodal {
   .detail-header-strip {
     background: linear-gradient(135deg, #165644, #0D382C);
@@ -961,7 +947,6 @@
   }
 }
 
-// Submodal de confirmación de baja
 .delete-confirm-submodal {
   .delete-icon-box {
     font-size: 38px;
@@ -1036,9 +1021,6 @@
   border: 0;
 }
 
-// ==============================================
-// 4. RESPONSIVIDAD (MOBILE FIRST & TABLET)
-// ==============================================
 @media (max-width: 768px) {
   .roster-toolbar-capsule {
     flex-direction: column;

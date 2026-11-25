@@ -1,10 +1,8 @@
 <div class="avatar-container" [ngClass]="['size-' + size, autorizaImagen && fotoUrl ? 'has-photo' : 'is-ghost']">
-  <!-- Case 1: Photo Authorized & Available -->
   <ng-container *ngIf="autorizaImagen && fotoUrl; else ghostTemplate">
     <img [src]="fotoUrl" [alt]="nombre" class="avatar-img" loading="lazy" />
   </ng-container>
 
-  <!-- Case 2: Ghost Player (Silueta protectora con dorsal visible) -->
   <ng-template #ghostTemplate>
     <div class="ghost-wrapper" title="Modo Ghost Player: Imagen protegida por privacidad">
       <div class="ghost-silhouette">

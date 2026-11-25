@@ -9,9 +9,8 @@
   display: flex;
   justify-content: center;
   padding: 0 16px;
-  pointer-events: none; // Permite clicks fuera del pill
+  pointer-events: none;
 
-  // En pantallas de escritorio ocultamos el Bottom Nav (se usará el header superior)
   @media (min-width: 768px) {
     display: none;
   }
@@ -68,7 +67,6 @@
     letter-spacing: 0.01em;
   }
 
-  // Estado Activo
   &.active {
     color: $gold-dark;
 

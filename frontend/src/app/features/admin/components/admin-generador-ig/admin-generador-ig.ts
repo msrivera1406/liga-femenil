@@ -33,29 +33,24 @@ export class AdminGeneradorIgComponent implements OnInit {
 
   @ViewChild('previewCanvas') canvasRef!: ElementRef<HTMLCanvasElement>;
 
-  // Datos del torneo
   jornadas = signal<Jornada[]>([]);
   posiciones = signal<PosicionTabla[]>([]);
   equipos = signal<Equipo[]>([]);
   isLoadingData = signal<boolean>(true);
 
-  // Parámetros de selección del flujo
   selectedJornadaNumero = signal<number>(1);
   tipoContenido = signal<IgContentType>('resultados_jornada');
   formato = signal<IgFormat>('feed_4_5');
   tono = signal<IgTone>('emocionante');
 
-  // Estado de IA y acciones
   isGeneratingAi = signal<boolean>(false);
   aiData = signal<IgContentData | null>(null);
   modelUsed = signal<string | null>(null);
   copySuccess = signal<boolean>(false);
   errorMessage = signal<string | null>(null);
 
-  // Modal secundario de edición de textos
   isEditModalOpen = signal<boolean>(false);
 
-  // Campos editables (reactivos al canvas)
   titular = signal<string>('RESULTADOS OFICIALES');
   subtitulo = signal<string>('4.ª Edición - Jornada 1');
   caption = signal<string>('');
@@ -68,24 +63,20 @@ export class AdminGeneradorIgComponent implements OnInit {
     '#ComunidadSegura'
   ]);
 
-  // Datos para Stories (Goleadora / Portera)
   destacadaNombre = signal<string>('Regina Castillo Vega');
   destacadaEquipo = signal<string>('LOBAS MÉXICO');
   destacadaDorsal = signal<string>('9');
   destacadaEstadistica = signal<string>('Doblete en 22 minutos');
   destacadaLogro = signal<string>('Goleadora de la Jornada');
 
-  // Cache de imágenes para Canvas
   private imageCache = new Map<string, HTMLImageElement>();
 
-  // Jornada actualmente seleccionada
   currentJornada = computed(() => {
     const num = this.selectedJornadaNumero();
     return this.jornadas().find(j => j.numero_jornada === num) || null;
   });
 
   constructor() {
-    // Redibujar automáticamente cuando cambien variables clave
     effect(() => {
       this.selectedJornadaNumero();
       this.tipoContenido();
@@ -217,7 +208,6 @@ export class AdminGeneradorIgComponent implements OnInit {
     }
   }
 
-  // Generación con IA
   generarConIa(): void {
     this.isGeneratingAi.set(true);
     this.errorMessage.set(null);
@@ -287,7 +277,6 @@ export class AdminGeneradorIgComponent implements OnInit {
     });
   }
 
-  // Modal de edición
   openEditModal(): void {
     this.isEditModalOpen.set(true);
   }
@@ -297,7 +286,6 @@ export class AdminGeneradorIgComponent implements OnInit {
     this.renderCanvas();
   }
 
-  // Copiar pie de foto sin emojis
   copiarCaption(): void {
     const hashtagsStr = this.hashtags().join(' ');
     const fullText = `${this.caption()}\n\n${hashtagsStr}`;
@@ -310,7 +298,6 @@ export class AdminGeneradorIgComponent implements OnInit {
     });
   }
 
-  // Descargar imagen
   descargarImagen(): void {
     const canvas = this.canvasRef?.nativeElement;
     if (!canvas) return;
@@ -331,9 +318,6 @@ export class AdminGeneradorIgComponent implements OnInit {
     }
   }
 
-  // --------------------------------------------------------------------------
-  // MOTOR DE RENDERIZADO CON LA PALETA OFICIAL VIBRANTE DE LA LIGA
-  // --------------------------------------------------------------------------
   async renderCanvas(): Promise<void> {
     const canvas = this.canvasRef?.nativeElement;
     if (!canvas) return;
@@ -343,7 +327,7 @@ export class AdminGeneradorIgComponent implements OnInit {
 
     const fmt = this.formato();
     let width = 1080;
-    let height = 1350; // Feed 4:5
+    let height = 1350;
 
     if (fmt === 'cuadrado_1_1') {
       height = 1080;
@@ -354,13 +338,10 @@ export class AdminGeneradorIgComponent implements OnInit {
     canvas.width = width;
     canvas.height = height;
 
-    // 1. FONDO CON REFLECTORES VIBRANTES (Magenta Neón + Violeta Eléctrico)
     this.drawOfficialStadiumBackground(ctx, width, height);
 
-    // 2. ENCABEZADO OFICIAL DE LA LIGA (LIGA MUJERES DIVERSAS + LÍNEA ARCOÍRIS)
     this.drawOfficialHeader(ctx, width, height);
 
-    // 3. CUERPO SEGÚN TIPO DE CONTENIDO
     const tipo = this.tipoContenido();
     if (tipo === 'goleadora_jornada' || tipo === 'portera_segura') {
       await this.drawStoryHero(ctx, width, height, tipo);
@@ -372,13 +353,10 @@ export class AdminGeneradorIgComponent implements OnInit {
       await this.drawMatchResultsList(ctx, width, height);
     }
 
-    // 4. FOOTER OFICIAL CON LÍNEA ARCOÍRIS Y VALORES
     this.drawOfficialFooter(ctx, width, height);
   }
 
-  // FONDO CON AMBIENTE DE ESTADIO VIBRANTE (COLORES REALES DE LAS FOTOS)
   private drawOfficialStadiumBackground(ctx: CanvasRenderingContext2D, width: number, height: number): void {
-    // Fondo base negro-azulado deportivo
     const bgGrad = ctx.createLinearGradient(0, 0, 0, height);
     bgGrad.addColorStop(0, '#090312');
     bgGrad.addColorStop(0.35, '#130424');
@@ -387,7 +365,6 @@ export class AdminGeneradorIgComponent implements OnInit {
     ctx.fillStyle = bgGrad;
     ctx.fillRect(0, 0, width, height);
 
-    // Reflector 1: Resplandor Magenta / Fucsia Neón (Superior Izquierda)
     const glowPink = ctx.createRadialGradient(width * 0.15, height * 0.18, 40, width * 0.15, height * 0.18, 550);
     glowPink.addColorStop(0, 'rgba(255, 0, 127, 0.40)');
     glowPink.addColorStop(0.5, 'rgba(236, 72, 153, 0.15)');
@@ -395,7 +372,6 @@ export class AdminGeneradorIgComponent implements OnInit {
     ctx.fillStyle = glowPink;
     ctx.fillRect(0, 0, width, height);
 
-    // Reflector 2: Resplandor Violeta Eléctrico (Superior Derecha)
     const glowPurple = ctx.createRadialGradient(width * 0.85, height * 0.22, 40, width * 0.85, height * 0.22, 600);
     glowPurple.addColorStop(0, 'rgba(147, 51, 234, 0.45)');
     glowPurple.addColorStop(0.5, 'rgba(126, 34, 206, 0.18)');
@@ -403,7 +379,6 @@ export class AdminGeneradorIgComponent implements OnInit {
     ctx.fillStyle = glowPurple;
     ctx.fillRect(0, 0, width, height);
 
-    // Reflector 3: Resplandor Central Inferior Dorado / Neón
     const glowCenter = ctx.createRadialGradient(width / 2, height * 0.88, 30, width / 2, height * 0.88, 500);
     glowCenter.addColorStop(0, 'rgba(236, 72, 153, 0.35)');
     glowCenter.addColorStop(0.6, 'rgba(245, 158, 11, 0.12)');
@@ -411,7 +386,6 @@ export class AdminGeneradorIgComponent implements OnInit {
     ctx.fillStyle = glowCenter;
     ctx.fillRect(0, 0, width, height);
 
-    // Partículas / Destellos dorados y fucsias de estadio
     const sparkles = [
       { x: 120, y: 140, r: 2.5, c: '#ff007f' },
       { x: 260, y: 220, r: 3, c: '#facc15' },
@@ -427,7 +401,6 @@ export class AdminGeneradorIgComponent implements OnInit {
       ctx.fill();
     }
 
-    // Marco exterior con doble acento fucsia y dorado
     ctx.strokeStyle = 'rgba(255, 0, 127, 0.35)';
     ctx.lineWidth = 3;
     ctx.strokeRect(32, 32, width - 64, height - 64);
@@ -437,18 +410,15 @@ export class AdminGeneradorIgComponent implements OnInit {
     ctx.strokeRect(38, 38, width - 76, height - 76);
   }
 
-  // ENCABEZADO OFICIAL FIEL A LAS FOTOGRAFÍAS DE LA LIGA
   private drawOfficialHeader(ctx: CanvasRenderingContext2D, width: number, height: number): void {
     const centerX = width / 2;
 
-    // 1. "LIGA" en blanco puro
     ctx.fillStyle = '#ffffff';
     ctx.font = '900 32px "Inter", sans-serif';
     ctx.textAlign = 'center';
     ctx.textBaseline = 'top';
     ctx.fillText('LIGA', centerX, 65);
 
-    // 2. "MUJERES DIVERSAS" (MUJERES en fucsia / DIVERSAS en gradiente multicolor)
     const titleY = 105;
     ctx.font = '900 50px "Inter", sans-serif';
     const textMujeres = 'MUJERES ';
@@ -457,14 +427,12 @@ export class AdminGeneradorIgComponent implements OnInit {
     const wDiversas = ctx.measureText(textDiversas).width;
     const startX = (width - (wMujeres + wDiversas)) / 2;
 
-    // MUJERES (Fucsia Neón brillante #ff007f)
     ctx.textAlign = 'left';
     ctx.fillStyle = '#ff007f';
     ctx.shadowColor = 'rgba(255, 0, 127, 0.7)';
     ctx.shadowBlur = 12;
     ctx.fillText(textMujeres, startX, titleY);
 
-    // DIVERSAS (Gradiente Multicolor / Arcoíris)
     const divGrad = ctx.createLinearGradient(startX + wMujeres, 0, startX + wMujeres + wDiversas, 0);
     divGrad.addColorStop(0, '#06b6d4');
     divGrad.addColorStop(0.35, '#10b981');
@@ -475,11 +443,9 @@ export class AdminGeneradorIgComponent implements OnInit {
     ctx.shadowBlur = 12;
     ctx.fillText(textDiversas, startX + wMujeres, titleY);
 
-    // Limpiar sombras para el resto del canvas
     ctx.shadowColor = 'transparent';
     ctx.shadowBlur = 0;
 
-    // 3. Barra Arcoíris Oficial
     const barY = titleY + 65;
     const barW = 480;
     const barGrad = ctx.createLinearGradient(centerX - barW / 2, 0, centerX + barW / 2, 0);
@@ -492,13 +458,11 @@ export class AdminGeneradorIgComponent implements OnInit {
     ctx.fillStyle = barGrad;
     ctx.fillRect(centerX - barW / 2, barY, barW, 5);
 
-    // 4. Edición Oficial ("4.ª EDICIÓN OFICIAL")
     ctx.fillStyle = '#ffffff';
     ctx.font = '800 20px "Inter", sans-serif';
     ctx.textAlign = 'center';
     ctx.fillText('4.ª EDICIÓN OFICIAL', centerX, barY + 14);
 
-    // 5. Titular Principal de la Lámina (Ajuste automático para que nunca desborde)
     const headlineY = barY + 44;
     const maxHeadlineW = width - 180;
     const cleanTitular = (this.titular() || 'RESULTADOS OFICIALES').toUpperCase();
@@ -515,7 +479,6 @@ export class AdminGeneradorIgComponent implements OnInit {
       true
     );
 
-    // 6. Subtítulo descriptivo (Envoltura automática de hasta 2 líneas)
     const subtitleY = headlineY + headlineHeight + 8;
     const maxSubtitleW = width - 200;
     ctx.font = '700 20px "Inter", sans-serif';
@@ -532,7 +495,6 @@ export class AdminGeneradorIgComponent implements OnInit {
     );
   }
 
-  // DIBUJAR LISTA DE RESULTADOS DE LA JORNADA
   private async drawMatchResultsList(ctx: CanvasRenderingContext2D, width: number, height: number): Promise<void> {
     const j = this.currentJornada();
     const partidos = j?.partidos || [];
@@ -548,7 +510,6 @@ export class AdminGeneradorIgComponent implements OnInit {
       const p = partidos[i];
       const y = startY + i * (cardH + gap);
 
-      // Tarjeta con fondo translúcido y borde fucsia/púrpura neón
       ctx.fillStyle = 'rgba(20, 8, 38, 0.75)';
       ctx.strokeStyle = i % 2 === 0 ? 'rgba(255, 0, 127, 0.45)' : 'rgba(168, 85, 247, 0.45)';
       ctx.lineWidth = 1.8;
@@ -556,15 +517,12 @@ export class AdminGeneradorIgComponent implements OnInit {
       ctx.fill();
       ctx.stroke();
 
-      // Escudo Local
       const locEscudo = p.equipo_local?.escudo_url || '';
       await this.drawCrestWithGlow(ctx, locEscudo, centerX - 360, y + cardH / 2, 40, '#ff007f');
 
-      // Nombre Local (Ajustado automáticamente al ancho disponible)
       const locNom = (p.equipo_local?.nombre || 'Local').toUpperCase();
       this.drawFittedLine(ctx, locNom, centerX - 120, y + cardH / 2 - 6, 210, 'right', '#ffffff');
 
-      // Caja de Marcador Central (Dorado brillante)
       const scoreBoxW = 130;
       const scoreBoxH = 50;
       ctx.fillStyle = 'rgba(10, 3, 20, 0.9)';
@@ -580,15 +538,12 @@ export class AdminGeneradorIgComponent implements OnInit {
       ctx.textBaseline = 'middle';
       ctx.fillText(`${p.goles_local} - ${p.goles_visitante}`, centerX, y + cardH / 2);
 
-      // Nombre Visitante (Ajustado automáticamente al ancho disponible)
       const visNom = (p.equipo_visitante?.nombre || 'Visitante').toUpperCase();
       this.drawFittedLine(ctx, visNom, centerX + 120, y + cardH / 2 - 6, 210, 'left', '#ffffff');
 
-      // Escudo Visitante
       const visEscudo = p.equipo_visitante?.escudo_url || '';
       await this.drawCrestWithGlow(ctx, visEscudo, centerX + 360, y + cardH / 2, 40, '#a855f7');
 
-      // Cancha y Horario en pastilla sutil
       ctx.fillStyle = '#e2e8f0';
       ctx.font = '600 13px "Inter", sans-serif';
       ctx.textAlign = 'center';
@@ -596,7 +551,6 @@ export class AdminGeneradorIgComponent implements OnInit {
     }
   }
 
-  // DIBUJAR DUELO DE LA FECHA
   private async drawFeaturedDuel(ctx: CanvasRenderingContext2D, width: number, height: number): Promise<void> {
     const j = this.currentJornada();
     const p = j?.partidos?.[0];
@@ -605,7 +559,6 @@ export class AdminGeneradorIgComponent implements OnInit {
     const centerX = width / 2;
     const startY = 350;
 
-    // Gran contenedor del choque
     const boxW = width - 120;
     const boxH = 590;
     ctx.fillStyle = 'rgba(20, 8, 38, 0.85)';
@@ -615,36 +568,30 @@ export class AdminGeneradorIgComponent implements OnInit {
     ctx.fill();
     ctx.stroke();
 
-    // Escudos Gigantes con resplandor neón
     const locEscudo = p.equipo_local?.escudo_url || '';
     const visEscudo = p.equipo_visitante?.escudo_url || '';
     await this.drawCrestWithGlow(ctx, locEscudo, centerX - 250, startY + 175, 96, '#ff007f');
     await this.drawCrestWithGlow(ctx, visEscudo, centerX + 250, startY + 175, 96, '#a855f7');
 
-    // Nombres gigantes
     ctx.fillStyle = '#ffffff';
     ctx.font = '900 32px "Inter", sans-serif';
     ctx.textAlign = 'center';
     ctx.fillText((p.equipo_local?.nombre || 'Local').toUpperCase(), centerX - 250, startY + 315);
     ctx.fillText((p.equipo_visitante?.nombre || 'Visitante').toUpperCase(), centerX + 250, startY + 315);
 
-    // Marcador Central Gigante
     ctx.fillStyle = '#fde047';
     ctx.font = '900 86px "Inter", sans-serif';
     ctx.fillText(`${p.goles_local} - ${p.goles_visitante}`, centerX, startY + 200);
 
-    // Cancha y horario
     ctx.fillStyle = '#38bdf8';
     ctx.font = '700 24px "Inter", sans-serif';
     ctx.fillText(`${p.cancha || 'Cancha Principal'}  |  ${p.horario || '10:00'} hrs`, centerX, startY + 395);
 
-    // Pastilla del dato clave con ajuste dinámico y envoltura estricta para no salirse
     if (this.datoClave()) {
       const dW = boxW - 80;
       const textPadding = 24;
       const textMaxW = dW - (textPadding * 2);
 
-      // Calcular líneas necesarias
       ctx.font = '700 18px "Inter", sans-serif';
       const words = this.datoClave().split(' ');
       const testLines: string[] = [];
@@ -678,14 +625,12 @@ export class AdminGeneradorIgComponent implements OnInit {
     }
   }
 
-  // DIBUJAR TABLA DE POSICIONES
   private async drawStandingsTable(ctx: CanvasRenderingContext2D, width: number, height: number): Promise<void> {
     const centerX = width / 2;
     const startY = 330;
     const tableW = width - 120;
     const posList = this.posiciones().slice(0, 6);
 
-    // Encabezado de la tabla con gradiente fucsia-morado
     ctx.fillStyle = 'rgba(255, 0, 127, 0.25)';
     this.drawRoundedRect(ctx, centerX - tableW / 2, startY, tableW, 46, 10);
     ctx.fill();
@@ -705,7 +650,6 @@ export class AdminGeneradorIgComponent implements OnInit {
       const pos = posList[i];
       const y = startY + 56 + i * (rowH + 10);
 
-      // Fila con resaltado para puestos de clasificación (top 4)
       ctx.fillStyle = i < 4 ? 'rgba(255, 0, 127, 0.12)' : 'rgba(20, 8, 38, 0.75)';
       ctx.strokeStyle = i < 4 ? 'rgba(250, 204, 21, 0.5)' : 'rgba(255, 255, 255, 0.1)';
       ctx.lineWidth = i < 4 ? 1.8 : 1;
@@ -713,23 +657,19 @@ export class AdminGeneradorIgComponent implements OnInit {
       ctx.fill();
       ctx.stroke();
 
-      // Número de posición
       ctx.fillStyle = i < 4 ? '#fde047' : '#ffffff';
       ctx.font = '900 24px "Inter", sans-serif';
       ctx.textAlign = 'center';
       ctx.fillText(`${i + 1}`, centerX - tableW / 2 + 35, y + rowH / 2);
 
-      // Escudo
       const escudo = pos.escudo_url || '';
       await this.drawCrestWithGlow(ctx, escudo, centerX - tableW / 2 + 115, y + rowH / 2, 28, '#facc15');
 
-      // Nombre del club
       ctx.fillStyle = '#ffffff';
       ctx.font = '800 22px "Inter", sans-serif';
       ctx.textAlign = 'left';
       ctx.fillText((pos.nombre_equipo || 'Club').toUpperCase(), centerX - tableW / 2 + 170, y + rowH / 2);
 
-      // Estadísticas
       ctx.font = '700 20px "Inter", sans-serif';
       ctx.textAlign = 'center';
       ctx.fillText(`${pos.pj || 0}`, centerX + 180, y + rowH / 2);
@@ -741,7 +681,6 @@ export class AdminGeneradorIgComponent implements OnInit {
     }
   }
 
-  // DIBUJAR STORY 9:16 (GOLEADORA O PORTERA)
   private async drawStoryHero(
     ctx: CanvasRenderingContext2D, 
     width: number, 
@@ -752,7 +691,6 @@ export class AdminGeneradorIgComponent implements OnInit {
     const isGoleadora = tipo === 'goleadora_jornada';
     const accentColor = isGoleadora ? '#ff007f' : '#06b6d4';
 
-    // Gran Tarjeta Heroica Vertical
     const cardW = width - 110;
     const cardH = height * 0.65;
     const cardY = 320;
@@ -767,7 +705,6 @@ export class AdminGeneradorIgComponent implements OnInit {
     ctx.fill();
     ctx.stroke();
 
-    // Cinta Superior del Galardón
     const ribbonW = 560;
     const ribbonH = 64;
     const ribbonY = cardY - ribbonH / 2;
@@ -782,7 +719,6 @@ export class AdminGeneradorIgComponent implements OnInit {
     const awardTitle = isGoleadora ? 'GOLEADORA DE LA JORNADA' : 'PORTERA MÁS SEGURA';
     ctx.fillText(awardTitle, centerX, ribbonY + ribbonH / 2);
 
-    // Círculo de Dorsal
     const circleY = cardY + 220;
     ctx.fillStyle = 'rgba(255, 255, 255, 0.08)';
     ctx.strokeStyle = accentColor;
@@ -798,14 +734,12 @@ export class AdminGeneradorIgComponent implements OnInit {
     ctx.textBaseline = 'middle';
     ctx.fillText(`#${this.destacadaDorsal()}`, centerX, circleY - 10);
 
-    // Escudo del equipo
     const eqObj = this.equipos().find(e => e.nombre.toLowerCase() === this.destacadaEquipo().toLowerCase());
     const escudoUrl = eqObj?.escudo_url || '';
     if (escudoUrl) {
       await this.drawCrestWithGlow(ctx, escudoUrl, centerX + 115, circleY + 80, 52, accentColor);
     }
 
-    // Nombre de la jugadora en blanco y oro (Auto-ajustable al ancho)
     const nameY = circleY + 185;
     this.drawAutoFittedText(
       ctx,
@@ -820,7 +754,6 @@ export class AdminGeneradorIgComponent implements OnInit {
       true
     );
 
-    // Club
     this.drawAutoFittedText(
       ctx,
       this.destacadaEquipo().toUpperCase(),
@@ -834,7 +767,6 @@ export class AdminGeneradorIgComponent implements OnInit {
       true
     );
 
-    // Bloque de Cifra Oficial
     const statBoxW = cardW - 100;
     const statBoxH = 120;
     const statBoxY = nameY + 135;
@@ -866,12 +798,10 @@ export class AdminGeneradorIgComponent implements OnInit {
     );
   }
 
-  // FOOTER OFICIAL CON LÍNEA ARCOÍRIS Y VALORES (IDÉNTICO A LAS FOTOS REALES)
   private drawOfficialFooter(ctx: CanvasRenderingContext2D, width: number, height: number): void {
     const centerX = width / 2;
     const footerY = height - 60;
 
-    // 1. Barra arcoíris
     const barW = Math.min(540, width - 140);
     const barGrad = ctx.createLinearGradient(centerX - barW / 2, 0, centerX + barW / 2, 0);
     barGrad.addColorStop(0, '#ef4444');
@@ -883,20 +813,17 @@ export class AdminGeneradorIgComponent implements OnInit {
     ctx.fillStyle = barGrad;
     ctx.fillRect(centerX - barW / 2, footerY - 42, barW, 4);
 
-    // 2. Valores oficiales
     ctx.fillStyle = 'rgba(255, 255, 255, 0.85)';
     ctx.font = '700 14px "Inter", sans-serif';
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
     ctx.fillText('RESPETO   ·   IGUALDAD   ·   DIVERSIDAD   ·   COMUNIDAD   ·   INCLUSIÓN', centerX, footerY - 20);
 
-    // 3. Slogan oficial de la liga
     ctx.fillStyle = '#fde047';
     ctx.font = 'italic 700 17px "Inter", sans-serif';
     ctx.fillText('No somos una liga, somos una comunidad.', centerX, footerY + 12);
   }
 
-  // Helper para dibujar escudos con resplandor circular
   private drawCrestWithGlow(
     ctx: CanvasRenderingContext2D, 
     url: string, 
@@ -927,7 +854,6 @@ export class AdminGeneradorIgComponent implements OnInit {
         ctx.drawImage(img, x - radius, y - radius, radius * 2, radius * 2);
         ctx.restore();
 
-        // Anillo de color neón o dorado
         ctx.strokeStyle = ringColor;
         ctx.lineWidth = 2.5;
         ctx.beginPath();
@@ -986,7 +912,6 @@ export class AdminGeneradorIgComponent implements OnInit {
     ctx.closePath();
   }
 
-  // Helper para envolver texto multilínea sin que jamás se salga de maxWidth
   private drawWrappedText(
     ctx: CanvasRenderingContext2D,
     text: string,
@@ -1035,7 +960,6 @@ export class AdminGeneradorIgComponent implements OnInit {
     return visibleLines.length;
   }
 
-  // Helper para auto-escalar fuente o dividir en 2 líneas si el texto es largo
   private drawAutoFittedText(
     ctx: CanvasRenderingContext2D,
     text: string,
@@ -1070,7 +994,6 @@ export class AdminGeneradorIgComponent implements OnInit {
     }
   }
 
-  // Helper para ajustar una sola línea (ej: nombres de equipos)
   private drawFittedLine(
     ctx: CanvasRenderingContext2D,
     text: string,

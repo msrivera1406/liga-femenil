@@ -11,7 +11,6 @@
   padding: 0 24px;
 }
 
-// 6. INSTAGRAM FEED EN VIVO
 .instagram-feed-section {
   padding: 64px 0 76px;
   background: linear-gradient(180deg, rgba(254, 250, 243, 0.4) 0%, rgba(255, 235, 211, 0.3) 100%);
@@ -190,7 +189,6 @@
     }
   }
 
-  // Scrollable Horizontal Reel / Track
   .ig-feed-track {
     display: flex;
     gap: 20px;
@@ -216,7 +214,6 @@
     }
   }
 
-  // Individual Card - Taller 4:5 Instagram Portrait Ratio & Larger Dimensions
   .ig-post-card {
     flex: 0 0 270px;
     scroll-snap-align: start;
@@ -375,7 +372,6 @@
     }
   }
 
-  // Footer CTA Pill
   .ig-feed-footer {
     display: flex;
     justify-content: center;

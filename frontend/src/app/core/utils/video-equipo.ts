@@ -1,14 +1,3 @@
-/**
- * Interpreta el video_url de un equipo para saber cómo mostrarlo en comunidad:
- * - YouTube o Vimeo: reproductor del sitio (iframe), con sus controles.
- * - Archivo de video (.mp4, .webm, .ogg, .mov, .m4v): etiqueta <video> con controles.
- * Arrancan solos en silencio (los navegadores bloquean el autoplay con sonido) y en bucle;
- * el sonido se activa con el control de volumen del reproductor.
- * - Cualquier otra cosa: null (no se muestra video, solo el póster).
- *
- * La URL del iframe se arma aquí a partir del identificador validado del video,
- * nunca con el texto que escribió la usuaria; por eso es seguro marcarla como confiable.
- */
 export type VideoEquipo =
   | { tipo: 'archivo'; url: string }
   | { tipo: 'embed'; proveedor: 'youtube' | 'vimeo'; url: string };
@@ -24,7 +13,6 @@ export function analizarVideoEquipo(valor: string | null | undefined): VideoEqui
   const texto = (valor || '').trim();
   if (!texto) return null;
 
-  // Archivo local servido por la app (ej. /videos/good_vibes.mp4)
   if (texto.startsWith('/')) {
     return ARCHIVO_VIDEO.test(texto.split('?')[0]) ? { tipo: 'archivo', url: texto } : null;
   }
@@ -38,7 +26,6 @@ export function analizarVideoEquipo(valor: string | null | undefined): VideoEqui
   if (url.protocol !== 'https:') return null;
   const host = url.hostname.toLowerCase();
 
-  // YouTube: watch?v=, youtu.be/, /embed/, /shorts/, /live/
   let idYoutube: string | null = null;
   if (host === 'youtu.be') {
     idYoutube = url.pathname.split('/')[1] || null;
@@ -50,7 +37,6 @@ export function analizarVideoEquipo(valor: string | null | undefined): VideoEqui
   }
   if (idYoutube !== null) {
     if (!ID_YOUTUBE.test(idYoutube)) return null;
-    // loop en YouTube requiere repetir el id en playlist; se ignoran listas y mixes del enlace
     const params = new URLSearchParams({
       autoplay: '1', mute: '1', loop: '1', playlist: idYoutube,
       controls: '1', playsinline: '1', rel: '0', modestbranding: '1'
@@ -60,28 +46,23 @@ export function analizarVideoEquipo(valor: string | null | undefined): VideoEqui
     return { tipo: 'embed', proveedor: 'youtube', url: `https://www.youtube-nocookie.com/embed/${idYoutube}?${params}` };
   }
 
-  // Vimeo: vimeo.com/123, vimeo.com/123/hash (privado), player.vimeo.com/video/123
   if (host === 'vimeo.com' || host === 'www.vimeo.com' || host === 'player.vimeo.com') {
     const partes = url.pathname.split('/').filter(Boolean);
     const i = partes.findIndex(p => /^\d+$/.test(p));
     if (i === -1) return null;
-    // Sin background=1: ese modo oculta los controles y no permite activar el sonido
     const params = new URLSearchParams({ autoplay: '1', muted: '1', loop: '1' });
     const hash = url.searchParams.get('h') ?? (partes[i + 1] && /^[a-f0-9]+$/i.test(partes[i + 1]) ? partes[i + 1] : null);
     if (hash) params.set('h', hash);
     return { tipo: 'embed', proveedor: 'vimeo', url: `https://player.vimeo.com/video/${partes[i]}?${params}` };
   }
 
-  // Archivo de video en otro servidor https
   return ARCHIVO_VIDEO.test(url.pathname) ? { tipo: 'archivo', url: url.href } : null;
 }
 
-/** true si el valor está vacío o es un video que se puede mostrar. */
 export function videoEquipoValido(valor: string | null | undefined): boolean {
   return !(valor || '').trim() || analizarVideoEquipo(valor) !== null;
 }
 
-// "90", "90s", "1m30s" o "1h2m3s" -> segundos
 function segundosDeInicio(t: string | null): number | null {
   if (!t) return null;
   if (/^\d+s?$/.test(t)) return parseInt(t, 10);

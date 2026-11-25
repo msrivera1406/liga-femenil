@@ -1,4 +1,3 @@
-<!-- SECCIÓN 2: ÚNETE A NOSOTROS (Bolsa de Jugadoras Libres) -->
 <section class="section-formulario-wrapper" id="unete-a-nosotros">
   <div class="formulario-bg-overlay"></div>
   <div class="container relative-z">
@@ -7,7 +6,6 @@
       <span class="pill-count-hint">Bolsa de Jugadoras Libres · Apertura 2026</span>
     </div>
 
-    <!-- Contenedor del Formulario de Registro Independiente -->
     <div class="formulario-card-container">
       <div class="formulario-inner-card">
         <div class="formulario-badge-tag">
@@ -24,7 +22,6 @@
         </p>
 
         <form class="registro-jugadora-form" (ngSubmit)="onSubmitRegistro()" #f="ngForm">
-          <!-- GRUPO 1: PERFIL FUTBOLÍSTICO PÚBLICO -->
           <div class="form-section-title">
             <span class="section-num">1</span>
             <span>Perfil Futbolístico en Cancha</span>
@@ -65,7 +62,6 @@
             </div>
           </div>
 
-          <!-- GRUPO 2: DATOS PERSONALES Y FICHA MÉDICA (SENSIBLES / PRIVADOS) -->
           <div class="form-section-title sensitive">
             <span class="section-num">2</span>
             <span>Ficha Personal & Médica de Emergencia (Datos confidenciales de salud y responsiva)</span>
@@ -177,7 +173,6 @@
             </div>
           </div>
 
-          <!-- GRUPO 3: PRIVACIDAD Y GHOST PLAYER -->
           <div class="form-privacy-box">
             <label class="checkbox-option">
               <input type="checkbox" name="autoriza_imagen" [(ngModel)]="registroForm.autoriza_imagen" />
@@ -197,7 +192,6 @@
             </label>
           </div>
 
-          <!-- BOTÓN DE ENVÍO -->
           <div class="form-actions-bar">
             <button type="submit" class="btn-submit-registro" [disabled]="isSubmitting()">
               <span *ngIf="!isSubmitting()">Enviar Ficha de Registro a la Directora</span>
@@ -211,7 +205,6 @@
   </div>
 </section>
 
-<!-- MODAL DE ÉXITO DE REGISTRO INDEPENDIENTE -->
 <div class="success-modal-backdrop" *ngIf="registroExitoso() as reg" (click)="resetRegistro()">
   <div class="success-card" (click)="$event.stopPropagation()">
     <div class="success-icon-badge">🎉</div>

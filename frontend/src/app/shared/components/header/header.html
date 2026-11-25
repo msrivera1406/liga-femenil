@@ -1,5 +1,4 @@
 <header class="app-header">
-  <!-- Main Navigation Bar -->
   <div class="nav-container">
     <div class="brand">
       <a routerLink="/inicio" class="brand-link">
@@ -13,12 +12,10 @@
       </a>
     </div>
 
-    <!-- Desktop Navigation Links -->
     <nav class="desktop-nav" aria-label="Navegación de escritorio">
       <ul class="nav-list">
         <li *ngFor="let item of navLinks">
           <a [routerLink]="item.path" routerLinkActive="active" #rla="routerLinkActive" class="nav-link">
-            <!-- Icono de balón animado al estar activo -->
             <span class="active-ball" *ngIf="rla.isActive" aria-hidden="true">
               <svg viewBox="0 0 24 24" class="ball-svg" fill="none">
                 <circle cx="12" cy="12" r="9" fill="#FFFFFF" stroke="#2C2623" stroke-width="1.5"/>
@@ -36,9 +33,7 @@
       </ul>
     </nav>
 
-    <!-- Header Actions -->
     <div class="header-actions">
-      <!-- Botón blanco con estilo limpio -->
       <a routerLink="/comunidad" class="btn-primary-header">
         <span>¡Quiero Jugar!</span>
       </a>

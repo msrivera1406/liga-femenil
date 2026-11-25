@@ -10,7 +10,6 @@
   flex-shrink: 0;
   transition: all 0.25s ease;
 
-  // Sizes
   &.size-sm {
     width: 32px;
     height: 32px;
@@ -75,7 +74,6 @@
     }
   }
 
-  // Photo state
   &.has-photo {
     border: 2px solid $bg-surface;
     box-shadow: $shadow-soft;
@@ -87,7 +85,6 @@
     }
   }
 
-  // Ghost state (Warm editorial silhouette)
   &.is-ghost {
     background: linear-gradient(145deg, #F0EAE1 0%, #E7DED3 100%);
     border: 1.5px dashed rgba(197, 160, 89, 0.45);
