@@ -1,6 +1,4 @@
 <?php
-    // Recibe una imagen (multipart/form-data: campo "imagen" y "tipo") y devuelve su URL pública.
-    // tipo: 'escudo' | 'jugadora'. Solo JPG, PNG o WebP de hasta 3 MB.
     require_once __DIR__ . '/comun.php';
     preparar_respuesta();
     requerir_rol(['superadmin', 'capitana']);
@@ -21,7 +19,6 @@
         responder_error(400, 'La imagen supera el límite de 3 MB');
     }
 
-    // Se revisa el contenido real del archivo, no la extensión ni lo que diga el navegador
     $mime = (new finfo(FILEINFO_MIME_TYPE))->file($archivo['tmp_name']);
     if (!isset(FORMATOS[$mime]) || @getimagesize($archivo['tmp_name']) === false) {
         responder_error(400, 'Formato no permitido: usa JPG, PNG o WebP');

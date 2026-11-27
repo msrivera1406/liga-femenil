@@ -66,10 +66,7 @@ class VoiceIncidentParser:
         equipo_visitante: Optional[Dict[str, Any]] = None,
         minuto_actual: int = 20
     ) -> Dict[str, Any]:
-        """
-        Escucha directamente los bytes de audio grabados por el micrófono en el navegador,
-        transcribe el contenido y extrae la incidencia deportiva con Gemini Multimodal Audio.
-        """
+        
         if not audio_bytes:
             raise ValueError("No se recibieron datos de audio para procesar.")
 
@@ -151,10 +148,7 @@ Tu tarea:
         equipo_visitante: Optional[Dict[str, Any]] = None,
         minuto_actual: int = 20
     ) -> Dict[str, Any]:
-        """
-        Interpreta la transcripción de voz usando Gemini NLU con fallback por reglas y
-        emparejamiento con el roster oficial de jugadoras de ambos equipos.
-        """
+        
         clean_text = (transcript or "").strip()
         if not clean_text:
             raise ValueError("La transcripción de voz está vacía.")

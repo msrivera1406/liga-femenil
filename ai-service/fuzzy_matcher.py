@@ -2,15 +2,7 @@ from typing import List, Dict, Any, Optional
 from rapidfuzz import fuzz, process
 
 def match_player_name(extracted_name: str, roster: List[Dict[str, Any]], threshold: float = 65.0) -> Dict[str, Any]:
-    """
-    Compara un nombre manuscrito extraído de la cédula contra la lista oficial
-    de jugadoras del equipo usando algoritmos de similitud de cadenas.
-    
-    Args:
-        extracted_name: Nombre leído por el OCR (ej: 'Valeria Mtz')
-        roster: Lista de jugadoras del equipo [{'id': 1, 'nombre': 'Valeria Martínez', 'dorsal': 10}]
-        threshold: Porcentaje mínimo de coincidencia para considerar match válido (0-100)
-    """
+
     clean_extracted = (extracted_name or "").strip()
     if not clean_extracted or not roster:
         return {
@@ -70,9 +62,7 @@ def match_player_name(extracted_name: str, roster: List[Dict[str, Any]], thresho
     }
 
 def reconcile_team_players(extracted_players: List[Dict[str, Any]], roster: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
-    """
-    Enriquece cada jugadora de la cédula con su match correspondiente en el roster del equipo.
-    """
+
     reconciled = []
     for p in extracted_players:
         name = p.get("nombre", "")

@@ -20,7 +20,6 @@
         return ejecutar($conn, $sql, $params)->get_result()->fetch_assoc();
     }
 
-    // Una capitana solo puede tocar jugadoras activas de su propio equipo
     function verificar_jugadora_de_capitana($conn, $usuario, $jugadora_id) {
         if ($usuario['rol'] !== 'capitana') return;
         $actual = buscar($conn, "SELECT equipo_id FROM jugadoras WHERE id = ? AND activo = 1", [$jugadora_id]);
@@ -31,7 +30,6 @@
 
     switch ($data['filtro']) {
 
-        // Los cambios se combinan con lo guardado: los campos que no se envían no se pierden
         case 'equipo':
             $usuario = requerir_rol(['superadmin', 'capitana']);
             $id = (int) ($data['id'] ?? 0);
@@ -45,7 +43,6 @@
             $nombre = array_key_exists('nombre', $data) ? texto($data['nombre']) : $actual['nombre'];
             $escudo = array_key_exists('escudo_url', $data) ? texto_o_null($data['escudo_url']) : $actual['escudo_url'];
             $video  = array_key_exists('video_url', $data) ? texto_o_null($data['video_url']) : $actual['video_url'];
-            // Solo la Directora reasigna la capitanía
             $capitana = ($usuario['rol'] === 'superadmin' && array_key_exists('capitana_id', $data))
                 ? entero_opcional($data['capitana_id'], 1, PHP_INT_MAX)
                 : $actual['capitana_id'];
@@ -73,13 +70,10 @@
 
         case 'baja_equipo':
             requerir_rol(['superadmin']);
-            // Baja lógica: el equipo conserva su historial de partidos
             ejecutar($conn, "UPDATE equipos SET activo = 0 WHERE id = ?", [(int) ($data['id'] ?? 0)]);
             echo json_encode(['ok' => true]);
             break;
 
-        // Edita la ficha completa, incluidos los datos médicos. También sirve para
-        // asignar a un equipo (equipo_id + dorsal) o mandar a la bolsa (equipo_id = null).
         case 'jugadora':
             $usuario = requerir_rol(['superadmin', 'capitana']);
             $id = (int) ($data['id'] ?? 0);
@@ -94,7 +88,7 @@
             }
             $cambios = array_intersect_key($data, array_flip(CAMPOS_JUGADORA));
             if ($usuario['rol'] === 'capitana') {
-                unset($cambios['equipo_id']); // no puede moverla a otro equipo
+                unset($cambios['equipo_id']); 
             }
             $j = normalizar_jugadora($conn, array_merge($actual, $cambios), $id);
             if (is_string($j)) {
@@ -127,7 +121,6 @@
             $usuario = requerir_rol(['superadmin', 'capitana']);
             $id = (int) ($data['id'] ?? 0);
             verificar_jugadora_de_capitana($conn, $usuario, $id);
-            // Baja lógica: se conservan sus goles y tarjetas en las actas
             ejecutar($conn, "UPDATE jugadoras SET activo = 0 WHERE id = ?", [$id]);
             echo json_encode(['ok' => true]);
             break;
@@ -167,8 +160,6 @@
             echo json_encode(['ok' => true]);
             break;
 
-        // Fecha de la jornada y, por partido: horario, cancha, localía y suspensión.
-        // Los partidos ya jugados o en juego no se reprograman.
         case 'calendario':
             requerir_rol(['superadmin']);
             $jornada_id = (int) ($data['jornada_id'] ?? 0);

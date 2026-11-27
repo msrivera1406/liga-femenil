@@ -7,8 +7,6 @@
         responder_error(400, 'Falta el filtro de la petición');
     }
 
-    // Hash de una contraseña aleatoria: se usa cuando el correo no existe para que
-    // la respuesta tarde lo mismo y no revele qué correos están registrados.
     const HASH_SENUELO = '$2y$10$KT3wEMi4UY.wQEnlDjz5eO4mHRuOXtw9gLImY2icF9zHZtVzfJ.O.';
 
     switch ($data['filtro']) {
@@ -33,12 +31,12 @@
 
             $valida = password_verify($password, $fila['password_hash'] ?? HASH_SENUELO);
             if (!$fila || !$valida) {
-                sleep(1); // frena intentos repetidos
+                sleep(1); 
                 responder_error(401, 'Correo o contraseña incorrectos');
             }
 
             iniciar_sesion();
-            session_regenerate_id(true); // evita fijación de sesión
+            session_regenerate_id(true); 
             $_SESSION['usuario'] = [
                 'id'              => (int) $fila['id'],
                 'email'           => $fila['email'],
@@ -51,7 +49,6 @@
             break;
 
         case 'sesion':
-            // usuario es null si no hay sesión iniciada
             echo json_encode(['ok' => true, 'usuario' => usuario_actual()]);
             break;
 

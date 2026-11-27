@@ -1,10 +1,6 @@
 <?php
-    // Configuración y utilidades compartidas por los endpoints del backend.
-
-    // Orígenes del frontend que pueden llamar a la API con cookies de sesión.
     const ORIGENES_PERMITIDOS = ['http://localhost:4200'];
 
-    // Headers JSON y CORS. Responde de inmediato las peticiones OPTIONS (preflight).
     function preparar_respuesta() {
         header('Content-Type: application/json; charset=UTF-8');
         $origen = $_SERVER['HTTP_ORIGIN'] ?? '';
@@ -21,7 +17,6 @@
         }
     }
 
-    // Credenciales por variables de entorno; los valores por defecto son los de XAMPP local.
     function conectar() {
         $conn = new mysqli(
             getenv('DB_HOST') ?: 'localhost',
@@ -33,7 +28,6 @@
         return $conn;
     }
 
-    // URL pública de backend/uploads (ej. http://localhost/liga-femenil/backend/uploads)
     function url_uploads() {
         $esquema = !empty($_SERVER['HTTPS']) ? 'https' : 'http';
         $host = $_SERVER['HTTP_HOST'] ?? 'localhost';
@@ -51,7 +45,6 @@
         exit();
     }
 
-    // Sesión de PHP con cookie HttpOnly (JavaScript no puede leerla).
     function iniciar_sesion() {
         if (session_status() === PHP_SESSION_NONE) {
             session_name('LIGA_SESION');
@@ -71,7 +64,6 @@
         return $_SESSION['usuario'] ?? null;
     }
 
-    // Detiene la petición con 401 (sin sesión) o 403 (rol no permitido).
     function requerir_rol(array $roles) {
         $usuario = usuario_actual();
         if (!$usuario) {

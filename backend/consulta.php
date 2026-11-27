@@ -9,7 +9,6 @@
 
     $conn = conectar();
 
-    // Ficha completa de jugadora, con datos privados y médicos. Solo para filtros con sesión.
     const SQL_JUGADORA_PRIVADA =
         "SELECT j.id, j.equipo_id, e.nombre AS nombre_equipo, j.nombre_deportivo, j.dorsal, j.posicion,
                 j.nivel_experiencia, j.edad, j.foto_url, j.autoriza_imagen, j.nombre_legal, j.telefono_contacto,
@@ -35,8 +34,6 @@
         case 'posiciones':
             $posiciones = consulta($conn, "SELECT * FROM vista_posiciones", []);
 
-            // Racha: resultado de los últimos 4 partidos finalizados de cada equipo,
-            // del más antiguo al más reciente ('G' ganado, 'P' perdido; no hay empates)
             $resultados = consulta($conn,
                 "SELECT p.equipo_local_id, p.equipo_visitante_id, p.ganador_id
                  FROM partidos p
@@ -82,14 +79,12 @@
                      ORDER BY p.horario",
                     [$j['jornada_id']]);
 
-                // Las notas de mesa son internas: solo las ve la Directora
                 if (!$es_directora) {
                     foreach ($jornadas[$i]['partidos'] as $k => $p) {
                         unset($jornadas[$i]['partidos'][$k]['notas_mesa']);
                     }
                 }
 
-                // Incidencias públicas de cada partido (solo nombre deportivo y dorsal)
                 foreach ($jornadas[$i]['partidos'] as $k => $p) {
                     $jornadas[$i]['partidos'][$k]['incidencias'] = consulta($conn,
                         "SELECT i.id, i.partido_id, i.jugadora_id, i.equipo_id, i.tipo, i.minuto,
@@ -142,8 +137,6 @@
             echo json_encode($ficha);
             break;
 
-        // Jugadoras destacadas. Solo cuentan partidos finalizados, como la tabla de posiciones.
-        // Si una jugadora no autorizó su imagen, su foto no sale del servidor (modo Ghost Player).
         case 'lideres':
             $goleadoras = consulta($conn,
                 "SELECT j.id AS jugadora_id, j.nombre_deportivo, j.dorsal,
@@ -161,8 +154,6 @@
                  ORDER BY goles DESC, partidos_con_gol ASC, j.nombre_deportivo ASC
                  LIMIT 10", []);
 
-            // Porteras: el equipo con más vallas invictas (desempata quien recibe menos goles por
-            // partido) y su portera titular (la portera activa con el dorsal más bajo)
             $porteria = consulta($conn,
                 "SELECT vp.equipo_id, vp.equipo, vp.escudo_url, vp.PJ, vp.vallas_invictas, vp.promedio,
                         pos.GC AS goles_recibidos,
@@ -178,7 +169,6 @@
                  ORDER BY vp.vallas_invictas DESC, pos.GC / vp.PJ ASC, vp.equipo ASC
                  LIMIT 10", []);
 
-            // Figura de la jornada: quien más goles anotó en la última jornada con partidos finalizados
             $mvp = consulta($conn,
                 "SELECT jo.numero_jornada, j.id AS jugadora_id, j.nombre_deportivo, j.dorsal,
                         CASE WHEN j.autoriza_imagen = 1 THEN j.foto_url END AS foto_url, j.autoriza_imagen,
@@ -219,8 +209,6 @@
 
             echo json_encode($entrenadores);
             break;
-
-        // ---------- Consultas privadas (requieren sesión) ----------
 
         case 'jugadoras_admin':
             requerir_rol(['superadmin']);

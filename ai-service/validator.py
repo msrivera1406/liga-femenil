@@ -1,10 +1,6 @@
 from typing import Dict, Any, List
 
 def validate_match_sheet(data: Dict[str, Any]) -> Dict[str, Any]:
-    """
-    Ejecuta validaciones matemáticas y de integridad sobre los datos
-    extraídos de la cédula del árbitro.
-    """
     warnings: List[str] = []
     
     local_data = data.get("equipo_local", {})

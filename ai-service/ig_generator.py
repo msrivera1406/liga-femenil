@@ -18,7 +18,6 @@ MODELS_CASCADE = [
 ]
 
 def remove_emojis(text: str) -> str:
-    """Elimina cualquier emoji o pictograma unicode para cumplir estrictamente la regla de cero emojis."""
     if not text:
         return ""
     emoji_pattern = re.compile(
@@ -106,9 +105,7 @@ class IGContentGenerator:
         tabla_posiciones: Optional[List[Dict[str, Any]]] = None,
         jugadora_destacada: Optional[Dict[str, Any]] = None
     ) -> Dict[str, Any]:
-        """
-        Genera el contenido editorial para Instagram utilizando Gemini con fallback determinista.
-        """
+    
         datos_partidos = datos_partidos or []
         tabla_posiciones = tabla_posiciones or []
         jugadora_destacada = jugadora_destacada or {}

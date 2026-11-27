@@ -1,12 +1,8 @@
 <?php
-    // Validación y normalización de datos que se usan al crear y al editar.
-    // Cada función devuelve el arreglo listo para guardar, o un texto con el error.
-
     const POSICIONES   = ['Portera', 'Defensa', 'Medio', 'Delantera'];
     const NIVELES      = ['Iniciación', 'Intermedio', 'Avanzado'];
     const TIPOS_SANGRE = ['O+', 'O-', 'A+', 'A-', 'B+', 'B-', 'AB+', 'AB-', 'Desconocido'];
 
-    // Campos de jugadora que el frontend puede enviar
     const CAMPOS_JUGADORA = [
         'equipo_id', 'nombre_deportivo', 'dorsal', 'posicion', 'nivel_experiencia', 'edad',
         'foto_url', 'autoriza_imagen', 'nombre_legal', 'telefono_contacto',
@@ -23,7 +19,6 @@
         return $t === '' ? null : $t;
     }
 
-    // Entero en rango, null si viene vacío, false si es inválido
     function entero_opcional($valor, $min, $max) {
         if ($valor === null || $valor === '') {
             return null;
@@ -31,15 +26,11 @@
         return filter_var($valor, FILTER_VALIDATE_INT, ['options' => ['min_range' => $min, 'max_range' => $max]]);
     }
 
-    // Solo rutas locales (/images/...), URLs https o imágenes subidas a backend/uploads,
-    // para que no se guarden esquemas peligrosos (javascript:, data:)
     function url_valida($url) {
         return $url === null || str_starts_with($url, '/') || str_starts_with($url, 'https://')
             || str_starts_with($url, url_uploads() . '/');
     }
 
-    // Video del equipo: vacío, archivo de video (.mp4, .webm, ...) local o https,
-    // o enlace de YouTube o Vimeo. Mismas reglas que frontend/src/app/core/utils/video-equipo.ts
     function video_valido($url) {
         if ($url === null || $url === '') return true;
         $archivo = '/\.(mp4|webm|ogg|ogv|mov|m4v)$/i';
@@ -105,7 +96,6 @@
             if ($j[$campo] !== null && mb_strlen($j[$campo]) > $max) return "El campo $campo excede $max caracteres";
         }
 
-        // Sin equipo = bolsa de independientes, sin dorsal
         if ($j['equipo_id'] === null) {
             $j['dorsal'] = null;
         } else {
@@ -157,7 +147,7 @@
         return $e;
     }
 
-    // Guarda o actualiza los datos médicos (tabla separada por ser datos sensibles)
+   
     function guardar_datos_medicos($conn, $jugadora_id, $tipo_sangre, $alergias) {
         $stmt = $conn->prepare(
             "INSERT INTO jugadoras_datos_medicos (jugadora_id, tipo_sangre, alergias_condiciones)

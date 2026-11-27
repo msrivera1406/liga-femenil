@@ -19,7 +19,6 @@
     switch ($data['filtro']) {
 
         case 'jugadora_independiente':
-            // Limpiar textos
             $campos_texto = ['nombre_deportivo', 'nombre_legal', 'telefono_contacto',
                              'contacto_emergencia_nombre', 'contacto_emergencia_telefono',
                              'contacto_emergencia_parentesco', 'alergias_condiciones'];
@@ -62,7 +61,6 @@
                 break;
             }
 
-            // Jugadora y datos médicos se guardan juntos o no se guarda nada
             $conn->begin_transaction();
             try {
                 ejecutar($conn,
@@ -137,7 +135,7 @@
             break;
 
         case 'jugadora':
-            // La Directora da de alta en cualquier equipo (o en la bolsa); una capitana solo en el suyo
+
             $usuario = requerir_rol(['superadmin', 'capitana']);
             if ($usuario['rol'] === 'capitana') {
                 $data['equipo_id'] = $usuario['equipo_id'];
@@ -211,8 +209,6 @@
             $gl = $gl ?? 0;
             $gv = $gv ?? 0;
 
-            // Regla del torneo: no hay empates. Con empate se define por penales; el ganador se
-            // calcula aquí a partir del marcador (no se confía en el que mande el frontend).
             $empate = $gl === $gv;
             if (!$empate) {
                 $pl = null;
@@ -230,7 +226,6 @@
             }
             $empate_minuto_18 = ($empate && $pl !== null && $pv !== null) ? 1 : 0;
 
-            // Validar incidencias: tipo, minuto y que la jugadora sea del equipo indicado
             $tipos = ['gol', 'autogol', 'tarjeta_amarilla', 'tarjeta_roja', 'falta'];
             $incidencias = [];
             foreach (($data['incidencias'] ?? []) as $n => $inc) {
@@ -255,12 +250,10 @@
                 $incidencias[] = [$partido_id, $jugadora_id, $equipo_id, $inc['tipo'], $minuto];
             }
 
-            // Si no se envían notas, se conservan las que ya tenía el partido
             $notas = array_key_exists('notas_mesa', $data)
                 ? texto_o_null($data['notas_mesa'])
                 : (ejecutar($conn, "SELECT notas_mesa FROM partidos WHERE id = ?", [$partido_id])->get_result()->fetch_assoc()['notas_mesa'] ?? null);
 
-            // El acta reemplaza por completo las incidencias anteriores: guardar dos veces no duplica
             $conn->begin_transaction();
             try {
                 ejecutar($conn,
